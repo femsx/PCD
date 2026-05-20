@@ -1,0 +1,246 @@
+import React from 'react';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { ArrowLeft, Calendar, Clock, User, Quote, BookOpen } from 'lucide-react';
+import { getPostBySlug, getLatestPosts } from '@/sanity/lib/client';
+
+export const revalidate = 60; // Revalidate every minute
+
+interface Props {
+  params: {
+    slug: string;
+  };
+}
+
+export default async function BlogDetails({ params }: Props) {
+  const post = await getPostBySlug(params.slug);
+
+  if (!post) {
+    notFound();
+  }
+
+  // Helper to estimate reading time
+  const calculateReadingTime = (content?: string) => {
+    if (!content) return '3 min read';
+    const wordsPerMinute = 200;
+    const words = content.trim().split(/\s+/).length;
+    const time = Math.ceil(words / wordsPerMinute);
+    return `${time} min read`;
+  };
+
+  // Light-weight custom rich-text parser for markdown-style fallbacks
+  const renderParagraphs = (content?: string) => {
+    if (!content) return null;
+    const blocks = content.split('\n\n');
+
+    return blocks.map((block, idx) => {
+      const trimmed = block.trim();
+      
+      // Header Level 2 (## Title)
+      if (trimmed.startsWith('## ')) {
+        const title = trimmed.replace('## ', '');
+        return (
+          <h2 key={idx} className="text-2xl sm:text-3xl font-extrabold text-pcd-purple mt-10 mb-4 tracking-tight leading-tight">
+            {title}
+          </h2>
+        );
+      }
+
+      // Blockquotes (> Quote)
+      if (trimmed.startsWith('> ')) {
+        const quoteText = trimmed.replace('> ', '').replace(/^"|"$/g, ''); // strip blockquote sign and quotes
+        return (
+          <div key={idx} className="my-8 bg-pcd-purple/5 border-l-4 border-pcd-purple p-6 rounded-r-2xl shadow-sm">
+            <Quote className="w-8 h-8 text-pcd-purple/30 mb-2" />
+            <p className="italic text-pcd-purple font-semibold text-base sm:text-lg leading-relaxed">
+              "{quoteText}"
+            </p>
+          </div>
+        );
+      }
+
+      // Bullet Lists (* Item)
+      if (trimmed.startsWith('* ')) {
+        const items = trimmed.split('\n').map(item => item.replace('* ', '').trim());
+        return (
+          <ul key={idx} className="space-y-3 my-6 list-none pl-1">
+            {items.map((item, subIdx) => (
+              <li key={subIdx} className="flex items-start text-gray-700 text-sm sm:text-base leading-relaxed">
+                <span className="w-2 h-2 rounded-full bg-pcd-yellow mr-3 mt-2.5 flex-shrink-0" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        );
+      }
+
+      // Numbered lists (1. Item)
+      if (/^\d+\.\s/.test(trimmed)) {
+        const items = trimmed.split('\n').map(item => item.replace(/^\d+\.\s/, '').trim());
+        return (
+          <ol key={idx} className="space-y-3 my-6 list-decimal pl-6 text-gray-700 text-sm sm:text-base leading-relaxed">
+            {items.map((item, subIdx) => (
+              <li key={subIdx}>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ol>
+        );
+      }
+
+      // Normal paragraph
+      return (
+        <p key={idx} className="text-gray-700 text-sm sm:text-base leading-relaxed mb-6 font-light">
+          {trimmed}
+        </p>
+      );
+    });
+  };
+
+  const readingTime = calculateReadingTime(post.content);
+
+  // Fetch recent posts for bottom recommendations
+  const allPosts = await getLatestPosts();
+  const relatedPosts = allPosts.filter(p => p._id !== post._id).slice(0, 2);
+
+  return (
+    <div className="bg-pcd-cream min-h-screen text-gray-800 pb-20">
+      
+      {/* Article Hero Container */}
+      <section className="bg-pcd-purple text-white py-16 sm:py-24 relative overflow-hidden">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(253,215,0,0.1),transparent_50%)]" />
+        <div className="absolute bottom-0 left-0 w-full h-12 bg-gradient-to-t from-pcd-cream to-transparent" />
+        
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          
+          {/* Back button */}
+          <Link 
+            href="/blog" 
+            className="inline-flex items-center space-x-2 text-pcd-yellow hover:text-pcd-yellow-hover font-semibold text-sm mb-8 transition-colors group"
+          >
+            <ArrowLeft className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform" />
+            <span>Back to Resource Hub</span>
+          </Link>
+
+          {/* Category Chip */}
+          <span className="inline-block bg-pcd-yellow text-pcd-purple font-bold text-xs uppercase tracking-widest px-4 py-1.5 rounded-full mb-6 shadow">
+            {post.category}
+          </span>
+
+          {/* Headline */}
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white mb-6 leading-tight">
+            {post.title}
+          </h1>
+
+          {/* Meta Indicators */}
+          <div className="flex flex-wrap items-center gap-6 text-sm text-gray-200 border-t border-white/10 pt-6">
+            <div className="flex items-center space-x-2">
+              <div className="w-8 h-8 rounded-full bg-pcd-yellow/10 flex items-center justify-center font-bold text-xs text-pcd-yellow border border-pcd-yellow/20">
+                {post.author ? post.author.name.charAt(0) : <User className="w-4 h-4" />}
+              </div>
+              <div>
+                <p className="font-semibold text-white">{post.author?.name || "PCD Guide"}</p>
+                <p className="text-[10px] text-gray-300">{post.author?.role || "Vision Catalyst"}</p>
+              </div>
+            </div>
+            
+            <div className="flex items-center space-x-4 ml-0 sm:ml-6 text-xs text-gray-300">
+              <span className="flex items-center">
+                <Calendar className="w-4 h-4 mr-1.5 text-pcd-yellow/80" />
+                {new Date(post.publishedAt).toLocaleDateString('en-US', {
+                  month: 'long',
+                  day: 'numeric',
+                  year: 'numeric'
+                })}
+              </span>
+              <span className="flex items-center">
+                <Clock className="w-4 h-4 mr-1.5 text-pcd-yellow/80" />
+                {readingTime}
+              </span>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      {/* Main Core Reading Layout */}
+      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mt-8">
+        <div className="bg-white rounded-3xl p-8 sm:p-12 shadow-2xl border border-gray-100 relative overflow-hidden">
+          
+          <div className="absolute top-0 right-0 w-32 h-32 bg-pcd-purple/[0.01] rounded-bl-full pointer-events-none" />
+          
+          {/* Article Text Content */}
+          <div className="prose prose-purple max-w-none relative z-10">
+            {renderParagraphs(post.content)}
+          </div>
+
+          {/* Author footer segment */}
+          {post.author && (
+            <div className="mt-12 pt-8 border-t border-gray-100 flex flex-col sm:flex-row items-start sm:items-center space-y-4 sm:space-y-0 sm:space-x-6 bg-pcd-cream/30 p-6 rounded-2xl">
+              <div className="w-14 h-14 rounded-full bg-pcd-purple flex items-center justify-center font-bold text-xl text-white shadow-md flex-shrink-0 uppercase">
+                {post.author.name.charAt(0)}
+              </div>
+              <div>
+                <h4 className="font-bold text-pcd-purple text-lg">{post.author.name}</h4>
+                <p className="text-sm text-pcd-yellow font-semibold">{post.author.role}</p>
+                <p className="text-gray-500 text-xs mt-1 leading-relaxed">
+                  Dedicated to walking with cohort members to translate divine vision into exceptional career milestones and intentional daily stewardship.
+                </p>
+              </div>
+            </div>
+          )}
+
+        </div>
+      </section>
+
+      {/* Related Teachings Recommendations */}
+      {relatedPosts.length > 0 && (
+        <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mt-16">
+          <h3 className="text-xl font-bold text-pcd-purple mb-6 flex items-center">
+            <BookOpen className="w-5 h-5 mr-2 text-pcd-yellow" />
+            Keep Learning: Related Teachings
+          </h3>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            {relatedPosts.map((rel) => (
+              <Link 
+                key={rel._id} 
+                href={`/blog/${rel.slug.current}`}
+                className="block bg-white rounded-2xl p-6 border border-gray-100 shadow-md hover:shadow-lg hover:translate-y-[-2px] transition-all duration-200"
+              >
+                <span className="text-[10px] font-bold text-pcd-yellow bg-pcd-purple px-2 py-0.5 rounded-full uppercase tracking-wider">
+                  {rel.category}
+                </span>
+                <h4 className="font-bold text-gray-900 mt-3 text-base sm:text-lg line-clamp-2 hover:text-pcd-purple transition-colors">
+                  {rel.title}
+                </h4>
+                <p className="text-gray-500 text-xs mt-2 line-clamp-2 leading-relaxed">
+                  {rel.excerpt}
+                </p>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Quick Intake CTA */}
+      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mt-16">
+        <div className="bg-pcd-purple text-white rounded-3xl p-8 sm:p-10 shadow-2xl relative overflow-hidden flex flex-col sm:flex-row items-center justify-between gap-6">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,rgba(253,215,0,0.05),transparent_40%)]" />
+          <div className="relative z-10 max-w-lg">
+            <h3 className="text-2xl font-bold mb-2">Ready to align your career?</h3>
+            <p className="text-gray-200 text-sm leading-relaxed font-light">
+              Don't just read about purpose—live it. Secure your slot in our upcoming purposeful career development cohort and receive paired mentorship.
+            </p>
+          </div>
+          <Link 
+            href="/join"
+            className="relative z-10 bg-pcd-yellow text-pcd-purple font-bold py-3.5 px-8 rounded-full hover:bg-pcd-yellow-hover transition-colors shadow-lg flex-shrink-0 text-center w-full sm:w-auto"
+          >
+            Apply for Cohort
+          </Link>
+        </div>
+      </section>
+
+    </div>
+  );
+}
