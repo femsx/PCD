@@ -43,7 +43,7 @@ export default function Navbar() {
               </Link>
             ))}
             
-            <div className="flex items-center space-x-4 border-l border-white/20 pl-6">
+            <div className="flex items-center space-x-4 border-l border-white/20 pl-6 text-white">
               <ThemeToggle />
               <Link 
                 href="/join"
@@ -54,7 +54,7 @@ export default function Navbar() {
             </div>
           </div>
 
-          <div className="md:hidden flex items-center space-x-4">
+          <div className="md:hidden flex items-center space-x-4 text-white">
             <ThemeToggle />
             <button
               onClick={toggleMenu}
