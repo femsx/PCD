@@ -56,6 +56,15 @@ export interface CurriculumModule {
   outcomes: string[]
 }
 
+export interface GalleryItem {
+  _id: string
+  title: string
+  description?: string
+  category: 'Cohorts' | 'Seminars' | 'Retreats' | 'Community'
+  date: string
+  imageUrl?: string
+}
+
 // Configured with placeholders, falling back to beautiful mock data for a global brand
 const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || 'PLACEHOLDER_ID'
 const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET || 'production'
@@ -291,6 +300,57 @@ const MOCK_CURRICULUM: CurriculumModule[] = [
   }
 ]
 
+const MOCK_GALLERY: GalleryItem[] = [
+  {
+    _id: 'mock-gal-1',
+    title: 'Autumn Cohort Orientation',
+    description: 'Our global participants meeting for the first time in their peer groups to establish study circles and discuss their Personal Purpose Statements.',
+    category: 'Cohorts',
+    date: '2025-10-12',
+    imageUrl: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80'
+  },
+  {
+    _id: 'mock-gal-2',
+    title: 'Marketplace Leadership Summit',
+    description: 'Pastor Joshua Elijah keynote address at the London Summit, detailing the theology of workplace excellence and marketplace alignment.',
+    category: 'Seminars',
+    date: '2025-11-18',
+    imageUrl: 'https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=800&q=80'
+  },
+  {
+    _id: 'mock-gal-3',
+    title: 'Lakeside Spiritual Reflection Retreat',
+    description: 'A beautiful morning session where students took time in complete silence by the lake to meditate, journal, and reflect on their divine assignments.',
+    category: 'Retreats',
+    date: '2026-03-05',
+    imageUrl: 'https://images.unsplash.com/photo-1492534513006-37715f336a39?auto=format&fit=crop&w=800&q=80'
+  },
+  {
+    _id: 'mock-gal-4',
+    title: 'One-on-One Mentorship Roundtable',
+    description: 'Dr. Michelle Vance hosting an interactive career alignment session, reviewing curriculum progress and CV templates for upcoming internship applications.',
+    category: 'Community',
+    date: '2026-04-10',
+    imageUrl: 'https://images.unsplash.com/photo-1531538606174-0f90ff5dce83?auto=format&fit=crop&w=800&q=80'
+  },
+  {
+    _id: 'mock-gal-5',
+    title: 'Cohort Team Project Presentation',
+    description: 'Participants from our North American group presenting their joint case study on integrating ethical standards and corporate governance inside tech organizations.',
+    category: 'Cohorts',
+    date: '2025-12-08',
+    imageUrl: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80'
+  },
+  {
+    _id: 'mock-gal-6',
+    title: 'Vocation and Identity Webinar',
+    description: 'Over 200 young professionals joined this live webinar session covering redemptive career plans and modern work stewardship principles.',
+    category: 'Seminars',
+    date: '2026-02-14',
+    imageUrl: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=800&q=80'
+  }
+]
+
 // Service layer which safely falls back if Sanity is not connected or returns empty/errors
 export async function getTestimonials(): Promise<Testimonial[]> {
   if (projectId === 'PLACEHOLDER_ID') {
@@ -474,5 +534,26 @@ export async function getCurriculumModules(): Promise<CurriculumModule[]> {
   } catch (error) {
     console.warn('Error fetching curriculum modules from Sanity, falling back to mock data:', error)
     return MOCK_CURRICULUM
+  }
+}
+
+export async function getGalleryItems(): Promise<GalleryItem[]> {
+  if (projectId === 'PLACEHOLDER_ID') {
+    return MOCK_GALLERY
+  }
+  try {
+    const query = `*[_type == "galleryItem"] | order(date desc){
+      _id,
+      title,
+      description,
+      category,
+      date,
+      "imageUrl": image.asset->url
+    }`
+    const result = await client.fetch<GalleryItem[]>(query)
+    return result && result.length > 0 ? result : MOCK_GALLERY
+  } catch (error) {
+    console.warn('Error fetching gallery items from Sanity, falling back to mock data:', error)
+    return MOCK_GALLERY
   }
 }

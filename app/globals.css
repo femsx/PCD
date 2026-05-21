@@ -3,5 +3,5 @@
 @tailwind utilities;
 
 body {
-  @apply bg-white text-gray-900;
+  @apply bg-white text-black dark:bg-neutral-950 dark:text-neutral-50 transition-colors duration-300;
 }

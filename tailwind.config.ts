@@ -1,6 +1,7 @@
 import type { Config } from "tailwindcss";
 
 const config: Config = {
+  darkMode: 'class',
   content: [
     "./pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
@@ -16,6 +17,9 @@ const config: Config = {
         'pcd-yellow-hover': '#E0BE00',
         'pcd-white': '#FFFFFF',
         'pcd-cream': '#FAF9F6',
+      },
+      fontFamily: {
+        creato: ['var(--font-creato)', 'sans-serif'],
       },
     },
   },

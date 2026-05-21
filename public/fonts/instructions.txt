@@ -1,0 +1,12 @@
+PCD Font Mapping Instructions
+============================
+
+Please place the OpenType (OTF) font files for the "CreatoDisplay" family in this directory:
+Path: /public/fonts/
+
+File list:
+1. /public/fonts/CreatoDisplay-Regular.otf  (Weight: 400, Style: normal)
+2. /public/fonts/CreatoDisplay-Medium.otf   (Weight: 500, Style: normal)
+3. /public/fonts/CreatoDisplay-Bold.otf     (Weight: 700, Style: normal)
+
+These local paths are loaded by next/font/local in our root layout.tsx and bound to the Tailwind 'creato' class as: font-creato.
