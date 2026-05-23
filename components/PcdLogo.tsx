@@ -6,7 +6,7 @@ export default function PcdLogo({ className = '', height = 40 }: { className?: s
   return (
     <div className={`relative ${className}`} style={{ height, width }}>
       <Image
-        src="/logo.png.png" 
+        src="/logo.svg" 
         alt="PCD Logo"
         fill
         priority
