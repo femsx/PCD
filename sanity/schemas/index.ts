@@ -5,6 +5,7 @@ import milestone from './milestone'
 import teamMember from './teamMember'
 import curriculumModule from './curriculumModule'
 import galleryItem from './galleryItem'
+import siteSettings from './siteSettings'
 
 export const schemaTypes = [
   testimonial, 
@@ -13,6 +14,7 @@ export const schemaTypes = [
   milestone, 
   teamMember, 
   curriculumModule,
-  galleryItem
+  galleryItem,
+  siteSettings
 ]
 

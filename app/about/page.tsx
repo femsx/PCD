@@ -312,6 +312,7 @@ export default async function About() {
                 key={member._id}
                 className="bg-white dark:bg-neutral-900 rounded-3xl p-6 border border-gray-100 dark:border-neutral-800 hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center group"
               >
+                {/* [REPLACE WITH REAL PHOTO] */}
                 {/* Team member avatar placeholder */}
                 <div className="w-32 h-32 rounded-full overflow-hidden mb-6 bg-pcd-purple/10 border-4 border-pcd-purple/5 relative flex items-center justify-center text-pcd-purple dark:text-pcd-yellow group-hover:border-pcd-yellow transition-colors duration-300">
                   {member.imageUrl ? (

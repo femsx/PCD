@@ -47,14 +47,16 @@ export default function Footer() {
             <p className="text-sm text-pcd-white/70 mb-4 font-light leading-relaxed">
               Follow our global channels for real-time updates.
             </p>
+            {/* [REPLACE WITH REAL SOCIAL LINKS] */}
+            {/* Update the links below with the official social media URLs for the brand */}
             <div className="flex space-x-3.5">
-              <div className="w-9 h-9 bg-white/10 rounded-full flex items-center justify-center hover:bg-pcd-yellow hover:text-pcd-purple transition cursor-pointer text-xs font-bold shadow-sm">
+              <div className="w-9 h-9 bg-white/10 rounded-full flex items-center justify-center hover:bg-pcd-yellow hover:text-pcd-purple transition cursor-pointer text-xs font-bold shadow-sm" title="[REPLACE WITH REAL SOCIAL LINKS]">
                 Ig
               </div>
-              <div className="w-9 h-9 bg-white/10 rounded-full flex items-center justify-center hover:bg-pcd-yellow hover:text-pcd-purple transition cursor-pointer text-xs font-bold shadow-sm">
+              <div className="w-9 h-9 bg-white/10 rounded-full flex items-center justify-center hover:bg-pcd-yellow hover:text-pcd-purple transition cursor-pointer text-xs font-bold shadow-sm" title="[REPLACE WITH REAL SOCIAL LINKS]">
                 Tw
               </div>
-              <div className="w-9 h-9 bg-white/10 rounded-full flex items-center justify-center hover:bg-pcd-yellow hover:text-pcd-purple transition cursor-pointer text-xs font-bold shadow-sm">
+              <div className="w-9 h-9 bg-white/10 rounded-full flex items-center justify-center hover:bg-pcd-yellow hover:text-pcd-purple transition cursor-pointer text-xs font-bold shadow-sm" title="[REPLACE WITH REAL SOCIAL LINKS]">
                 Fb
               </div>
             </div>
