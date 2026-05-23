@@ -23,7 +23,7 @@ export default async function Home() {
   const posts = await getLatestPosts()
 
   return (
-    <div className="bg-white overflow-hidden">
+    <div className="bg-white dark:bg-neutral-950 text-neutral-900 dark:text-neutral-50 overflow-hidden transition-colors duration-300">
       
       {/* 1. Hero Section */}
       <section className="relative min-h-[90vh] flex items-center justify-center bg-gradient-to-br from-pcd-purple-dark via-pcd-purple to-pcd-purple-light text-white px-4 py-20 md:py-32">
@@ -68,22 +68,22 @@ export default async function Home() {
 
         {/* Waves divider */}
         <div className="absolute bottom-0 left-0 w-full overflow-hidden leading-[0] translate-y-[1px]">
-          <svg className="relative block w-full h-[60px]" viewBox="0 0 1200 120" preserveAspectRatio="none" fill="#ffffff">
+          <svg className="relative block w-full h-[60px] fill-white dark:fill-neutral-950 transition-colors duration-300" viewBox="0 0 1200 120" preserveAspectRatio="none">
             <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V0C26.9,8.75,57.05,18.3,87.43,26.24,143,40.83,203.22,50.21,321.39,56.44Z"></path>
           </svg>
         </div>
       </section>
 
       {/* 2. Mission Snapshot (Three Pillars) */}
-      <section id="pillars" className="relative py-24 md:py-32 px-4 bg-white">
+      <section id="pillars" className="relative py-24 md:py-32 px-4 bg-white dark:bg-neutral-950 transition-colors duration-300">
         <div className="max-w-7xl mx-auto">
           <div className="text-center max-w-3xl mx-auto mb-20">
-            <h2 className="text-base font-bold text-pcd-purple uppercase tracking-wider mb-3">Our Foundation</h2>
-            <p className="text-3xl sm:text-4xl font-extrabold text-pcd-purple-dark tracking-tight mb-6">
+            <h2 className="text-base font-bold text-pcd-purple dark:text-pcd-yellow uppercase tracking-wider mb-3">Our Foundation</h2>
+            <p className="text-3xl sm:text-4xl font-extrabold text-pcd-purple-dark dark:text-neutral-100 tracking-tight mb-6">
               Three Pillars of Divine Alignment
             </p>
             <div className="w-16 h-1 bg-pcd-yellow mx-auto mb-6" />
-            <p className="text-gray-600 leading-relaxed text-lg">
+            <p className="text-gray-600 dark:text-neutral-300 leading-relaxed text-lg">
               True alignment is a journey of defining who you are, strategically developing the channels of your gifts, and executing your mission with intentional urgency.
             </p>
           </div>
@@ -91,49 +91,49 @@ export default async function Home() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
             
             {/* Card 1 */}
-            <div className="group bg-pcd-cream/50 rounded-3xl p-8 lg:p-10 border border-gray-100 hover:border-pcd-purple/10 hover:bg-white hover:shadow-xl hover:shadow-pcd-purple-dark/5 hover:-translate-y-1.5 transition-all duration-300">
-              <div className="w-14 h-14 rounded-2xl bg-pcd-purple/10 text-pcd-purple flex items-center justify-center mb-8 group-hover:bg-pcd-purple group-hover:text-white transition-colors duration-300">
+            <div className="group bg-pcd-cream/50 dark:bg-neutral-900/40 rounded-3xl p-8 lg:p-10 border border-gray-100 dark:border-neutral-800/80 hover:border-pcd-purple/10 dark:hover:border-pcd-yellow/20 hover:bg-white dark:hover:bg-neutral-900 hover:shadow-xl hover:shadow-pcd-purple-dark/5 hover:-translate-y-1.5 transition-all duration-300">
+              <div className="w-14 h-14 rounded-2xl bg-pcd-purple/10 dark:bg-pcd-yellow/10 text-pcd-purple dark:text-pcd-yellow flex items-center justify-center mb-8 group-hover:bg-pcd-purple dark:group-hover:bg-pcd-yellow group-hover:text-white dark:group-hover:text-pcd-purple transition-colors duration-300">
                 <Compass size={28} />
               </div>
-              <h3 className="text-2xl font-bold text-pcd-purple-dark mb-4 group-hover:text-pcd-purple transition-colors duration-300">
+              <h3 className="text-2xl font-bold text-pcd-purple-dark dark:text-neutral-100 mb-4 group-hover:text-pcd-purple dark:group-hover:text-pcd-yellow transition-colors duration-300">
                 Discover Your Purpose
               </h3>
-              <p className="text-gray-600 leading-relaxed mb-6 font-light">
+              <p className="text-gray-600 dark:text-neutral-300 leading-relaxed mb-6 font-light">
                 Helping participants understand their true spiritual identity and why they exist. Discovering purpose begins first with knowing God and realizing you are designed for a specific destiny.
               </p>
-              <div className="flex items-center gap-2 text-pcd-purple font-semibold text-sm group-hover:gap-3 transition-all duration-300">
+              <div className="flex items-center gap-2 text-pcd-purple dark:text-pcd-yellow font-semibold text-sm group-hover:gap-3 transition-all duration-300">
                 Learn to Align <ArrowRight size={16} />
               </div>
             </div>
 
             {/* Card 2 */}
-            <div className="group bg-pcd-cream/50 rounded-3xl p-8 lg:p-10 border border-gray-100 hover:border-pcd-purple/10 hover:bg-white hover:shadow-xl hover:shadow-pcd-purple-dark/5 hover:-translate-y-1.5 transition-all duration-300">
-              <div className="w-14 h-14 rounded-2xl bg-pcd-purple/10 text-pcd-purple flex items-center justify-center mb-8 group-hover:bg-pcd-purple group-hover:text-white transition-colors duration-300">
+            <div className="group bg-pcd-cream/50 dark:bg-neutral-900/40 rounded-3xl p-8 lg:p-10 border border-gray-100 dark:border-neutral-800/80 hover:border-pcd-purple/10 dark:hover:border-pcd-yellow/20 hover:bg-white dark:hover:bg-neutral-900 hover:shadow-xl hover:shadow-pcd-purple-dark/5 hover:-translate-y-1.5 transition-all duration-300">
+              <div className="w-14 h-14 rounded-2xl bg-pcd-purple/10 dark:bg-pcd-yellow/10 text-pcd-purple dark:text-pcd-yellow flex items-center justify-center mb-8 group-hover:bg-pcd-purple dark:group-hover:bg-pcd-yellow group-hover:text-white dark:group-hover:text-pcd-purple transition-colors duration-300">
                 <Briefcase size={28} />
               </div>
-              <h3 className="text-2xl font-bold text-pcd-purple-dark mb-4 group-hover:text-pcd-purple transition-colors duration-300">
+              <h3 className="text-2xl font-bold text-pcd-purple-dark dark:text-neutral-100 mb-4 group-hover:text-pcd-purple dark:group-hover:text-pcd-yellow transition-colors duration-300">
                 Purposeful Career Development
               </h3>
-              <p className="text-gray-600 leading-relaxed mb-6 font-light">
+              <p className="text-gray-600 dark:text-neutral-300 leading-relaxed mb-6 font-light">
                 Aligning career choices with a God-given vision. A career is not merely a job or a paycheck, but the physical channel through which God's intent and grace is expressed in the world.
               </p>
-              <div className="flex items-center gap-2 text-pcd-purple font-semibold text-sm group-hover:gap-3 transition-all duration-300">
+              <div className="flex items-center gap-2 text-pcd-purple dark:text-pcd-yellow font-semibold text-sm group-hover:gap-3 transition-all duration-300">
                 Discover Career Paths <ArrowRight size={16} />
               </div>
             </div>
 
             {/* Card 3 */}
-            <div className="group bg-pcd-cream/50 rounded-3xl p-8 lg:p-10 border border-gray-100 hover:border-pcd-purple/10 hover:bg-white hover:shadow-xl hover:shadow-pcd-purple-dark/5 hover:-translate-y-1.5 transition-all duration-300">
-              <div className="w-14 h-14 rounded-2xl bg-pcd-purple/10 text-pcd-purple flex items-center justify-center mb-8 group-hover:bg-pcd-purple group-hover:text-white transition-colors duration-300">
+            <div className="group bg-pcd-cream/50 dark:bg-neutral-900/40 rounded-3xl p-8 lg:p-10 border border-gray-100 dark:border-neutral-800/80 hover:border-pcd-purple/10 dark:hover:border-pcd-yellow/20 hover:bg-white dark:hover:bg-neutral-900 hover:shadow-xl hover:shadow-pcd-purple-dark/5 hover:-translate-y-1.5 transition-all duration-300">
+              <div className="w-14 h-14 rounded-2xl bg-pcd-purple/10 dark:bg-pcd-yellow/10 text-pcd-purple dark:text-pcd-yellow flex items-center justify-center mb-8 group-hover:bg-pcd-purple dark:group-hover:bg-pcd-yellow group-hover:text-white dark:group-hover:text-pcd-purple transition-colors duration-300">
                 <Clock size={28} />
               </div>
-              <h3 className="text-2xl font-bold text-pcd-purple-dark mb-4 group-hover:text-pcd-purple transition-colors duration-300">
+              <h3 className="text-2xl font-bold text-pcd-purple-dark dark:text-neutral-100 mb-4 group-hover:text-pcd-purple dark:group-hover:text-pcd-yellow transition-colors duration-300">
                 Urgent Action & Stewardship
               </h3>
-              <p className="text-gray-600 leading-relaxed mb-6 font-light">
+              <p className="text-gray-600 dark:text-neutral-300 leading-relaxed mb-6 font-light">
                 Living intentionally with urgency and grace. Actively mastering your talents, managing opportunities as sacred trusts, and taking bold steps today for an eternal impact.
               </p>
-              <div className="flex items-center gap-2 text-pcd-purple font-semibold text-sm group-hover:gap-3 transition-all duration-300">
+              <div className="flex items-center gap-2 text-pcd-purple dark:text-pcd-yellow font-semibold text-sm group-hover:gap-3 transition-all duration-300">
                 Begin Live Action <ArrowRight size={16} />
               </div>
             </div>
@@ -170,11 +170,11 @@ export default async function Home() {
       </section>
 
       {/* 4. Intro Video Section */}
-      <section className="relative py-24 md:py-32 px-4 bg-pcd-cream">
+      <section className="relative py-24 md:py-32 px-4 bg-pcd-cream dark:bg-neutral-900/30 transition-colors duration-300">
         <div className="max-w-4xl mx-auto text-center">
           <div className="mb-12">
-            <h2 className="text-base font-bold text-pcd-purple uppercase tracking-wider mb-3">Learn More About Us</h2>
-            <p className="text-3xl sm:text-4xl font-extrabold text-pcd-purple-dark tracking-tight mb-4">
+            <h2 className="text-base font-bold text-pcd-purple dark:text-pcd-yellow uppercase tracking-wider mb-3">Learn More About Us</h2>
+            <p className="text-3xl sm:text-4xl font-extrabold text-pcd-purple-dark dark:text-neutral-100 tracking-tight mb-4">
               Watch: What is PCD?
             </p>
             <div className="w-12 h-1 bg-pcd-yellow mx-auto" />
@@ -215,15 +215,15 @@ export default async function Home() {
       </section>
 
       {/* 5. Testimonials */}
-      <section className="relative py-24 md:py-32 px-4 bg-white">
+      <section className="relative py-24 md:py-32 px-4 bg-white dark:bg-neutral-950 transition-colors duration-300">
         <div className="max-w-7xl mx-auto">
           <div className="text-center max-w-3xl mx-auto mb-20">
-            <h2 className="text-base font-bold text-pcd-purple uppercase tracking-wider mb-3">Participant Stories</h2>
-            <p className="text-3xl sm:text-4xl font-extrabold text-pcd-purple-dark tracking-tight mb-6">
+            <h2 className="text-base font-bold text-pcd-purple dark:text-pcd-yellow uppercase tracking-wider mb-3">Participant Stories</h2>
+            <p className="text-3xl sm:text-4xl font-extrabold text-pcd-purple-dark dark:text-neutral-100 tracking-tight mb-6">
               Hear from Our Alumni
             </p>
             <div className="w-16 h-1 bg-pcd-yellow mx-auto mb-6" />
-            <p className="text-gray-600 leading-relaxed text-lg">
+            <p className="text-gray-600 dark:text-neutral-300 leading-relaxed text-lg">
               Inspiring insights from young professionals globally who have found deep clarity and aligned their daily careers with God's design.
             </p>
           </div>
@@ -232,18 +232,18 @@ export default async function Home() {
             {testimonials.map((test) => (
               <div 
                 key={test._id}
-                className="relative bg-pcd-cream/40 rounded-3xl p-8 border border-gray-100 hover:bg-white hover:shadow-xl hover:border-pcd-purple/5 transition-all duration-300 flex flex-col justify-between"
+                className="relative bg-pcd-cream/40 dark:bg-neutral-900/30 rounded-3xl p-8 border border-gray-100 dark:border-neutral-800/80 hover:bg-white dark:hover:bg-neutral-900 hover:shadow-xl hover:border-pcd-purple/5 transition-all duration-300 flex flex-col justify-between"
               >
                 {/* Decorative quote mark */}
                 <span className="absolute top-4 right-6 text-7xl font-serif text-pcd-purple/5 select-none pointer-events-none">
                   “
                 </span>
                 
-                <p className="text-gray-600 leading-relaxed italic mb-8 font-light relative z-10">
+                <p className="text-gray-600 dark:text-neutral-300 leading-relaxed italic mb-8 font-light relative z-10">
                   "{test.quote}"
                 </p>
                 
-                <div className="flex items-center gap-4 border-t border-gray-100 pt-6">
+                <div className="flex items-center gap-4 border-t border-gray-100 dark:border-neutral-800 pt-6">
                   {test.avatarUrl ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img 
@@ -252,14 +252,14 @@ export default async function Home() {
                       className="w-12 h-12 rounded-full object-cover border border-pcd-yellow"
                     />
                   ) : (
-                    <div className="w-12 h-12 rounded-full bg-pcd-purple/10 text-pcd-purple border border-pcd-yellow flex items-center justify-center font-bold">
+                    <div className="w-12 h-12 rounded-full bg-pcd-purple/10 dark:bg-neutral-800 text-pcd-purple dark:text-pcd-yellow border border-pcd-yellow flex items-center justify-center font-bold">
                       <User size={20} />
                     </div>
                   )}
                   <div>
-                    <h4 className="font-bold text-pcd-purple-dark">{test.name}</h4>
-                    <p className="text-xs text-gray-500 font-medium">
-                      {test.role} &bull; <span className="text-pcd-purple/80">{test.location}</span>
+                    <h4 className="font-bold text-pcd-purple-dark dark:text-neutral-100">{test.name}</h4>
+                    <p className="text-xs text-gray-500 dark:text-neutral-400 font-medium">
+                      {test.role} &bull; <span className="text-pcd-purple/80 dark:text-pcd-yellow">{test.location}</span>
                     </p>
                   </div>
                 </div>
@@ -270,18 +270,18 @@ export default async function Home() {
       </section>
 
       {/* 6. Upcoming Events Preview */}
-      <section className="relative py-24 md:py-32 px-4 bg-pcd-cream">
+      <section className="relative py-24 md:py-32 px-4 bg-pcd-cream dark:bg-neutral-900/30 transition-colors duration-300">
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
             <div>
-              <h2 className="text-base font-bold text-pcd-purple uppercase tracking-wider mb-3">Live Gatherings</h2>
-              <p className="text-3xl sm:text-4xl font-extrabold text-pcd-purple-dark tracking-tight">
+              <h2 className="text-base font-bold text-pcd-purple dark:text-pcd-yellow uppercase tracking-wider mb-3">Live Gatherings</h2>
+              <p className="text-3xl sm:text-4xl font-extrabold text-pcd-purple-dark dark:text-neutral-100 tracking-tight">
                 Upcoming Seminars & Webinars
               </p>
             </div>
             <Link 
               href="/programmes" 
-              className="inline-flex items-center gap-2 text-pcd-purple font-bold hover:text-pcd-purple-light transition-colors group"
+              className="inline-flex items-center gap-2 text-pcd-purple dark:text-pcd-yellow font-bold hover:text-pcd-purple-light dark:hover:text-pcd-yellow-hover transition-colors group"
             >
               View Full Schedule <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
             </Link>
@@ -297,7 +297,7 @@ export default async function Home() {
               return (
                 <div 
                   key={ev._id}
-                  className="bg-white rounded-3xl p-8 border border-gray-100 flex flex-col sm:flex-row gap-6 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
+                  className="bg-white dark:bg-neutral-900 rounded-3xl p-8 border border-gray-100 dark:border-neutral-800 flex flex-col sm:flex-row gap-6 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
                 >
                   {/* Event calendar icon badge */}
                   <div className="flex-shrink-0 w-20 h-20 bg-pcd-purple rounded-2xl flex flex-col items-center justify-center text-white border-b-4 border-pcd-yellow">
@@ -307,14 +307,14 @@ export default async function Home() {
 
                   <div className="flex flex-col justify-between flex-grow">
                     <div>
-                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-pcd-purple bg-pcd-purple/5 px-2.5 py-1 rounded-md mb-3 border border-pcd-purple/10">
+                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-pcd-purple dark:text-pcd-yellow bg-pcd-purple/5 dark:bg-neutral-800 px-2.5 py-1 rounded-md mb-3 border border-pcd-purple/10 dark:border-neutral-700">
                         <Calendar size={12} /> {timeStr} &bull; {ev.location}
                       </span>
-                      <h3 className="text-xl font-bold text-pcd-purple-dark mb-2 hover:text-pcd-purple transition-colors">
+                      <h3 className="text-xl font-bold text-pcd-purple-dark dark:text-neutral-100 mb-2 hover:text-pcd-purple dark:hover:text-pcd-yellow transition-colors">
                         {ev.title}
                       </h3>
                       {ev.description && (
-                        <p className="text-sm text-gray-500 font-light line-clamp-2 mb-4 leading-relaxed">
+                        <p className="text-sm text-gray-500 dark:text-neutral-400 font-light line-clamp-2 mb-4 leading-relaxed">
                           {ev.description}
                         </p>
                       )}
@@ -337,18 +337,18 @@ export default async function Home() {
       </section>
 
       {/* 7. Latest Blog Posts */}
-      <section className="relative py-24 md:py-32 px-4 bg-white">
+      <section className="relative py-24 md:py-32 px-4 bg-white dark:bg-neutral-950 transition-colors duration-300">
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
             <div>
-              <h2 className="text-base font-bold text-pcd-purple uppercase tracking-wider mb-3">Resource Hub</h2>
-              <p className="text-3xl sm:text-4xl font-extrabold text-pcd-purple-dark tracking-tight">
+              <h2 className="text-base font-bold text-pcd-purple dark:text-pcd-yellow uppercase tracking-wider mb-3">Resource Hub</h2>
+              <p className="text-3xl sm:text-4xl font-extrabold text-pcd-purple-dark dark:text-neutral-100 tracking-tight">
                 Latest Purpose-Driven Articles
               </p>
             </div>
             <Link 
               href="/blog" 
-              className="inline-flex items-center gap-2 text-pcd-purple font-bold hover:text-pcd-purple-light transition-colors group"
+              className="inline-flex items-center gap-2 text-pcd-purple dark:text-pcd-yellow font-bold hover:text-pcd-purple-light dark:hover:text-pcd-yellow-hover transition-colors group"
             >
               Read All Articles <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
             </Link>
@@ -358,7 +358,7 @@ export default async function Home() {
             {posts.map((post) => (
               <article 
                 key={post._id}
-                className="group bg-white rounded-3xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col"
+                className="group bg-white dark:bg-neutral-900 rounded-3xl overflow-hidden border border-gray-100 dark:border-neutral-800 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col"
               >
                 {/* Article Cover Image Container */}
                 <div className="relative aspect-video w-full bg-pcd-purple-dark/10 overflow-hidden">
@@ -381,20 +381,20 @@ export default async function Home() {
 
                 <div className="p-6 lg:p-8 flex flex-col justify-between flex-grow">
                   <div>
-                    <span className="text-xs text-gray-400 font-medium mb-3 block">
+                    <span className="text-xs text-gray-400 dark:text-neutral-500 font-medium mb-3 block">
                       {new Date(post.publishedAt).toLocaleDateString('default', { month: 'long', day: 'numeric', year: 'numeric' })}
                     </span>
-                    <h3 className="text-xl font-bold text-pcd-purple-dark mb-3 group-hover:text-pcd-purple transition-colors line-clamp-2 leading-snug">
+                    <h3 className="text-xl font-bold text-pcd-purple-dark dark:text-neutral-100 mb-3 group-hover:text-pcd-purple dark:group-hover:text-pcd-yellow transition-colors line-clamp-2 leading-snug">
                       {post.title}
                     </h3>
-                    <p className="text-gray-500 text-sm font-light leading-relaxed line-clamp-3 mb-6">
+                    <p className="text-gray-500 dark:text-neutral-400 text-sm font-light leading-relaxed line-clamp-3 mb-6">
                       {post.excerpt}
                     </p>
                   </div>
 
                   <Link 
                     href={`/blog/${post.slug.current}`}
-                    className="inline-flex items-center gap-1.5 text-pcd-purple font-bold text-sm group/btn"
+                    className="inline-flex items-center gap-1.5 text-pcd-purple dark:text-pcd-yellow font-bold text-sm group/btn"
                   >
                     Read Full Article <ArrowRight size={14} className="group-hover/btn:translate-x-1 transition-transform" />
                   </Link>
@@ -406,7 +406,7 @@ export default async function Home() {
       </section>
 
       {/* 8. Newsletter CTA Banner */}
-      <section className="relative py-20 px-4 bg-white">
+      <section className="relative py-20 px-4 bg-white dark:bg-neutral-950 transition-colors duration-300">
         <div className="max-w-5xl mx-auto">
           <div className="relative rounded-3xl overflow-hidden bg-gradient-to-r from-pcd-purple-dark via-pcd-purple to-pcd-purple-light text-white px-8 py-12 md:p-16 shadow-2xl">
             {/* Grid background layer */}

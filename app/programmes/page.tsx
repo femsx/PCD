@@ -58,7 +58,7 @@ export default async function Programmes() {
   ];
 
   return (
-    <div className="bg-pcd-cream min-h-screen text-gray-800">
+    <div className="bg-pcd-cream dark:bg-neutral-950 min-h-screen text-gray-800 dark:text-neutral-105 transition-colors duration-300">
       
       {/* 1. Page Hero */}
       <section className="relative bg-pcd-purple text-white overflow-hidden py-24 lg:py-32">
@@ -81,11 +81,11 @@ export default async function Programmes() {
       {/* 2. Programme Overview */}
       <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <h2 className="text-3xl sm:text-4xl font-bold text-pcd-purple mb-4">
+          <h2 className="text-3xl sm:text-4xl font-bold text-pcd-purple dark:text-pcd-yellow mb-4">
             Programme Overview
           </h2>
           <div className="w-16 h-1.5 bg-pcd-yellow mx-auto rounded-full" />
-          <p className="mt-4 text-lg text-gray-600 max-w-2xl mx-auto">
+          <p className="mt-4 text-lg text-gray-600 dark:text-neutral-300 max-w-2xl mx-auto">
             A comprehensive overview of how the programme is structured, who it serves, and what you will experience.
           </p>
         </div>
@@ -95,24 +95,24 @@ export default async function Programmes() {
           {overviewCards.map((card, idx) => (
             <div 
               key={idx} 
-              className="bg-white rounded-2xl p-8 border border-gray-100 shadow-xl shadow-pcd-purple/5 hover:translate-y-[-4px] transition-transform duration-300 flex flex-col md:flex-row items-start gap-6"
+              className="bg-white dark:bg-neutral-900 rounded-2xl p-8 border border-gray-100 dark:border-neutral-800 shadow-xl hover:translate-y-[-4px] transition-all duration-300 flex flex-col md:flex-row items-start gap-6"
             >
               <div className="p-4 rounded-xl bg-pcd-purple flex-shrink-0">
                 {card.icon}
               </div>
               <div>
-                <h3 className="text-2xl font-bold text-pcd-purple mb-3">{card.title}</h3>
-                <p className="text-gray-600 leading-relaxed">{card.description}</p>
+                <h3 className="text-2xl font-bold text-pcd-purple dark:text-pcd-yellow mb-3">{card.title}</h3>
+                <p className="text-gray-600 dark:text-neutral-300 leading-relaxed">{card.description}</p>
               </div>
             </div>
           ))}
         </div>
 
         {/* Three Formats Header */}
-        <div className="bg-white rounded-3xl p-8 lg:p-12 shadow-2xl border border-gray-100 relative overflow-hidden">
+        <div className="bg-white dark:bg-neutral-900 rounded-3xl p-8 lg:p-12 shadow-2xl border border-gray-100 dark:border-neutral-800 relative overflow-hidden">
           <div className="absolute top-0 right-0 w-32 h-32 bg-pcd-yellow/10 rounded-full blur-2xl pointer-events-none" />
           
-          <h3 className="text-2xl lg:text-3xl font-extrabold text-pcd-purple text-center mb-10">
+          <h3 className="text-2xl lg:text-3xl font-extrabold text-pcd-purple dark:text-neutral-100 text-center mb-10">
             Three Powerful Formats of Engagement
           </h3>
           
@@ -120,12 +120,12 @@ export default async function Programmes() {
             {formats.map((format, idx) => (
               <div 
                 key={idx} 
-                className="bg-pcd-cream/50 rounded-2xl p-6 border border-pcd-purple/5 hover:bg-pcd-purple/5 transition-all duration-300"
+                className="bg-pcd-cream/50 dark:bg-neutral-950/40 rounded-2xl p-6 border border-pcd-purple/5 dark:border-neutral-800 hover:bg-pcd-purple/5 dark:hover:bg-neutral-900/60 transition-all duration-300"
               >
-                <h4 className="text-xl font-bold text-pcd-purple mb-3 border-b-2 border-pcd-yellow pb-2 inline-block">
+                <h4 className="text-xl font-bold text-pcd-purple dark:text-pcd-yellow mb-3 border-b-2 border-pcd-yellow pb-2 inline-block">
                   {format.title}
                 </h4>
-                <p className="text-gray-600 text-sm leading-relaxed mt-2">
+                <p className="text-gray-600 dark:text-neutral-300 text-sm leading-relaxed mt-2">
                   {format.description}
                 </p>
               </div>
@@ -189,35 +189,35 @@ export default async function Programmes() {
 
       {/* 4. Mentorship Section */}
       <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-white rounded-3xl overflow-hidden shadow-2xl border border-gray-100 flex flex-col lg:flex-row">
+        <div className="bg-white dark:bg-neutral-900 rounded-3xl overflow-hidden shadow-2xl border border-gray-100 dark:border-neutral-800 flex flex-col lg:flex-row">
           <div className="p-8 lg:p-16 flex-1 flex flex-col justify-center">
-            <span className="text-pcd-purple font-bold uppercase tracking-wider text-xs mb-2 block">
+            <span className="text-pcd-purple dark:text-pcd-yellow font-bold uppercase tracking-wider text-xs mb-2 block">
               1-on-1 Spiritual & Career Modeling
             </span>
-            <h2 className="text-3xl font-extrabold text-pcd-purple mb-6">
+            <h2 className="text-3xl font-extrabold text-pcd-purple dark:text-neutral-100 mb-6">
               Our Mentorship Framework
             </h2>
-            <p className="text-gray-600 leading-relaxed mb-6">
+            <p className="text-gray-600 dark:text-neutral-300 leading-relaxed mb-6">
               Mentorship is not an afterthought at PCD; it is the vital bridge where dynamic teachings translate into real-world application. Every participant is paired directly with a mentor who aligns with their sector or professional goals.
             </p>
-            <p className="text-gray-600 leading-relaxed mb-6 font-semibold">
+            <p className="text-gray-600 dark:text-neutral-200 leading-relaxed mb-6 font-semibold">
               Who are our Mentors?
             </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-gray-700">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-gray-700 dark:text-neutral-300">
               <div className="flex items-center space-x-2">
-                <CheckCircle className="w-5 h-5 text-pcd-purple" />
+                <CheckCircle className="w-5 h-5 text-pcd-purple dark:text-pcd-yellow" />
                 <span>Global Corporate Executives</span>
               </div>
               <div className="flex items-center space-x-2">
-                <CheckCircle className="w-5 h-5 text-pcd-purple" />
+                <CheckCircle className="w-5 h-5 text-pcd-purple dark:text-pcd-yellow" />
                 <span>Mature Theological Scholars</span>
               </div>
               <div className="flex items-center space-x-2">
-                <CheckCircle className="w-5 h-5 text-pcd-purple" />
+                <CheckCircle className="w-5 h-5 text-pcd-purple dark:text-pcd-yellow" />
                 <span>Experienced Tech Pioneers</span>
               </div>
               <div className="flex items-center space-x-2">
-                <CheckCircle className="w-5 h-5 text-pcd-purple" />
+                <CheckCircle className="w-5 h-5 text-pcd-purple dark:text-pcd-yellow" />
                 <span>Impact-Driven Entrepreneurs</span>
               </div>
             </div>
@@ -235,14 +235,14 @@ export default async function Programmes() {
       </section>
 
       {/* 5. How to Apply */}
-      <section className="py-20 bg-gray-50 border-t border-gray-100">
+      <section className="py-20 bg-gray-50 dark:bg-neutral-900/10 border-t border-gray-100 dark:border-neutral-850">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-3xl sm:text-4xl font-bold text-pcd-purple">
+            <h2 className="text-3xl sm:text-4xl font-bold text-pcd-purple dark:text-pcd-yellow">
               How to Apply
             </h2>
             <div className="w-16 h-1 bg-pcd-yellow mx-auto mt-4 rounded-full" />
-            <p className="text-gray-600 mt-4 max-w-md mx-auto">
+            <p className="text-gray-600 dark:text-neutral-300 mt-4 max-w-md mx-auto">
               Ready to embark on a guided journey to align your faith and career? Join the next cohort in three simple steps.
             </p>
           </div>
@@ -251,18 +251,18 @@ export default async function Programmes() {
             {steps.map((step, idx) => (
               <div 
                 key={idx} 
-                className="bg-white rounded-2xl p-8 border border-gray-100 shadow-lg relative overflow-hidden group hover:shadow-xl transition-shadow duration-300"
+                className="bg-white dark:bg-neutral-900 rounded-2xl p-8 border border-gray-100 dark:border-neutral-800 shadow-lg relative overflow-hidden group hover:shadow-xl transition-all duration-300"
               >
                 <div className="absolute top-0 right-0 w-24 h-24 bg-pcd-purple/[0.02] rounded-bl-full flex items-center justify-center font-bold text-pcd-purple/5 text-4xl group-hover:text-pcd-purple/10 transition-colors">
                   {step.number}
                 </div>
-                <div className="w-12 h-12 rounded-full bg-pcd-purple/5 flex items-center justify-center mb-6">
+                <div className="w-12 h-12 rounded-full bg-pcd-purple/5 dark:bg-neutral-800 flex items-center justify-center mb-6">
                   {step.icon}
                 </div>
-                <h3 className="text-xl font-bold text-pcd-purple mb-3">
+                <h3 className="text-xl font-bold text-pcd-purple dark:text-neutral-100 mb-3">
                   Step {step.number}: {step.title}
                 </h3>
-                <p className="text-gray-600 text-sm leading-relaxed">
+                <p className="text-gray-600 dark:text-neutral-300 text-sm leading-relaxed">
                   {step.description}
                 </p>
               </div>

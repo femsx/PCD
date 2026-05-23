@@ -84,7 +84,7 @@ export default function GalleryView({ initialItems }: GalleryViewProps) {
               className={`px-6 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 border ${
                 isActive
                   ? 'bg-pcd-purple border-pcd-purple text-white shadow-lg shadow-pcd-purple/20'
-                  : 'bg-white border-gray-200 text-gray-600 hover:border-pcd-purple/35 hover:text-pcd-purple'
+                  : 'bg-white dark:bg-neutral-900 border-gray-200 dark:border-neutral-800 text-gray-600 dark:text-neutral-350 hover:border-pcd-purple/35 dark:hover:border-pcd-yellow/35 hover:text-pcd-purple dark:hover:text-pcd-yellow'
               }`}
             >
               {category}
@@ -95,10 +95,10 @@ export default function GalleryView({ initialItems }: GalleryViewProps) {
 
       {/* Grid of Images */}
       {filteredItems.length === 0 ? (
-        <div className="text-center py-20 bg-white rounded-3xl border border-gray-100 shadow-sm">
-          <ImageIcon size={48} className="mx-auto text-gray-300 mb-4 stroke-[1.5]" />
-          <h3 className="text-xl font-bold text-pcd-purple-dark mb-2">No Images Found</h3>
-          <p className="text-gray-500 font-light max-w-sm mx-auto">
+        <div className="text-center py-20 bg-white dark:bg-neutral-900 rounded-3xl border border-gray-100 dark:border-neutral-800 shadow-sm">
+          <ImageIcon size={48} className="mx-auto text-gray-300 dark:text-neutral-600 mb-4 stroke-[1.5]" />
+          <h3 className="text-xl font-bold text-pcd-purple-dark dark:text-neutral-100 mb-2">No Images Found</h3>
+          <p className="text-gray-500 dark:text-neutral-400 font-light max-w-sm mx-auto">
             We are currently adding photos to the {selectedCategory} category. Please check back later!
           </p>
         </div>
@@ -108,7 +108,7 @@ export default function GalleryView({ initialItems }: GalleryViewProps) {
             <div
               key={item._id}
               onClick={() => setActiveIdx(index)}
-              className="group bg-white rounded-3xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col cursor-pointer"
+              className="group bg-white dark:bg-neutral-900 rounded-3xl overflow-hidden border border-gray-100 dark:border-neutral-800 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col cursor-pointer"
             >
               {/* Image Container */}
               <div className="relative aspect-[4/3] w-full bg-pcd-purple-dark/5 overflow-hidden">
@@ -120,7 +120,7 @@ export default function GalleryView({ initialItems }: GalleryViewProps) {
                     className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500"
                   />
                 ) : (
-                  <div className="absolute inset-0 flex items-center justify-center text-pcd-purple/10">
+                  <div className="absolute inset-0 flex items-center justify-center text-pcd-purple/10 dark:text-pcd-yellow/10">
                     <ImageIcon size={48} className="stroke-[1.5]" />
                   </div>
                 )}
@@ -141,17 +141,17 @@ export default function GalleryView({ initialItems }: GalleryViewProps) {
               {/* Title & Metadata details */}
               <div className="p-6 flex-grow flex flex-col justify-between">
                 <div>
-                  <h3 className="text-lg font-bold text-pcd-purple-dark group-hover:text-pcd-purple transition-colors mb-2 line-clamp-1">
+                  <h3 className="text-lg font-bold text-pcd-purple-dark dark:text-neutral-100 group-hover:text-pcd-purple dark:group-hover:text-pcd-yellow transition-colors mb-2 line-clamp-1">
                     {item.title}
                   </h3>
                   {item.description && (
-                    <p className="text-gray-500 text-sm font-light leading-relaxed line-clamp-2 mb-4">
+                    <p className="text-gray-500 dark:text-neutral-400 text-sm font-light leading-relaxed line-clamp-2 mb-4">
                       {item.description}
                     </p>
                   )}
                 </div>
                 
-                <div className="flex items-center gap-1.5 text-xs text-gray-400 font-medium border-t border-gray-50 pt-4">
+                <div className="flex items-center gap-1.5 text-xs text-gray-400 dark:text-neutral-500 font-medium border-t border-gray-50 dark:border-neutral-800 pt-4">
                   <Calendar size={13} />
                   <span>
                     {new Date(item.date).toLocaleDateString('default', {
@@ -175,7 +175,7 @@ export default function GalleryView({ initialItems }: GalleryViewProps) {
           <div className="absolute inset-0 cursor-default" onClick={handleClose} />
 
           {/* Core Lightbox Container */}
-          <div className="relative w-full max-w-5xl bg-white rounded-3xl overflow-hidden shadow-2xl z-10 flex flex-col md:flex-row h-auto max-h-[85vh] md:h-[650px] animate-in fade-in zoom-in-95 duration-200">
+          <div className="relative w-full max-w-5xl bg-white dark:bg-neutral-900 rounded-3xl overflow-hidden shadow-2xl z-10 flex flex-col md:flex-row h-auto max-h-[85vh] md:h-[650px] animate-in fade-in zoom-in-95 duration-200">
             
             {/* 1. Left Side: Photo Frame */}
             <div className="relative flex-grow bg-black flex items-center justify-center group h-[300px] md:h-full md:w-3/5">
@@ -210,12 +210,12 @@ export default function GalleryView({ initialItems }: GalleryViewProps) {
             </div>
 
             {/* 2. Right Side: Meta Details Panel */}
-            <div className="w-full md:w-2/5 p-6 sm:p-8 flex flex-col justify-between bg-white h-[250px] md:h-full overflow-y-auto border-t md:border-t-0 md:border-l border-gray-100">
+            <div className="w-full md:w-2/5 p-6 sm:p-8 flex flex-col justify-between bg-white dark:bg-neutral-900 h-[250px] md:h-full overflow-y-auto border-t md:border-t-0 md:border-l border-gray-100 dark:border-neutral-800">
               
               {/* Header Details */}
               <div>
                 <div className="flex items-center justify-between gap-4 mb-4">
-                  <span className="inline-flex px-3 py-1 rounded-full text-xs font-bold bg-pcd-purple/5 text-pcd-purple border border-pcd-purple/10">
+                  <span className="inline-flex px-3 py-1 rounded-full text-xs font-bold bg-pcd-purple/5 dark:bg-pcd-yellow/10 text-pcd-purple dark:text-pcd-yellow border border-pcd-purple/10 dark:border-neutral-800">
                     {currentItem.category}
                   </span>
                   
@@ -223,26 +223,26 @@ export default function GalleryView({ initialItems }: GalleryViewProps) {
                   <button
                     onClick={handleClose}
                     aria-label="Close Lightbox"
-                    className="p-1 rounded-full text-gray-400 hover:bg-gray-100 hover:text-gray-800 transition-colors"
+                    className="p-1 rounded-full text-gray-400 hover:bg-gray-100 dark:hover:bg-neutral-850 hover:text-gray-800 dark:hover:text-neutral-100 transition-colors"
                   >
                     <X size={20} />
                   </button>
                 </div>
 
-                <h2 className="text-xl sm:text-2xl font-bold text-pcd-purple-dark mb-4 leading-tight">
+                <h2 className="text-xl sm:text-2xl font-bold text-pcd-purple-dark dark:text-neutral-105 mb-4 leading-tight">
                   {currentItem.title}
                 </h2>
                 
                 {currentItem.description && (
-                  <p className="text-gray-600 text-sm font-light leading-relaxed mb-6">
+                  <p className="text-gray-600 dark:text-neutral-350 text-sm font-light leading-relaxed mb-6">
                     {currentItem.description}
                   </p>
                 )}
               </div>
 
               {/* Bottom Footer Details */}
-              <div className="border-t border-gray-100 pt-6">
-                <div className="flex items-center gap-2 text-xs text-gray-400 font-medium mb-4">
+              <div className="border-t border-gray-100 dark:border-neutral-800 pt-6">
+                <div className="flex items-center gap-2 text-xs text-gray-400 dark:text-neutral-500 font-medium mb-4">
                   <Calendar size={14} />
                   <span>
                     Taken on{' '}
@@ -255,7 +255,7 @@ export default function GalleryView({ initialItems }: GalleryViewProps) {
                 </div>
                 
                 {/* Index Indicator */}
-                <div className="text-xs text-gray-500 font-semibold flex items-center justify-between">
+                <div className="text-xs text-gray-500 dark:text-neutral-450 font-semibold flex items-center justify-between">
                   <span>Photo Detail</span>
                   <span>
                     {activeIdx + 1} of {filteredItems.length}

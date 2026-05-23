@@ -65,7 +65,7 @@ export default async function BlogDetails({ params }: Props) {
         return (
           <ul key={idx} className="space-y-3 my-6 list-none pl-1">
             {items.map((item, subIdx) => (
-              <li key={subIdx} className="flex items-start text-gray-700 text-sm sm:text-base leading-relaxed">
+              <li key={subIdx} className="flex items-start text-gray-700 dark:text-neutral-300 text-sm sm:text-base leading-relaxed">
                 <span className="w-2 h-2 rounded-full bg-pcd-yellow mr-3 mt-2.5 flex-shrink-0" />
                 <span>{item}</span>
               </li>
@@ -78,7 +78,7 @@ export default async function BlogDetails({ params }: Props) {
       if (/^\d+\.\s/.test(trimmed)) {
         const items = trimmed.split('\n').map(item => item.replace(/^\d+\.\s/, '').trim());
         return (
-          <ol key={idx} className="space-y-3 my-6 list-decimal pl-6 text-gray-700 text-sm sm:text-base leading-relaxed">
+          <ol key={idx} className="space-y-3 my-6 list-decimal pl-6 text-gray-700 dark:text-neutral-300 text-sm sm:text-base leading-relaxed">
             {items.map((item, subIdx) => (
               <li key={subIdx}>
                 <span>{item}</span>
@@ -90,7 +90,7 @@ export default async function BlogDetails({ params }: Props) {
 
       // Normal paragraph
       return (
-        <p key={idx} className="text-gray-700 text-sm sm:text-base leading-relaxed mb-6 font-light">
+        <p key={idx} className="text-gray-700 dark:text-neutral-300 text-sm sm:text-base leading-relaxed mb-6 font-light">
           {trimmed}
         </p>
       );
@@ -104,12 +104,12 @@ export default async function BlogDetails({ params }: Props) {
   const relatedPosts = allPosts.filter(p => p._id !== post._id).slice(0, 2);
 
   return (
-    <div className="bg-pcd-cream min-h-screen text-gray-800 pb-20">
+    <div className="bg-pcd-cream dark:bg-neutral-950 min-h-screen text-gray-800 dark:text-neutral-100 pb-20 transition-colors duration-300">
       
       {/* Article Hero Container */}
       <section className="bg-pcd-purple text-white py-16 sm:py-24 relative overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(253,215,0,0.1),transparent_50%)]" />
-        <div className="absolute bottom-0 left-0 w-full h-12 bg-gradient-to-t from-pcd-cream to-transparent" />
+        <div className="absolute bottom-0 left-0 w-full h-12 bg-gradient-to-t from-pcd-cream dark:from-neutral-950 to-transparent" />
         
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           
@@ -165,7 +165,7 @@ export default async function BlogDetails({ params }: Props) {
 
       {/* Main Core Reading Layout */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mt-8">
-        <div className="bg-white rounded-3xl p-8 sm:p-12 shadow-2xl border border-gray-100 relative overflow-hidden">
+        <div className="bg-white dark:bg-neutral-900 rounded-3xl p-8 sm:p-12 shadow-2xl border border-gray-100 dark:border-neutral-800 relative overflow-hidden">
           
           <div className="absolute top-0 right-0 w-32 h-32 bg-pcd-purple/[0.01] rounded-bl-full pointer-events-none" />
           
@@ -176,14 +176,14 @@ export default async function BlogDetails({ params }: Props) {
 
           {/* Author footer segment */}
           {post.author && (
-            <div className="mt-12 pt-8 border-t border-gray-100 flex flex-col sm:flex-row items-start sm:items-center space-y-4 sm:space-y-0 sm:space-x-6 bg-pcd-cream/30 p-6 rounded-2xl">
+            <div className="mt-12 pt-8 border-t border-gray-100 dark:border-neutral-850 flex flex-col sm:flex-row items-start sm:items-center space-y-4 sm:space-y-0 sm:space-x-6 bg-pcd-cream/30 dark:bg-neutral-950/40 p-6 rounded-2xl">
               <div className="w-14 h-14 rounded-full bg-pcd-purple flex items-center justify-center font-bold text-xl text-white shadow-md flex-shrink-0 uppercase">
                 {post.author.name.charAt(0)}
               </div>
               <div>
-                <h4 className="font-bold text-pcd-purple text-lg">{post.author.name}</h4>
+                <h4 className="font-bold text-pcd-purple dark:text-neutral-100 text-lg">{post.author.name}</h4>
                 <p className="text-sm text-pcd-yellow font-semibold">{post.author.role}</p>
-                <p className="text-gray-500 text-xs mt-1 leading-relaxed">
+                <p className="text-gray-500 dark:text-neutral-400 text-xs mt-1 leading-relaxed">
                   Dedicated to walking with cohort members to translate divine vision into exceptional career milestones and intentional daily stewardship.
                 </p>
               </div>
@@ -196,7 +196,7 @@ export default async function BlogDetails({ params }: Props) {
       {/* Related Teachings Recommendations */}
       {relatedPosts.length > 0 && (
         <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mt-16">
-          <h3 className="text-xl font-bold text-pcd-purple mb-6 flex items-center">
+          <h3 className="text-xl font-bold text-pcd-purple dark:text-neutral-100 mb-6 flex items-center">
             <BookOpen className="w-5 h-5 mr-2 text-pcd-yellow" />
             Keep Learning: Related Teachings
           </h3>
@@ -205,15 +205,15 @@ export default async function BlogDetails({ params }: Props) {
               <Link 
                 key={rel._id} 
                 href={`/blog/${rel.slug.current}`}
-                className="block bg-white rounded-2xl p-6 border border-gray-100 shadow-md hover:shadow-lg hover:translate-y-[-2px] transition-all duration-200"
+                className="block bg-white dark:bg-neutral-900 rounded-2xl p-6 border border-gray-100 dark:border-neutral-800 shadow-md hover:shadow-lg hover:translate-y-[-2px] transition-all duration-200"
               >
                 <span className="text-[10px] font-bold text-pcd-yellow bg-pcd-purple px-2 py-0.5 rounded-full uppercase tracking-wider">
                   {rel.category}
                 </span>
-                <h4 className="font-bold text-gray-900 mt-3 text-base sm:text-lg line-clamp-2 hover:text-pcd-purple transition-colors">
+                <h4 className="font-bold text-gray-900 dark:text-neutral-100 mt-3 text-base sm:text-lg line-clamp-2 hover:text-pcd-purple dark:hover:text-pcd-yellow transition-colors">
                   {rel.title}
                 </h4>
-                <p className="text-gray-500 text-xs mt-2 line-clamp-2 leading-relaxed">
+                <p className="text-gray-500 dark:text-neutral-400 text-xs mt-2 line-clamp-2 leading-relaxed">
                   {rel.excerpt}
                 </p>
               </Link>

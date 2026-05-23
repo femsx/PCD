@@ -8,7 +8,7 @@ export default async function GalleryPage() {
   const items = await getGalleryItems()
 
   return (
-    <div className="bg-pcd-cream min-h-screen pb-20">
+    <div className="bg-pcd-cream dark:bg-neutral-950 min-h-screen pb-20 transition-colors duration-300">
       
       {/* Hero Banner Header */}
       <section className="relative bg-gradient-to-br from-pcd-purple-dark via-pcd-purple to-pcd-purple-light text-white px-4 py-20 md:py-24 text-center overflow-hidden">
@@ -34,8 +34,8 @@ export default async function GalleryPage() {
 
         {/* Waves divider */}
         <div className="absolute bottom-0 left-0 w-full overflow-hidden leading-[0] translate-y-[1px]">
-          <svg className="relative block w-full h-[30px]" viewBox="0 0 1200 120" preserveAspectRatio="none" fill="#FAF9F6">
-            <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V0C26.9,8.75,57.05,18.3,87.43,26.24,143,40.83,203.22,50.21,321.39,56.44Z"></path>
+          <svg className="relative block w-full h-[30px]" viewBox="0 0 1200 120" preserveAspectRatio="none">
+            <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V0C26.9,8.75,57.05,18.3,87.43,26.24,143,40.83,203.22,50.21,321.39,56.44Z" className="fill-[#FAF9F6] dark:fill-[#0a0a0a]"></path>
           </svg>
         </div>
       </section>
