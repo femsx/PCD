@@ -2,96 +2,142 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { Menu, X } from 'lucide-react';
+import { usePathname } from 'next/navigation';
+import { 
+  Menu, 
+  X, 
+  Home, 
+  Award, 
+  Briefcase, 
+  BookOpen, 
+  Compass, 
+  Mail 
+} from 'lucide-react';
 import PcdLogo from '@/components/PcdLogo';
-import ThemeToggle from '@/components/ThemeToggle';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const pathname = usePathname();
 
   const toggleMenu = () => {
     setIsOpen(!isOpen);
   };
 
   const navLinks = [
-    { name: 'Home', href: '/' },
-    { name: 'About', href: '/about' },
-    { name: 'Programmes', href: '/programmes' },
-    { name: 'Blog', href: '/blog' },
-    { name: 'Gallery', href: '/gallery' },
-    { name: 'Contact', href: '/contact' },
+    { name: 'Home', href: '/', icon: Home },
+    { name: 'About', href: '/about', icon: Award },
+    { name: 'Programmes', href: '/programmes', icon: Briefcase },
+    { name: 'Blog', href: '/blog', icon: BookOpen },
+    { name: 'Gallery', href: '/gallery', icon: Compass },
+    { name: 'Contact', href: '/contact', icon: Mail },
   ];
 
   return (
-    <nav className="sticky top-0 z-50 bg-pcd-purple dark:bg-neutral-950/90 backdrop-blur-md shadow-md border-b border-pcd-purple-light/10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-20">
-          <div className="flex-shrink-0 flex items-center">
-            <Link href="/" className="flex items-center">
-              <PcdLogo height={56} className="text-white hover:scale-105 transition-transform" />
-            </Link>
-          </div>
-          
-          <div className="hidden md:flex items-center space-x-8">
-            {navLinks.map((link) => (
-              <Link 
-                key={link.name} 
-                href={link.href}
-                className="text-white/80 hover:text-pcd-yellow font-medium transition-colors"
-              >
-                {link.name}
+    <>
+      <nav className="sticky top-0 z-50 bg-pcd-purple-dark/85 backdrop-blur-xl border-b border-pcd-purple-light/20 transition-colors duration-300">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center h-20">
+            <div className="flex-shrink-0 flex items-center">
+              <Link href="/" className="flex items-center">
+                <PcdLogo height={52} className="text-white hover:scale-102 transition-transform" />
               </Link>
-            ))}
+            </div>
             
-            <div className="flex items-center space-x-4 border-l border-white/20 pl-6 text-white">
-              <ThemeToggle />
-              <Link 
-                href="/join"
-                className="bg-pcd-yellow text-pcd-purple font-bold py-2 px-6 rounded-full hover:bg-pcd-yellow-hover transition-colors shadow-sm"
+            <div className="hidden md:flex items-center space-x-8">
+              {navLinks.map((link) => {
+                const isActive = pathname === link.href;
+                return (
+                  <Link 
+                    key={link.name} 
+                    href={link.href}
+                    className={`font-space uppercase tracking-widest text-[13px] transition-colors duration-200 ${
+                      isActive ? 'text-pcd-yellow font-semibold' : 'text-white/80 hover:text-pcd-yellow'
+                    }`}
+                  >
+                    {link.name}
+                  </Link>
+                );
+              })}
+              
+              <div className="flex items-center space-x-4 border-l border-pcd-purple-light/20 pl-6">
+                <Link 
+                  href="/join"
+                  className="bg-pcd-yellow text-pcd-purple font-space font-bold uppercase tracking-wider text-xs py-2.5 px-6 rounded-none hover:bg-pcd-yellow-hover hover:scale-[1.02] active:scale-[0.98] transition-all shadow-md shadow-pcd-purple-dark/20 border border-pcd-yellow/20"
+                >
+                  Join the Programme
+                </Link>
+              </div>
+            </div>
+
+            <div className="md:hidden flex items-center space-x-4 text-white">
+              <button
+                onClick={toggleMenu}
+                className="text-white/80 hover:text-pcd-yellow focus:outline-none transition-colors"
+                aria-label="Toggle menu"
               >
-                Join the Programme
-              </Link>
+                {isOpen ? <X size={28} /> : <Menu size={28} />}
+              </button>
             </div>
           </div>
+        </div>
 
-          <div className="md:hidden flex items-center space-x-4 text-white">
-            <ThemeToggle />
-            <button
-              onClick={toggleMenu}
-              className="text-white hover:text-pcd-yellow focus:outline-none"
+        {/* Mobile slide-down menu */}
+        {isOpen && (
+          <div className="md:hidden bg-pcd-purple-dark border-b border-pcd-purple-light/20 shadow-2xl absolute w-full left-0">
+            <div className="px-4 pt-2 pb-6 space-y-1 sm:px-3">
+              {navLinks.map((link) => {
+                const isActive = pathname === link.href;
+                return (
+                  <Link
+                    key={link.name}
+                    href={link.href}
+                    className={`block px-3 py-2.5 rounded-none text-xs font-space uppercase tracking-widest transition-colors ${
+                      isActive ? 'text-pcd-yellow font-semibold bg-pcd-purple-light/10' : 'text-white/80 hover:text-pcd-yellow hover:bg-pcd-purple-light/10'
+                    }`}
+                    onClick={() => setIsOpen(false)}
+                  >
+                    {link.name}
+                  </Link>
+                );
+              })}
+              <div className="mt-4 px-3">
+                <Link
+                  href="/join"
+                  className="block w-full text-center bg-pcd-yellow text-pcd-purple font-space font-bold uppercase tracking-wider text-xs py-3 px-4 rounded-none shadow-md"
+                  onClick={() => setIsOpen(false)}
+                >
+                  Join the Programme
+                </Link>
+              </div>
+            </div>
+          </div>
+        )}
+      </nav>
+
+      {/* Floating Mobile Bottom Navigation Bar (app-like layout from AfroTalks) */}
+      <div className="md:hidden fixed bottom-0 left-0 right-0 z-50 h-16 bg-pcd-purple-dark/95 backdrop-blur-xl border-t border-pcd-purple-light/20 flex items-center justify-around px-2 pb-safe shadow-[0_-8px_30px_rgb(0,0,0,0.3)]">
+        {navLinks.map((link) => {
+          const Icon = link.icon;
+          const isActive = pathname === link.href;
+          return (
+            <Link
+              key={link.name}
+              href={link.href}
+              className={`relative flex flex-col items-center justify-center flex-1 h-full py-1 text-center transition-colors duration-200 ${
+                isActive ? 'text-pcd-yellow' : 'text-white/60 hover:text-pcd-yellow'
+              }`}
             >
-              {isOpen ? <X size={28} /> : <Menu size={28} />}
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* Mobile menu */}
-      {isOpen && (
-        <div className="md:hidden bg-pcd-purple dark:bg-neutral-950 shadow-lg absolute w-full left-0 border-b border-pcd-purple-light/20">
-          <div className="px-4 pt-2 pb-6 space-y-1 sm:px-3">
-            {navLinks.map((link) => (
-              <Link
-                key={link.name}
-                href={link.href}
-                className="block px-3 py-2 rounded-md text-base font-medium text-white/80 hover:text-pcd-yellow hover:bg-pcd-purple-dark/50"
-                onClick={() => setIsOpen(false)}
-              >
+              {isActive && (
+                <div className="absolute inset-x-4 top-0 h-0.5 bg-pcd-yellow rounded-full shadow-sm shadow-pcd-yellow/50" />
+              )}
+              <Icon size={18} />
+              <span className="text-[9px] font-space font-medium uppercase tracking-widest mt-1">
                 {link.name}
-              </Link>
-            ))}
-            <div className="mt-4 px-3">
-              <Link
-                href="/join"
-                className="block w-full text-center bg-pcd-yellow text-pcd-purple font-bold py-3 px-4 rounded-full hover:bg-pcd-yellow-hover transition-colors shadow-sm"
-                onClick={() => setIsOpen(false)}
-              >
-                Join the Programme
-              </Link>
-            </div>
-          </div>
-        </div>
-      )}
-    </nav>
+              </span>
+            </Link>
+          );
+        })}
+      </div>
+    </>
   );
 }

@@ -20,6 +20,7 @@ const config: Config = {
       },
       fontFamily: {
         creato: ['var(--font-creato)', 'sans-serif'],
+        space: ['var(--font-space)', 'sans-serif'],
       },
     },
   },

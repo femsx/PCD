@@ -50,21 +50,20 @@ export default function BlogIndex() {
   };
 
   return (
-    <div className="bg-pcd-cream dark:bg-neutral-950 min-h-screen text-gray-800 dark:text-neutral-100 pb-20 transition-colors duration-300">
+    <div className="bg-pcd-purple-dark min-h-screen text-white pb-20 transition-colors duration-300 pb-16 md:pb-0">
       
       {/* Page Hero */}
-      <section className="bg-pcd-purple text-white py-20 relative overflow-hidden">
+      <section className="bg-pcd-purple/30 text-white py-20 relative overflow-hidden border-b border-pcd-purple-light/20">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(253,215,0,0.1),transparent_50%)]" />
-        <div className="absolute bottom-0 left-0 w-full h-12 bg-gradient-to-t from-pcd-cream dark:from-neutral-950 to-transparent" />
         
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-          <span className="inline-block bg-pcd-yellow/10 border border-pcd-yellow/30 text-pcd-yellow px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider mb-4">
+          <span className="inline-block bg-pcd-yellow/10 border border-pcd-yellow/20 text-pcd-yellow px-4 py-1.5 rounded-none text-xs font-bold uppercase tracking-wider mb-4 font-space">
             Teachings, Stories & Insights
           </span>
-          <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight mb-4">
-            The PCD <span className="text-pcd-yellow">Resource Hub</span>
+          <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight mb-4 font-space uppercase">
+            The PCD <span className="text-gradient-gold">Resource Hub</span>
           </h1>
-          <p className="max-w-2xl mx-auto text-gray-200 text-sm sm:text-base leading-relaxed">
+          <p className="max-w-2xl mx-auto text-white/80 text-sm sm:text-base leading-relaxed font-light">
             Delve into rich spiritual foundations, strategic marketplace alignment methodologies, and daily guides for intentional kingdom stewardship.
           </p>
         </div>
@@ -75,8 +74,8 @@ export default function BlogIndex() {
         <div className="flex flex-col lg:flex-row gap-8 items-start">
           
           {/* Sidebar / Filters Column */}
-          <div className="w-full lg:w-80 bg-white dark:bg-neutral-900 rounded-3xl p-6 shadow-xl border border-gray-100 dark:border-neutral-800 lg:sticky lg:top-24 flex-shrink-0">
-            <h2 className="text-xl font-bold text-pcd-purple dark:text-neutral-100 mb-6 flex items-center">
+          <div className="w-full lg:w-80 bg-pcd-purple/30 rounded-none p-6 shadow-xl border border-pcd-purple-light/20 lg:sticky lg:top-24 flex-shrink-0 card-glow">
+            <h2 className="text-xl font-bold text-white mb-6 flex items-center font-space uppercase">
               <Filter className="w-5 h-5 mr-2 text-pcd-yellow" />
               Filter Content
             </h2>
@@ -88,14 +87,14 @@ export default function BlogIndex() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search articles..."
-                className="w-full px-4 py-3 pl-11 rounded-xl border border-gray-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 text-gray-800 dark:text-neutral-100 focus:outline-none focus:ring-2 focus:ring-pcd-purple dark:focus:ring-pcd-yellow focus:border-transparent transition-all text-sm"
+                className="w-full px-4 py-3 pl-11 rounded-none border border-pcd-purple-light/30 bg-pcd-purple-dark text-white focus:outline-none focus:border-pcd-yellow focus:ring-1 focus:ring-pcd-yellow transition-all text-sm font-light"
               />
-              <Search className="w-5 h-5 text-gray-400 absolute left-3.5 top-3.5" />
+              <Search className="w-5 h-5 text-white/40 absolute left-3.5 top-3.5" />
             </div>
 
             {/* Category Filter Buttons */}
             <div>
-              <h3 className="text-xs font-bold text-gray-400 tracking-wider uppercase mb-3">Categories</h3>
+              <h3 className="text-xs font-bold text-white/50 tracking-wider uppercase mb-3 font-space">Categories</h3>
               <div className="space-y-2">
                 {categories.map((cat) => {
                   const isActive = selectedCategory.toLowerCase() === cat.toLowerCase();
@@ -103,14 +102,14 @@ export default function BlogIndex() {
                     <button
                       key={cat}
                       onClick={() => setSelectedCategory(cat)}
-                      className={`w-full text-left px-4 py-3 rounded-xl text-sm font-semibold transition-all duration-200 flex justify-between items-center ${
+                      className={`w-full text-left px-4 py-3 rounded-none text-sm font-semibold transition-all duration-200 flex justify-between items-center font-space uppercase tracking-wide ${
                         isActive
-                          ? 'bg-pcd-purple text-white shadow-md'
-                          : 'bg-pcd-cream/50 dark:bg-neutral-950/40 text-gray-700 dark:text-neutral-350 hover:bg-pcd-purple/5 dark:hover:bg-neutral-800'
+                          ? 'bg-pcd-yellow text-pcd-purple shadow-md border border-pcd-yellow/10'
+                          : 'bg-pcd-purple-dark/50 border border-pcd-purple-light/20 text-white hover:bg-pcd-purple-light/10'
                       }`}
                     >
                       <span>{cat}</span>
-                      <ChevronRight className={`w-4 h-4 transition-transform ${isActive ? 'translate-x-0.5' : 'text-gray-400'}`} />
+                      <ChevronRight className={`w-4 h-4 transition-transform ${isActive ? 'translate-x-0.5 text-pcd-purple' : 'text-white/40'}`} />
                     </button>
                   );
                 })}
@@ -123,19 +122,19 @@ export default function BlogIndex() {
             {isLoading ? (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 {[1, 2, 3].map((n) => (
-                  <div key={n} className="bg-white dark:bg-neutral-900 rounded-3xl p-6 border border-gray-100 dark:border-neutral-800 shadow-md animate-pulse h-96" />
+                  <div key={n} className="bg-pcd-purple/30 rounded-none p-6 border border-pcd-purple-light/20 shadow-md animate-pulse h-96 card-glow" />
                 ))}
               </div>
             ) : filteredPosts.length === 0 ? (
-              <div className="bg-white dark:bg-neutral-900 rounded-3xl p-12 shadow-xl border border-gray-100 dark:border-neutral-800 text-center max-w-xl mx-auto">
-                <BookOpen className="w-16 h-16 text-gray-300 mx-auto mb-4" />
-                <h3 className="text-xl font-bold text-pcd-purple dark:text-neutral-100 mb-2">No Articles Found</h3>
-                <p className="text-gray-500 dark:text-neutral-400 text-sm">
+              <div className="bg-pcd-purple/30 rounded-none p-12 shadow-xl border border-pcd-purple-light/20 text-center max-w-xl mx-auto card-glow">
+                <BookOpen className="w-16 h-16 text-white/20 mx-auto mb-4" />
+                <h3 className="text-xl font-bold text-white mb-2 font-space uppercase">No Articles Found</h3>
+                <p className="text-white/60 text-sm font-light">
                   We couldn't find any resources matching your search queries or active filters. Try broadening your keywords.
                 </p>
                 <button
                   onClick={() => { setSearchQuery(''); setSelectedCategory('All'); }}
-                  className="mt-6 bg-pcd-yellow text-pcd-purple font-bold py-2.5 px-6 rounded-full hover:bg-pcd-yellow-hover transition-colors"
+                  className="mt-6 bg-pcd-yellow text-pcd-purple font-space font-bold uppercase tracking-wider text-xs py-3 px-6 rounded-none hover:bg-pcd-yellow-hover hover:scale-[1.02] transition-colors border border-pcd-yellow/20"
                 >
                   Clear Filters
                 </button>
@@ -145,29 +144,29 @@ export default function BlogIndex() {
                 {filteredPosts.map((post) => (
                   <article
                     key={post._id}
-                    className="bg-white dark:bg-neutral-900 rounded-3xl overflow-hidden shadow-xl border border-gray-100 dark:border-neutral-800 hover:shadow-2xl hover:translate-y-[-4px] transition-all duration-300 flex flex-col justify-between"
+                    className="bg-pcd-purple/30 rounded-none overflow-hidden shadow-xl border border-pcd-purple-light/20 hover:border-pcd-yellow/30 hover:shadow-2xl transition-all duration-300 flex flex-col justify-between card-glow"
                   >
                     <div>
-                      {/* Optional Header Image Placeholder or Pattern */}
-                      <div className="h-48 bg-pcd-purple relative overflow-hidden flex items-center justify-center">
-                        <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(71,0,103,0.95),rgba(106,5,148,0.8))]" />
+                      {/* Pattern Overlay instead of Image */}
+                      <div className="h-48 bg-pcd-purple-dark relative overflow-hidden flex items-center justify-center border-b border-pcd-purple-light/25">
+                        <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(71,0,103,0.95),rgba(45,0,65,0.8))]" />
                         <div className="absolute -bottom-20 -left-20 w-48 h-48 bg-pcd-yellow/10 rounded-full blur-3xl pointer-events-none" />
                         <div className="absolute -top-20 -right-20 w-48 h-48 bg-pcd-yellow/10 rounded-full blur-3xl pointer-events-none" />
-                        <span className="relative z-10 text-white font-extrabold text-2xl px-6 text-center leading-snug tracking-tight">
+                        <span className="relative z-10 text-white font-extrabold text-2xl px-6 text-center leading-snug tracking-tight font-space uppercase">
                           {post.title}
                         </span>
                         
                         {/* Floating Category Tag */}
-                        <span className="absolute top-4 left-4 z-10 bg-pcd-yellow text-pcd-purple font-bold text-[10px] uppercase tracking-widest px-3 py-1 rounded-full shadow">
+                        <span className="absolute top-4 left-4 z-10 bg-pcd-yellow text-pcd-purple font-black text-[10px] uppercase tracking-widest px-3 py-1 rounded-none shadow font-space">
                           {post.category}
                         </span>
                       </div>
 
                       <div className="p-6">
                         {/* Meta */}
-                        <div className="flex items-center space-x-4 text-gray-400 dark:text-neutral-500 text-xs mb-3">
+                        <div className="flex items-center space-x-4 text-white/40 text-xs mb-3 font-medium">
                           <span className="flex items-center">
-                            <Calendar className="w-3.5 h-3.5 mr-1" />
+                            <Calendar className="w-3.5 h-3.5 mr-1 text-pcd-yellow" />
                             {new Date(post.publishedAt).toLocaleDateString('en-US', {
                               month: 'short',
                               day: 'numeric',
@@ -175,36 +174,36 @@ export default function BlogIndex() {
                             })}
                           </span>
                           <span className="flex items-center">
-                            <Clock className="w-3.5 h-3.5 mr-1" />
+                            <Clock className="w-3.5 h-3.5 mr-1 text-pcd-yellow" />
                             {calculateReadingTime(post.content)}
                           </span>
                         </div>
 
                         {/* Title */}
-                        <h3 className="text-xl font-bold text-pcd-purple dark:text-neutral-100 mb-3 line-clamp-2 hover:text-pcd-purple-light dark:hover:text-pcd-yellow transition-colors">
+                        <h3 className="text-xl font-bold text-white mb-3 line-clamp-2 hover:text-pcd-yellow transition-colors font-space uppercase">
                           <Link href={`/blog/${post.slug.current}`}>
                             {post.title}
                           </Link>
                         </h3>
 
                         {/* Excerpt */}
-                        <p className="text-gray-600 dark:text-neutral-350 text-sm leading-relaxed mb-4 line-clamp-3">
+                        <p className="text-white/70 text-sm leading-relaxed mb-4 line-clamp-3 font-light">
                           {post.excerpt}
                         </p>
                       </div>
                     </div>
 
                     {/* Bottom Link Action */}
-                    <div className="px-6 pb-6 border-t border-gray-50 dark:border-neutral-800 pt-4 flex items-center justify-between text-xs font-bold text-pcd-purple dark:text-pcd-yellow hover:text-pcd-purple-light dark:hover:text-pcd-yellow-hover transition-colors">
+                    <div className="px-6 pb-6 border-t border-pcd-purple-light/20 pt-4 flex items-center justify-between text-xs font-bold text-pcd-yellow hover:text-pcd-yellow-hover transition-colors font-space">
                       <div className="flex items-center space-x-2">
                         {post.author && (
-                          <div className="w-6 h-6 rounded-full bg-pcd-purple/10 dark:bg-pcd-yellow/10 flex items-center justify-center font-bold text-[10px] text-pcd-purple dark:text-pcd-yellow uppercase">
+                          <div className="w-6 h-6 rounded-none bg-pcd-purple-dark border border-pcd-purple-light flex items-center justify-center font-bold text-[10px] text-pcd-yellow uppercase">
                             {post.author.name.charAt(0)}
                           </div>
                         )}
-                        <span className="text-gray-500 dark:text-neutral-400 font-medium">By {post.author?.name || "PCD Guide"}</span>
+                        <span className="text-white/50 font-medium">By {post.author?.name || "PCD Guide"}</span>
                       </div>
-                      <Link href={`/blog/${post.slug.current}`} className="flex items-center space-x-1 group">
+                      <Link href={`/blog/${post.slug.current}`} className="flex items-center space-x-1 group uppercase tracking-widest text-[10px]">
                         <span>Read Teaching</span>
                         <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                       </Link>

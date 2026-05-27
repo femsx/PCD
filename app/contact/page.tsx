@@ -103,16 +103,16 @@ export default function Contact() {
   };
 
   return (
-    <div className="bg-pcd-cream dark:bg-neutral-950 min-h-screen text-gray-800 dark:text-neutral-100 transition-colors duration-300">
+    <div className="bg-pcd-purple-dark min-h-screen text-white transition-colors duration-300 pb-16 md:pb-0">
       
       {/* 1. Header Hero */}
-      <section className="bg-pcd-purple text-white py-16 relative overflow-hidden">
+      <section className="bg-pcd-purple/30 text-white py-16 relative overflow-hidden border-b border-pcd-purple-light/20">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(253,215,0,0.1),transparent_50%)]" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-          <h1 className="text-4xl sm:text-5xl font-extrabold mb-4">
+          <h1 className="text-4xl sm:text-5xl font-extrabold mb-4 font-space uppercase">
             Get in Touch
           </h1>
-          <p className="max-w-2xl mx-auto text-gray-200 text-base sm:text-lg">
+          <p className="max-w-2xl mx-auto text-white/80 text-base sm:text-lg font-light">
             Have questions about our cohort programmes, partnerships, or mentorship tracks? Fill out the form below and our coordinators will reach out.
           </p>
         </div>
@@ -124,66 +124,66 @@ export default function Contact() {
           
           {/* Info Columns */}
           <div className="lg:col-span-4 space-y-8">
-            <div className="bg-white dark:bg-neutral-900 rounded-3xl p-8 shadow-xl border border-gray-100 dark:border-neutral-800">
-              <h2 className="text-2xl font-bold text-pcd-purple dark:text-pcd-yellow mb-6">Contact Information</h2>
+            <div className="bg-pcd-purple/30 rounded-none p-8 border border-pcd-purple-light/20 shadow-xl card-glow">
+              <h2 className="text-2xl font-bold text-white mb-6 font-space uppercase">Contact Info</h2>
               
               <div className="space-y-6">
                 <div className="flex items-start space-x-4">
-                  <div className="p-3 bg-pcd-purple/5 dark:bg-pcd-yellow/10 text-pcd-purple dark:text-pcd-yellow rounded-xl">
+                  <div className="p-3 bg-pcd-purple-dark border border-pcd-purple-light text-pcd-yellow rounded-none">
                     <Mail className="w-6 h-6" />
                   </div>
                   <div>
-                    <h3 className="font-bold text-gray-900 dark:text-neutral-105 text-sm">Email Us</h3>
-                    <p className="text-gray-600 dark:text-neutral-300 text-sm mt-1">info@pcdprogramme.org</p>
-                    <p className="text-gray-400 dark:text-neutral-500 text-xs mt-0.5">We respond within 24–48 hours</p>
+                    <h3 className="font-bold text-white text-sm font-space uppercase">Email Us</h3>
+                    <p className="text-white/70 text-sm mt-1">info@pcdprogramme.org</p>
+                    <p className="text-white/40 text-xs mt-0.5">We respond within 24–48 hours</p>
                   </div>
                 </div>
 
                 <div className="flex items-start space-x-4">
-                  <div className="p-3 bg-pcd-purple/5 dark:bg-pcd-yellow/10 text-pcd-purple dark:text-pcd-yellow rounded-xl">
+                  <div className="p-3 bg-pcd-purple-dark border border-pcd-purple-light text-pcd-yellow rounded-none">
                     <Phone className="w-6 h-6" />
                   </div>
                   <div>
-                    <h3 className="font-bold text-gray-900 dark:text-neutral-105 text-sm">Call or Text</h3>
-                    <p className="text-gray-600 dark:text-neutral-300 text-sm mt-1">+234 (0) 803 000 0000</p>
-                    <p className="text-gray-400 dark:text-neutral-500 text-xs mt-0.5">Mon - Fri, 9am - 5pm WAT</p>
+                    <h3 className="font-bold text-white text-sm font-space uppercase">Call or Text</h3>
+                    <p className="text-white/70 text-sm mt-1">+234 (0) 803 000 0000</p>
+                    <p className="text-white/40 text-xs mt-0.5">Mon - Fri, 9am - 5pm WAT</p>
                   </div>
                 </div>
 
                 <div className="flex items-start space-x-4">
-                  <div className="p-3 bg-pcd-purple/5 dark:bg-pcd-yellow/10 text-pcd-purple dark:text-pcd-yellow rounded-xl">
+                  <div className="p-3 bg-pcd-purple-dark border border-pcd-purple-light text-pcd-yellow rounded-none">
                     <MapPin className="w-6 h-6" />
                   </div>
                   <div>
-                    <h3 className="font-bold text-gray-900 dark:text-neutral-105 text-sm">Global HQ</h3>
-                    <p className="text-gray-600 dark:text-neutral-300 text-sm mt-1">Lagos, Nigeria</p>
-                    <p className="text-gray-400 dark:text-neutral-500 text-xs mt-0.5">Serving youth across Africa, UK, & North America</p>
+                    <h3 className="font-bold text-white text-sm font-space uppercase">Global HQ</h3>
+                    <p className="text-white/70 text-sm mt-1">Lagos, Nigeria</p>
+                    <p className="text-white/40 text-xs mt-0.5">Serving youth across Africa, UK, & North America</p>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div className="bg-pcd-purple text-white rounded-3xl p-8 shadow-2xl relative overflow-hidden">
+            <div className="bg-gradient-to-br from-pcd-purple-dark to-pcd-purple text-white rounded-none p-8 shadow-2xl relative overflow-hidden border border-pcd-purple-light/20">
               <div className="absolute bottom-0 right-0 w-32 h-32 bg-pcd-yellow/10 rounded-full blur-2xl pointer-events-none" />
-              <h3 className="text-xl font-bold mb-3">Notice for Applicants</h3>
-              <p className="text-sm text-gray-200 leading-relaxed">
-                If you are applying specifically for the upcoming cohort, please select <span className="text-pcd-yellow font-bold">"Programme Application"</span> as your subject. This ensures your request is routed instantly to our admissions panel.
+              <h3 className="text-xl font-bold mb-3 font-space uppercase">Notice for Applicants</h3>
+              <p className="text-sm text-white/80 leading-relaxed font-light">
+                If you are applying specifically for the upcoming cohort, please select <span className="text-pcd-yellow font-bold font-space uppercase">"Programme Application"</span> as your subject. This ensures your request is routed instantly to our admissions panel.
               </p>
             </div>
           </div>
 
           {/* Form Column */}
           <div className="lg:col-span-8">
-            <div className="bg-white dark:bg-neutral-900 rounded-3xl p-8 sm:p-10 shadow-2xl border border-gray-100 dark:border-neutral-800">
-              <h2 className="text-2xl font-bold text-pcd-purple dark:text-pcd-yellow mb-6">Send Us a Message</h2>
+            <div className="bg-pcd-purple/30 rounded-none p-8 sm:p-10 border border-pcd-purple-light/20 shadow-2xl card-glow">
+              <h2 className="text-2xl font-bold text-white mb-6 font-space uppercase">Send Us a Message</h2>
               
               {/* Alert Feedback Messages */}
               {submitStatus === 'success' && (
-                <div className="mb-6 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-2xl p-4 flex items-start space-x-3">
-                  <CheckCircle className="w-5 h-5 text-emerald-600 mt-0.5 flex-shrink-0" />
+                <div className="mb-6 bg-emerald-950/80 border border-emerald-500/30 text-white rounded-none p-4 flex items-start space-x-3">
+                  <CheckCircle className="w-5 h-5 text-emerald-400 mt-0.5 flex-shrink-0" />
                   <div>
-                    <h4 className="font-bold text-sm">Message Sent Successfully!</h4>
-                    <p className="text-xs text-emerald-600 mt-1">
+                    <h4 className="font-bold text-sm font-space uppercase">Message Sent Successfully!</h4>
+                    <p className="text-xs text-white/80 mt-1">
                       Thank you for contacting PCD. We have received your submission and our cohort coordinators will email you shortly.
                     </p>
                   </div>
@@ -191,11 +191,11 @@ export default function Contact() {
               )}
 
               {submitStatus === 'error' && (
-                <div className="mb-6 bg-red-50 border border-red-200 text-red-800 rounded-2xl p-4 flex items-start space-x-3">
-                  <AlertCircle className="w-5 h-5 text-red-600 mt-0.5 flex-shrink-0" />
+                <div className="mb-6 bg-red-950/80 border border-red-500/30 text-white rounded-none p-4 flex items-start space-x-3">
+                  <AlertCircle className="w-5 h-5 text-red-400 mt-0.5 flex-shrink-0" />
                   <div>
-                    <h4 className="font-bold text-sm">Form Submission Error</h4>
-                    <p className="text-xs text-red-600 mt-1">{errorMessage}</p>
+                    <h4 className="font-bold text-sm font-space uppercase">Form Submission Error</h4>
+                    <p className="text-xs text-white/80 mt-1">{errorMessage}</p>
                   </div>
                 </div>
               )}
@@ -203,7 +203,7 @@ export default function Contact() {
               <form onSubmit={handleFormSubmit} className="space-y-6">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <div>
-                    <label htmlFor="name" className="block text-sm font-semibold text-gray-700 dark:text-neutral-250 mb-2">
+                    <label htmlFor="name" className="block text-sm font-semibold text-white/85 mb-2 font-space uppercase tracking-wider">
                       Full Name *
                     </label>
                     <input
@@ -212,13 +212,13 @@ export default function Contact() {
                       required
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      placeholder="e.g. Sarah Jenkins"
-                      className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 text-gray-800 dark:text-neutral-100 focus:outline-none focus:ring-2 focus:ring-pcd-purple dark:focus:ring-pcd-yellow focus:border-transparent transition-all"
+                      placeholder="Sarah Jenkins"
+                      className="w-full px-4 py-3 rounded-none border border-pcd-purple-light/30 bg-pcd-purple-dark text-white focus:outline-none focus:border-pcd-yellow focus:ring-1 focus:ring-pcd-yellow transition-all text-sm font-light"
                     />
                   </div>
 
                   <div>
-                    <label htmlFor="email" className="block text-sm font-semibold text-gray-700 dark:text-neutral-250 mb-2">
+                    <label htmlFor="email" className="block text-sm font-semibold text-white/85 mb-2 font-space uppercase tracking-wider">
                       Email Address *
                     </label>
                     <input
@@ -227,29 +227,29 @@ export default function Contact() {
                       required
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      placeholder="e.g. sarah@example.com"
-                      className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 text-gray-800 dark:text-neutral-100 focus:outline-none focus:ring-2 focus:ring-pcd-purple dark:focus:ring-pcd-yellow focus:border-transparent transition-all"
+                      placeholder="sarah@example.com"
+                      className="w-full px-4 py-3 rounded-none border border-pcd-purple-light/30 bg-pcd-purple-dark text-white focus:outline-none focus:border-pcd-yellow focus:ring-1 focus:ring-pcd-yellow transition-all text-sm font-light"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <div>
-                    <label htmlFor="phone" className="block text-sm font-semibold text-gray-700 dark:text-neutral-250 mb-2">
-                      Phone Number <span className="text-gray-400 dark:text-neutral-400 font-normal">(Optional)</span>
+                    <label htmlFor="phone" className="block text-sm font-semibold text-white/85 mb-2 font-space uppercase tracking-wider">
+                      Phone Number <span className="text-white/40 font-normal">(Optional)</span>
                     </label>
                     <input
                       type="tel"
                       id="phone"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      placeholder="e.g. +234 803 000 0000"
-                      className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 text-gray-800 dark:text-neutral-100 focus:outline-none focus:ring-2 focus:ring-pcd-purple dark:focus:ring-pcd-yellow focus:border-transparent transition-all"
+                      placeholder="+234 803 000 0000"
+                      className="w-full px-4 py-3 rounded-none border border-pcd-purple-light/30 bg-pcd-purple-dark text-white focus:outline-none focus:border-pcd-yellow focus:ring-1 focus:ring-pcd-yellow transition-all text-sm font-light"
                     />
                   </div>
 
                   <div>
-                    <label htmlFor="subject" className="block text-sm font-semibold text-gray-700 dark:text-neutral-250 mb-2">
+                    <label htmlFor="subject" className="block text-sm font-semibold text-white/85 mb-2 font-space uppercase tracking-wider">
                       Subject of Inquiry *
                     </label>
                     <select
@@ -257,7 +257,7 @@ export default function Contact() {
                       required
                       value={subject}
                       onChange={(e) => setSubject(e.target.value)}
-                      className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 text-gray-800 dark:text-neutral-100 focus:outline-none focus:ring-2 focus:ring-pcd-purple dark:focus:ring-pcd-yellow focus:border-transparent transition-all"
+                      className="w-full px-4 py-3 rounded-none border border-pcd-purple-light/30 bg-pcd-purple-dark text-white focus:outline-none focus:border-pcd-yellow focus:ring-1 focus:ring-pcd-yellow transition-all text-sm font-light"
                     >
                       <option value="General Enquiry">General Enquiry</option>
                       <option value="Programme Application">Programme Application</option>
@@ -269,7 +269,7 @@ export default function Contact() {
                 </div>
 
                 <div>
-                  <label htmlFor="message" className="block text-sm font-semibold text-gray-700 dark:text-neutral-250 mb-2">
+                  <label htmlFor="message" className="block text-sm font-semibold text-white/85 mb-2 font-space uppercase tracking-wider">
                     Your Message *
                   </label>
                   <textarea
@@ -279,23 +279,23 @@ export default function Contact() {
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="Tell us a little bit about yourself, why you want to connect, or what you expect from the programme..."
-                    className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 text-gray-800 dark:text-neutral-100 focus:outline-none focus:ring-2 focus:ring-pcd-purple dark:focus:ring-pcd-yellow focus:border-transparent transition-all resize-none"
+                    className="w-full px-4 py-3 rounded-none border border-pcd-purple-light/30 bg-pcd-purple-dark text-white focus:outline-none focus:border-pcd-yellow focus:ring-1 focus:ring-pcd-yellow transition-all text-sm resize-none font-light"
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full bg-pcd-purple dark:bg-pcd-yellow text-white dark:text-pcd-purple font-bold py-4 px-6 rounded-xl hover:bg-pcd-purple-light dark:hover:bg-pcd-yellow-hover transition-colors shadow-lg flex items-center justify-center space-x-2 disabled:opacity-70 disabled:cursor-not-allowed group"
+                  className="w-full bg-pcd-yellow text-pcd-purple font-space font-bold uppercase tracking-wider text-xs py-4 px-6 rounded-none hover:bg-pcd-yellow-hover hover:scale-[1.01] active:scale-[0.99] transition-all shadow-lg flex items-center justify-center space-x-2 disabled:opacity-70 disabled:cursor-not-allowed group border border-pcd-yellow/20"
                 >
                   {isSubmitting ? (
                     <>
-                      <Clock className="w-5 h-5 animate-spin" />
+                      <Clock className="w-4 h-4 animate-spin" />
                       <span>Sending Message...</span>
                     </>
                   ) : (
                     <>
-                      <Send className="w-5 h-5 group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform" />
+                      <Send className="w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform" />
                       <span>Submit Inquiry</span>
                     </>
                   )}
@@ -308,16 +308,16 @@ export default function Contact() {
       </section>
 
       {/* 3. Simple FAQ Accordion Section */}
-      <section className="py-20 bg-white dark:bg-neutral-950 border-t border-gray-100 dark:border-neutral-900 transition-colors duration-300">
+      <section className="py-20 bg-pcd-purple-dark border-t border-pcd-purple-light/10 transition-colors duration-300">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <div className="w-12 h-12 bg-pcd-purple/5 dark:bg-pcd-yellow/10 text-pcd-purple dark:text-pcd-yellow rounded-full flex items-center justify-center mx-auto mb-4">
+            <div className="w-12 h-12 bg-pcd-purple/40 border border-pcd-purple-light text-pcd-yellow rounded-none flex items-center justify-center mx-auto mb-4">
               <HelpCircle className="w-6 h-6" />
             </div>
-            <h2 className="text-3xl font-extrabold text-pcd-purple dark:text-neutral-100">
+            <h2 className="text-3xl font-extrabold text-white font-space uppercase">
               Frequently Asked Questions
             </h2>
-            <p className="text-gray-600 dark:text-neutral-350 mt-2">
+            <p className="text-white/75 mt-2 font-light">
               Everything you need to know about the PCD cohort, requirements, and formatting.
             </p>
           </div>
@@ -328,28 +328,28 @@ export default function Contact() {
               return (
                 <div 
                   key={index}
-                  className="border border-gray-200 dark:border-neutral-800 rounded-2xl overflow-hidden transition-all duration-300 bg-pcd-cream/20 dark:bg-neutral-900/10"
+                  className="border border-pcd-purple-light/20 rounded-none overflow-hidden transition-all duration-300 bg-pcd-purple/10"
                 >
                   <button
                     onClick={() => toggleFAQ(index)}
-                    className="w-full flex justify-between items-center px-6 py-5 text-left bg-white dark:bg-neutral-900 hover:bg-gray-50 dark:hover:bg-neutral-800 focus:outline-none transition-colors"
+                    className="w-full flex justify-between items-center px-6 py-5 text-left bg-pcd-purple/30 hover:bg-pcd-purple/50 focus:outline-none transition-colors"
                   >
-                    <span className="font-bold text-gray-900 dark:text-neutral-100 text-sm sm:text-base pr-4">
+                    <span className="font-bold text-white text-sm sm:text-base pr-4 font-space uppercase">
                       {faq.question}
                     </span>
                     {isOpen ? (
-                      <ChevronUp className="w-5 h-5 text-pcd-purple dark:text-pcd-yellow flex-shrink-0" />
+                      <ChevronUp className="w-5 h-5 text-pcd-yellow flex-shrink-0" />
                     ) : (
-                      <ChevronDown className="w-5 h-5 text-pcd-purple dark:text-pcd-yellow flex-shrink-0" />
+                      <ChevronDown className="w-5 h-5 text-pcd-yellow flex-shrink-0" />
                     )}
                   </button>
                   
                   <div
                     className={`transition-all duration-300 overflow-hidden ${
-                      isOpen ? 'max-h-60 opacity-100 border-t border-gray-100 dark:border-neutral-800' : 'max-h-0 opacity-0'
+                      isOpen ? 'max-h-60 opacity-100 border-t border-pcd-purple-light/20' : 'max-h-0 opacity-0'
                     }`}
                   >
-                    <p className="px-6 py-5 text-gray-600 dark:text-neutral-300 text-sm leading-relaxed bg-white dark:bg-neutral-900">
+                    <p className="px-6 py-5 text-white/70 text-sm leading-relaxed bg-pcd-purple/20 font-light">
                       {faq.answer}
                     </p>
                   </div>
