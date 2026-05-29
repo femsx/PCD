@@ -1,10 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import WhatsAppButton from "@/components/WhatsAppButton";
-import { ThemeProvider } from "@/components/ThemeProvider";
+import LayoutWrapper from "@/components/LayoutWrapper";
 
 const creatoFont = localFont({
   src: [
@@ -45,15 +42,11 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
       </head>
       <body className={`${creatoFont.variable} font-creato bg-pcd-purple-dark text-white antialiased`}>
-        <ThemeProvider>
-          <Navbar />
-          <main className="min-h-screen">
-            {children}
-          </main>
-          <WhatsAppButton />
-          <Footer />
-        </ThemeProvider>
+        <LayoutWrapper>
+          {children}
+        </LayoutWrapper>
       </body>
     </html>
   );
 }
+
