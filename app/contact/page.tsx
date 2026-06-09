@@ -27,7 +27,7 @@ export default function Contact() {
   const faqs: FAQItem[] = [
     {
       question: "Who is eligible to apply for the PCD Programme?",
-      answer: "The PCD cohort is specifically designed for young adults, graduating students, and early-career professionals (typically ages 16–30) globally. If you desire to understand your God-given purpose, align your profession with a divine vision, and cultivate excellence in the marketplace, you are highly eligible."
+      answer: "The PCD Programme is specifically designed for young adults, graduating students, and early-career professionals (typically ages 16–30) globally. If you desire to understand your God-given purpose, align your profession with a divine vision, and cultivate excellence in the marketplace, you are highly eligible."
     },
     {
       question: "Is PCD affiliated with a specific church or denomination?",
@@ -35,15 +35,15 @@ export default function Contact() {
     },
     {
       question: "What is the cost of attending the programme?",
-      answer: "The PCD Programme is entirely free for all selected candidates. It is fully sponsored by partners who believe in investing in the next generation. However, admission is highly competitive, and accepted candidates must commit to full attendance, cohort participation, and mentorship expectations."
+      answer: "The PCD Programme is entirely free for all selected candidates. It is fully sponsored by partners who believe in investing in the next generation. However, admission is highly competitive, and accepted candidates must commit to full attendance, programme participation, and mentorship expectations."
     },
     {
       question: "Can I participate if I am living outside Nigeria?",
-      answer: "Yes, absolutely! PCD is a global brand. The curriculum is delivered virtually via our online learning hub, Zoom, and group channels. We have alumni and active mentors participating from London, Houston, Toronto, Lagos, and beyond. Session times are arranged to be as accommodating as possible across time zones."
+      answer: "Yes, absolutely! PCD is a global brand. The curriculum is delivered virtually via our online learning hub, Zoom, and group channels. We have participants and active mentors participating from London, Houston, Toronto, Lagos, and beyond. Session times are arranged to be as accommodating as possible across time zones."
     },
     {
       question: "How does the mentor matching process work?",
-      answer: "Once accepted into the cohort, our team reviews your career aspirations, current professional level, and spiritual goals. We then pair you directly with a seasoned Christian professional within your specific field (e.g. software engineering, corporate law, finance, entrepreneurship) for direct 1-on-1 coaching."
+      answer: "Once accepted into the programme, our team reviews your career aspirations, current professional level, and spiritual goals. We then pair you directly with a seasoned Christian professional within your specific field (e.g. software engineering, corporate law, finance, entrepreneurship) for direct 1-on-1 coaching."
     }
   ];
 
@@ -113,7 +113,7 @@ export default function Contact() {
             Get in Touch
           </h1>
           <p className="max-w-2xl mx-auto text-white/80 text-base sm:text-lg font-light">
-            Have questions about our cohort programmes, partnerships, or mentorship tracks? Fill out the form below and our coordinators will reach out.
+            Have questions about our programmes, partnerships, or mentorship tracks? Fill out the form below and our coordinators will reach out.
           </p>
         </div>
       </section>
@@ -167,7 +167,7 @@ export default function Contact() {
               <div className="absolute bottom-0 right-0 w-32 h-32 bg-pcd-yellow/10 rounded-full blur-2xl pointer-events-none" />
               <h3 className="text-xl font-bold mb-3 font-space uppercase">Notice for Applicants</h3>
               <p className="text-sm text-white/80 leading-relaxed font-light">
-                If you are applying specifically for the upcoming cohort, please select <span className="text-pcd-yellow font-bold font-space uppercase">"Programme Application"</span> as your subject. This ensures your request is routed instantly to our admissions panel.
+                If you are applying specifically for the upcoming Blueprint Series, please select <span className="text-pcd-yellow font-bold font-space uppercase">"Programme Application"</span> as your subject. This ensures your request is routed instantly to our admissions panel.
               </p>
             </div>
           </div>
@@ -184,7 +184,7 @@ export default function Contact() {
                   <div>
                     <h4 className="font-bold text-sm font-space uppercase">Message Sent Successfully!</h4>
                     <p className="text-xs text-white/80 mt-1">
-                      Thank you for contacting PCD. We have received your submission and our cohort coordinators will email you shortly.
+                      Thank you for contacting PCD. We have received your submission and our program coordinators will email you shortly.
                     </p>
                   </div>
                 </div>
@@ -318,7 +318,7 @@ export default function Contact() {
               Frequently Asked Questions
             </h2>
             <p className="text-white/75 mt-2 font-light">
-              Everything you need to know about the PCD cohort, requirements, and formatting.
+              Everything you need to know about the PCD Programme, requirements, and formatting.
             </p>
           </div>
 

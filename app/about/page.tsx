@@ -155,7 +155,7 @@ export default async function About() {
                   </li>
                   <li className="flex items-start gap-3">
                     <span className="flex-shrink-0 w-6 h-6 rounded-none bg-pcd-purple-dark border border-pcd-purple-light text-pcd-yellow flex items-center justify-center font-bold text-xs">2</span>
-                    <span className="text-white/80 font-light"><strong className="font-bold text-white font-space">Career Development:</strong> Aligning professional choices with a God-given vision.</span>
+                    <span className="text-white/80 font-light"><strong className="font-bold text-white font-space">Career Definition:</strong> Aligning professional choices with a God-given vision.</span>
                   </li>
                   <li className="flex items-start gap-3">
                     <span className="flex-shrink-0 w-6 h-6 rounded-none bg-pcd-purple-dark border border-pcd-purple-light text-pcd-yellow flex items-center justify-center font-bold text-xs">3</span>

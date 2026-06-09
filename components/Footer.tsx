@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import PcdLogo from '@/components/PcdLogo';
 
 export default function Footer() {
   return (
@@ -8,9 +9,9 @@ export default function Footer() {
           
           {/* Column 1: Brand */}
           <div className="space-y-4">
-            <h3 className="text-2xl font-bold flex items-center font-space">
-              PCD <span className="ml-2 px-2 py-0.5 bg-pcd-yellow text-pcd-purple text-[10px] tracking-wider uppercase font-semibold border border-pcd-yellow/20">2.0</span>
-            </h3>
+            <Link href="/" className="inline-block">
+              <PcdLogo height={44} className="text-white hover:scale-[1.02] transition-transform" />
+            </Link>
             <p className="text-white/70 text-sm leading-relaxed max-w-xs font-light">
               Discovering purpose, aligning careers with divine vision, and living intentionally to impact the world.
             </p>
@@ -30,7 +31,10 @@ export default function Footer() {
                 <Link href="/programmes" className="hover:text-pcd-yellow hover:translate-x-1 inline-block transition-all">Programmes</Link>
               </li>
               <li>
-                <Link href="/blog" className="hover:text-pcd-yellow hover:translate-x-1 inline-block transition-all">Blog / Articles</Link>
+                <Link href="/teachings" className="hover:text-pcd-yellow hover:translate-x-1 inline-block transition-all">Teachings</Link>
+              </li>
+              <li>
+                <Link href="/books" className="hover:text-pcd-yellow hover:translate-x-1 inline-block transition-all">Recommended Books</Link>
               </li>
               <li>
                 <Link href="/gallery" className="hover:text-pcd-yellow hover:translate-x-1 inline-block transition-all">Media Gallery</Link>
@@ -85,7 +89,7 @@ export default function Footer() {
         </div>
         
         <div className="border-t border-pcd-purple-light/20 pt-8 text-center text-white/40 text-xs font-light tracking-wide">
-          <p>&copy; {new Date().getFullYear()} Purpose and Career Development (PCD). All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} Purpose and Career Definition (PCD). All rights reserved.</p>
         </div>
       </div>
     </footer>

@@ -11,7 +11,9 @@ import {
   Briefcase, 
   BookOpen, 
   Compass, 
-  Mail 
+  Mail,
+  Book,
+  GraduationCap
 } from 'lucide-react';
 import PcdLogo from '@/components/PcdLogo';
 
@@ -27,7 +29,8 @@ export default function Navbar() {
     { name: 'Home', href: '/', icon: Home },
     { name: 'About', href: '/about', icon: Award },
     { name: 'Programmes', href: '/programmes', icon: Briefcase },
-    { name: 'Blog', href: '/blog', icon: BookOpen },
+    { name: 'Teachings', href: '/teachings', icon: GraduationCap },
+    { name: 'Books', href: '/books', icon: Book },
     { name: 'Gallery', href: '/gallery', icon: Compass },
     { name: 'Contact', href: '/contact', icon: Mail },
   ];
@@ -43,14 +46,14 @@ export default function Navbar() {
               </Link>
             </div>
             
-            <div className="hidden md:flex items-center space-x-8">
+            <div className="hidden md:flex items-center space-x-4 lg:space-x-6">
               {navLinks.map((link) => {
                 const isActive = pathname === link.href;
                 return (
                   <Link 
                     key={link.name} 
                     href={link.href}
-                    className={`font-space uppercase tracking-widest text-[13px] transition-colors duration-200 ${
+                    className={`font-space uppercase tracking-widest text-[12px] lg:text-[13px] transition-colors duration-200 ${
                       isActive ? 'text-pcd-yellow font-semibold' : 'text-white/80 hover:text-pcd-yellow'
                     }`}
                   >
@@ -59,12 +62,12 @@ export default function Navbar() {
                 );
               })}
               
-              <div className="flex items-center space-x-4 border-l border-pcd-purple-light/20 pl-6">
+              <div className="flex items-center space-x-4 border-l border-pcd-purple-light/20 pl-4 lg:pl-6">
                 <Link 
                   href="/join"
-                  className="bg-pcd-yellow text-pcd-purple font-space font-bold uppercase tracking-wider text-xs py-2.5 px-6 rounded-none hover:bg-pcd-yellow-hover hover:scale-[1.02] active:scale-[0.98] transition-all shadow-md shadow-pcd-purple-dark/20 border border-pcd-yellow/20"
+                  className="bg-pcd-yellow text-pcd-purple font-space font-bold uppercase tracking-wider text-xs py-2.5 px-4 lg:px-6 rounded-none hover:bg-pcd-yellow-hover hover:scale-[1.02] active:scale-[0.98] transition-all shadow-md shadow-pcd-purple-dark/20 border border-pcd-yellow/20"
                 >
-                  Join the Programme
+                  Join the Movement
                 </Link>
               </div>
             </div>
@@ -106,7 +109,7 @@ export default function Navbar() {
                   className="block w-full text-center bg-pcd-yellow text-pcd-purple font-space font-bold uppercase tracking-wider text-xs py-3 px-4 rounded-none shadow-md"
                   onClick={() => setIsOpen(false)}
                 >
-                  Join the Programme
+                  Join the Movement
                 </Link>
               </div>
             </div>
@@ -116,27 +119,29 @@ export default function Navbar() {
 
       {/* Floating Mobile Bottom Navigation Bar (app-like layout from AfroTalks) */}
       <div className="md:hidden fixed bottom-0 left-0 right-0 z-50 h-16 bg-pcd-purple-dark/95 backdrop-blur-xl border-t border-pcd-purple-light/20 flex items-center justify-around px-2 pb-safe shadow-[0_-8px_30px_rgb(0,0,0,0.3)]">
-        {navLinks.map((link) => {
-          const Icon = link.icon;
-          const isActive = pathname === link.href;
-          return (
-            <Link
-              key={link.name}
-              href={link.href}
-              className={`relative flex flex-col items-center justify-center flex-1 h-full py-1 text-center transition-colors duration-200 ${
-                isActive ? 'text-pcd-yellow' : 'text-white/60 hover:text-pcd-yellow'
-              }`}
-            >
-              {isActive && (
-                <div className="absolute inset-x-4 top-0 h-0.5 bg-pcd-yellow rounded-full shadow-sm shadow-pcd-yellow/50" />
-              )}
-              <Icon size={18} />
-              <span className="text-[9px] font-space font-medium uppercase tracking-widest mt-1">
-                {link.name}
-              </span>
-            </Link>
-          );
-        })}
+        {navLinks
+          .filter((link) => ['Home', 'Programmes', 'Teachings', 'Books', 'Contact'].includes(link.name))
+          .map((link) => {
+            const Icon = link.icon;
+            const isActive = pathname === link.href;
+            return (
+              <Link
+                key={link.name}
+                href={link.href}
+                className={`relative flex flex-col items-center justify-center flex-1 h-full py-1 text-center transition-colors duration-200 ${
+                  isActive ? 'text-pcd-yellow' : 'text-white/60 hover:text-pcd-yellow'
+                }`}
+              >
+                {isActive && (
+                  <div className="absolute inset-x-4 top-0 h-0.5 bg-pcd-yellow rounded-full shadow-sm shadow-pcd-yellow/50" />
+                )}
+                <Icon size={18} />
+                <span className="text-[9px] font-space font-medium uppercase tracking-widest mt-1">
+                  {link.name}
+                </span>
+              </Link>
+            );
+          })}
       </div>
     </>
   );

@@ -26,7 +26,7 @@ export default async function GalleryPage() {
             Our <span className="text-gradient-gold">Journey</span> in Focus
           </h1>
           <p className="text-base sm:text-lg text-white/80 max-w-2xl mx-auto font-light leading-relaxed">
-            A visual record of our global community. Explore photos from retreats, live seminars, cohort discussions, and mentorship roundtables across the world.
+            A visual record of our global community. Explore photos from teaching series, live seminars, programme events, and mentorship roundtables across the world.
           </p>
         </div>
 

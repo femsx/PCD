@@ -3,9 +3,7 @@
 import React from 'react';
 
 export default function WhatsAppButton() {
-  // [REPLACE WITH REAL WHATSAPP NUMBER]
-  // Change "1234567890" to your organization's actual WhatsApp phone number including country code (without + or spaces)
-  const phoneNumber = "1234567890"; 
+  const phoneNumber = "2349080393294"; 
   const message = encodeURIComponent("Hi PCD, I'd like to find out more about the programme.");
   const whatsappUrl = `https://wa.me/${phoneNumber}?text=${message}`;
 

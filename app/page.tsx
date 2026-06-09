@@ -60,7 +60,7 @@ export default async function Home() {
               href="/join" 
               className="w-full sm:w-auto px-8 py-4 bg-pcd-yellow text-pcd-purple font-space font-bold uppercase tracking-wider text-xs rounded-none shadow-lg hover:bg-pcd-yellow-hover hover:scale-[1.02] active:scale-[0.98] transition-all text-center border border-pcd-yellow/20"
             >
-              Join the Programme
+              Join the Movement
             </Link>
             <Link 
               href="#pillars" 
@@ -117,7 +117,7 @@ export default async function Home() {
                 <Briefcase size={24} />
               </div>
               <h3 className="text-xl font-bold text-white mb-4 font-space group-hover:text-pcd-yellow transition-colors duration-300 uppercase tracking-wide">
-                Career Development
+                Career Definition
               </h3>
               <p className="text-white/70 leading-relaxed mb-6 font-light text-sm sm:text-base">
                 Aligning career choices with a God-given vision. A career is not merely a job or a paycheck, but the physical channel through which God's intent and grace is expressed in the world.
@@ -154,7 +154,7 @@ export default async function Home() {
             <div>
               <span className="text-xs font-bold text-pcd-yellow font-space uppercase tracking-widest mb-3 block">Weekly Agenda</span>
               <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight font-space uppercase">
-                What's Happening: <span className="text-gradient-sunset">The Cohort Journey</span>
+                What's Happening: <span className="text-gradient-sunset">The Blueprint Series Journey</span>
               </h2>
             </div>
             <Link 
@@ -165,56 +165,102 @@ export default async function Home() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-5 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             
             {/* Step 1 */}
-            <div className="relative group bg-pcd-purple/30 p-8 border border-pcd-purple-light/20 hover:border-pcd-yellow/30 transition-all duration-300 card-glow rounded-none">
-              <div className="absolute top-0 inset-x-0 h-1 bg-pcd-purple-light group-hover:bg-pcd-yellow transition-colors duration-300" />
-              <span className="text-[10px] font-space font-bold uppercase tracking-wider text-pcd-yellow mb-4 block">WEEK 1-3</span>
-              <h4 className="font-bold font-space text-base text-white uppercase mb-2 group-hover:text-pcd-yellow transition-colors">Identity Shift</h4>
-              <p className="text-white/60 text-xs font-light leading-relaxed">
-                Breaking old paradigms, discovering spiritual keys, and building solid faith self-identity.
-              </p>
+            <div className="relative group bg-pcd-purple/30 p-8 border border-pcd-purple-light/20 hover:border-pcd-yellow/30 transition-all duration-300 card-glow rounded-none flex flex-col justify-between">
+              <div>
+                <div className="absolute top-0 inset-x-0 h-1 bg-pcd-purple-light group-hover:bg-pcd-yellow transition-colors duration-300" />
+                <span className="text-[10px] font-space font-bold uppercase tracking-wider text-pcd-yellow mb-4 block">MAY 15TH-17TH</span>
+                <h4 className="font-bold font-space text-base text-white uppercase mb-2 group-hover:text-pcd-yellow transition-colors">Identity: The Original Blueprint</h4>
+                <p className="text-white/60 text-xs font-light leading-relaxed">
+                  Knowing who you are before the world tells you. Discovering your true spiritual identity.
+                </p>
+              </div>
             </div>
 
             {/* Step 2 */}
-            <div className="relative group bg-pcd-purple/30 p-8 border border-pcd-purple-light/20 hover:border-pcd-yellow/30 transition-all duration-300 card-glow rounded-none">
-              <div className="absolute top-0 inset-x-0 h-1 bg-pcd-purple-light group-hover:bg-pcd-yellow transition-colors duration-300" />
-              <span className="text-[10px] font-space font-bold uppercase tracking-wider text-pcd-yellow mb-4 block">WEEK 4-6</span>
-              <h4 className="font-bold font-space text-base text-white uppercase mb-2 group-hover:text-pcd-yellow transition-colors">Gift Mapping</h4>
-              <p className="text-white/60 text-xs font-light leading-relaxed">
-                Identifying your raw gifts and aligning them with target modern market strategy structures.
-              </p>
+            <div className="relative group bg-pcd-purple/30 p-8 border border-pcd-purple-light/20 hover:border-pcd-yellow/30 transition-all duration-300 card-glow rounded-none flex flex-col justify-between">
+              <div>
+                <div className="absolute top-0 inset-x-0 h-1 bg-pcd-purple-light group-hover:bg-pcd-yellow transition-colors duration-300" />
+                <span className="text-[10px] font-space font-bold uppercase tracking-wider text-pcd-yellow mb-4 block">JUNE 12TH-14TH</span>
+                <h4 className="font-bold font-space text-base text-white uppercase mb-2 group-hover:text-pcd-yellow transition-colors">You Were Sent Here</h4>
+                <p className="text-white/60 text-xs font-light leading-relaxed">
+                  Understanding calling and assignment, mapping career paths onto a God-given vision.
+                </p>
+              </div>
             </div>
 
             {/* Step 3 */}
-            <div className="relative group bg-pcd-purple/30 p-8 border border-pcd-purple-light/20 hover:border-pcd-yellow/30 transition-all duration-300 card-glow rounded-none">
-              <div className="absolute top-0 inset-x-0 h-1 bg-pcd-purple-light group-hover:bg-pcd-yellow transition-colors duration-300" />
-              <span className="text-[10px] font-space font-bold uppercase tracking-wider text-pcd-yellow mb-4 block">WEEK 7-8</span>
-              <h4 className="font-bold font-space text-base text-white uppercase mb-2 group-hover:text-pcd-yellow transition-colors">Market Mastery</h4>
-              <p className="text-white/60 text-xs font-light leading-relaxed">
-                Optimizing LinkedIn, compiling elite CV profiles, and polishing master communication keys.
-              </p>
+            <div className="relative group bg-pcd-purple/30 p-8 border border-pcd-purple-light/20 hover:border-pcd-yellow/30 transition-all duration-300 card-glow rounded-none flex flex-col justify-between">
+              <div>
+                <div className="absolute top-0 inset-x-0 h-1 bg-pcd-purple-light group-hover:bg-pcd-yellow transition-colors duration-300" />
+                <span className="text-[10px] font-space font-bold uppercase tracking-wider text-pcd-yellow mb-4 block">JULY 10TH-12TH</span>
+                <h4 className="font-bold font-space text-base text-white uppercase mb-2 group-hover:text-pcd-yellow transition-colors">Wired: Passion & Potential</h4>
+                <p className="text-white/60 text-xs font-light leading-relaxed">
+                  Unlocking the gifts, interests, and strengths uniquely wired into your design.
+                </p>
+              </div>
             </div>
 
             {/* Step 4 */}
-            <div className="relative group bg-pcd-purple/30 p-8 border border-pcd-purple-light/20 hover:border-pcd-yellow/30 transition-all duration-300 card-glow rounded-none">
-              <div className="absolute top-0 inset-x-0 h-1 bg-pcd-purple-light group-hover:bg-pcd-yellow transition-colors duration-300" />
-              <span className="text-[10px] font-space font-bold uppercase tracking-wider text-pcd-yellow mb-4 block">WEEK 9-10</span>
-              <h4 className="font-bold font-space text-base text-white uppercase mb-2 group-hover:text-pcd-yellow transition-colors">Mentor Labs</h4>
-              <p className="text-white/60 text-xs font-light leading-relaxed">
-                Direct live placement advisory matching you to active global industry market mentors.
-              </p>
+            <div className="relative group bg-pcd-purple/30 p-8 border border-pcd-purple-light/20 hover:border-pcd-yellow/30 transition-all duration-300 card-glow rounded-none flex flex-col justify-between">
+              <div>
+                <div className="absolute top-0 inset-x-0 h-1 bg-pcd-purple-light group-hover:bg-pcd-yellow transition-colors duration-300" />
+                <span className="text-[10px] font-space font-bold uppercase tracking-wider text-pcd-yellow mb-4 block">AUGUST 14TH-16TH</span>
+                <h4 className="font-bold font-space text-base text-white uppercase mb-2 group-hover:text-pcd-yellow transition-colors">It's All Part of the Plan</h4>
+                <p className="text-white/60 text-xs font-light leading-relaxed">
+                  How your story, background, pain, and experiences are preparation for leadership.
+                </p>
+              </div>
             </div>
 
             {/* Step 5 */}
-            <div className="relative group bg-pcd-purple/30 p-8 border border-pcd-purple-light/20 hover:border-pcd-yellow/30 transition-all duration-300 card-glow rounded-none">
-              <div className="absolute top-0 inset-x-0 h-1 bg-pcd-purple-light group-hover:bg-pcd-yellow transition-colors duration-300" />
-              <span className="text-[10px] font-space font-bold uppercase tracking-wider text-pcd-yellow mb-4 block">WEEK 11-12</span>
-              <h4 className="font-bold font-space text-base text-white uppercase mb-2 group-hover:text-pcd-yellow transition-colors">Commissioning</h4>
-              <p className="text-white/60 text-xs font-light leading-relaxed">
-                Drafting an urgent 1-year action plan and launching into your physical career assignment.
-              </p>
+            <div className="relative group bg-pcd-purple/30 p-8 border border-pcd-purple-light/20 hover:border-pcd-yellow/30 transition-all duration-300 card-glow rounded-none flex flex-col justify-between">
+              <div>
+                <div className="absolute top-0 inset-x-0 h-1 bg-pcd-purple-light group-hover:bg-pcd-yellow transition-colors duration-300" />
+                <span className="text-[10px] font-space font-bold uppercase tracking-wider text-pcd-yellow mb-4 block">SEPTEMBER 11TH-13TH</span>
+                <h4 className="font-bold font-space text-base text-white uppercase mb-2 group-hover:text-pcd-yellow transition-colors">Vision & Strategy</h4>
+                <p className="text-white/60 text-xs font-light leading-relaxed">
+                  Turning purpose into a plan and professional roadmap you can actually execute.
+                </p>
+              </div>
+            </div>
+
+            {/* Step 6 */}
+            <div className="relative group bg-pcd-purple/30 p-8 border border-pcd-purple-light/20 hover:border-pcd-yellow/30 transition-all duration-300 card-glow rounded-none flex flex-col justify-between">
+              <div>
+                <div className="absolute top-0 inset-x-0 h-1 bg-pcd-purple-light group-hover:bg-pcd-yellow transition-colors duration-300" />
+                <span className="text-[10px] font-space font-bold uppercase tracking-wider text-pcd-yellow mb-4 block">OCTOBER 16TH-18TH</span>
+                <h4 className="font-bold font-space text-base text-white uppercase mb-2 group-hover:text-pcd-yellow transition-colors">The Engine: Faith</h4>
+                <p className="text-white/60 text-xs font-light leading-relaxed">
+                  Living and working with intention, moral conviction, and divine direction.
+                </p>
+              </div>
+            </div>
+
+            {/* Step 7 */}
+            <div className="relative group bg-pcd-purple/30 p-8 border border-pcd-purple-light/20 hover:border-pcd-yellow/30 transition-all duration-300 card-glow rounded-none flex flex-col justify-between">
+              <div>
+                <div className="absolute top-0 inset-x-0 h-1 bg-pcd-purple-light group-hover:bg-pcd-yellow transition-colors duration-300" />
+                <span className="text-[10px] font-space font-bold uppercase tracking-wider text-pcd-yellow mb-4 block">NOVEMBER 13TH-15TH</span>
+                <h4 className="font-bold font-space text-base text-white uppercase mb-2 group-hover:text-pcd-yellow transition-colors">Relationships & Community</h4>
+                <p className="text-white/60 text-xs font-light leading-relaxed">
+                  Mentorship, industry networks, mutual accountability, and collaboration.
+                </p>
+              </div>
+            </div>
+
+            {/* Step 8 */}
+            <div className="relative group bg-pcd-purple/30 p-8 border border-pcd-purple-light/20 hover:border-pcd-yellow/30 transition-all duration-300 card-glow rounded-none flex flex-col justify-between">
+              <div>
+                <div className="absolute top-0 inset-x-0 h-1 bg-pcd-purple-light group-hover:bg-pcd-yellow transition-colors duration-300" />
+                <span className="text-[10px] font-space font-bold uppercase tracking-wider text-pcd-yellow mb-4 block">DECEMBER 11TH-13TH</span>
+                <h4 className="font-bold font-space text-base text-white uppercase mb-2 group-hover:text-pcd-yellow transition-colors">Finish What You Started</h4>
+                <p className="text-white/60 text-xs font-light leading-relaxed">
+                  How to sustain purpose, walk in marketplace excellence, and finish strong.
+                </p>
+              </div>
             </div>
 
           </div>
@@ -395,7 +441,7 @@ export default async function Home() {
           <div className="text-center max-w-3xl mx-auto mb-20">
             <h2 className="text-sm font-bold text-pcd-yellow font-space uppercase tracking-widest mb-3">Participant Stories</h2>
             <p className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-6 font-space uppercase">
-              Hear from Our Alumni
+              Hear Our Testimonies
             </p>
             <div className="w-16 h-0.5 bg-gradient-gold mx-auto mb-6" />
             <p className="text-white/80 leading-relaxed text-lg font-light">

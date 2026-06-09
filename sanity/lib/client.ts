@@ -60,10 +60,37 @@ export interface GalleryItem {
   _id: string
   title: string
   description?: string
-  category: 'Cohorts' | 'Seminars' | 'Retreats' | 'Community'
+  category: 'Seminars' | 'Teaching Series' | 'Events'
   date: string
   imageUrl?: string
 }
+
+export interface Teaching {
+  _id: string
+  title: string
+  speaker: string
+  duration?: string
+  date?: string
+  category: string
+  description?: string
+  imageUrl?: string
+  studySheetUrl?: string
+  spotifyUrl?: string
+  youtubeUrl?: string
+}
+
+export interface Book {
+  _id: string
+  title: string
+  subtitle?: string
+  author: string
+  category: string
+  coverImageUrl?: string
+  description: any[] // Portable Text block array
+  purchaseUrl?: string
+  workbookUrl?: string
+}
+
 
 // Configured with placeholders, falling back to beautiful mock data for a global brand
 const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || 'PLACEHOLDER_ID'
@@ -220,7 +247,7 @@ const MOCK_MILESTONES: Milestone[] = [
     _id: 'mock-mile-1',
     year: '2023',
     title: 'The Vision Conceived',
-    description: 'PCD was founded as a faith-inspired initiative to address the critical gap between professional career development and spiritual identity among young people.',
+    description: 'PCD was founded as a faith-inspired initiative to address the critical gap between professional career definition and spiritual identity among young people.',
   },
   {
     _id: 'mock-mile-2',
@@ -260,8 +287,8 @@ const MOCK_TEAM: TeamMember[] = [
 const MOCK_CURRICULUM: CurriculumModule[] = [
   {
     _id: 'mock-curr-1',
-    title: 'Defining Purpose',
-    description: 'Discovering your identity and sovereign why. Learn to quiet external expectations and listen to God\'s intentional call.',
+    title: 'Identity: The Original Blueprint',
+    description: 'Knowing who you are before the world tells you. Discovering your true spiritual identity in Christ and understanding why you exist in this season.',
     outcomes: [
       'Define your spiritual gifts and unique redemptive design.',
       'Deconstruct cultural timeline pressures and vocational anxieties.',
@@ -270,32 +297,72 @@ const MOCK_CURRICULUM: CurriculumModule[] = [
   },
   {
     _id: 'mock-curr-2',
-    title: 'Strategic Career Alignment',
-    description: 'Mapping professional skills, passions, and markets onto a God-given vision. Understand your career as a channel for kingdom impact.',
+    title: 'You Were Sent Here',
+    description: 'Understanding calling and assignment. Map professional skills, passions, and markets onto a God-given vision to understand your career as a channel for kingdom impact.',
     outcomes: [
-      'Evaluate career options using a faith-driven alignment rubric.',
-      'Develop high-value marketplace skills that command influence and respect.',
-      'Create a 5-year strategic career roadmap that honors your calling.'
+      'Identify your specific sphere of influence and career assignment.',
+      'Align your skills and market opportunities with divine positioning.',
+      'Formulate an action plan to fulfill your calling in your chosen industry.'
     ]
   },
   {
     _id: 'mock-curr-3',
-    title: 'Alignment with Divine Vision',
-    description: 'Co-creating your future with the Holy Spirit. Learn to submit strategic professional planning to sovereign directions and timing.',
+    title: 'Wired: Passion and Potential',
+    description: 'Unlocking the gifts, interests and strengths wired into you. Explore how your innate capabilities and desires are designed for marketplace excellence.',
     outcomes: [
-      'Establish spiritual habits for daily career guidance and peace.',
-      'Identify and navigate divine transitions, waiting seasons, and open doors.',
-      'Master marketplace self-leadership and ethics anchored in Christian integrity.'
+      'Assess and map your natural talents, strengths, and spiritual gifts.',
+      'Identify the alignment between your passions and professional avenues.',
+      'Harness your potential to create value and influence in your career.'
     ]
   },
   {
     _id: 'mock-curr-4',
-    title: 'Intentional Living',
-    description: 'Living with bold urgency, grace, and deliberate action. Master personal stewardship to make a lasting eternal legacy.',
+    title: 'It\'s All Part of the Plan',
+    description: 'How your story, pain and experiences are preparation. Deconstruct how past challenges and background elements build your leadership capacity.',
     outcomes: [
-      'Implement time and resource management strategies under stewardship principles.',
-      'Take courageous, faith-based actions to initiate new projects or ventures.',
-      'Build peer accountability partnerships to protect your vision long-term.'
+      'Trace the redemptive thread of your unique life story and background.',
+      'Repurpose past setbacks and struggles into empathy and marketplace value.',
+      'Leverage lessons from your history to lead others with wisdom and integrity.'
+    ]
+  },
+  {
+    _id: 'mock-curr-5',
+    title: 'Vision and Strategy',
+    description: 'Turning purpose into a plan you can actually execute. Establish strategic goals and career roadmaps that transform big-picture vision into daily execution.',
+    outcomes: [
+      'Create a detailed 5-year strategic career roadmap.',
+      'Set actionable, values-aligned professional and spiritual goals.',
+      'Master tactical tools to measure and sustain career progress.'
+    ]
+  },
+  {
+    _id: 'mock-curr-6',
+    title: 'The Engine: Faith',
+    description: 'Living and working with intention, conviction and purpose. Anchoring your marketplace habits in daily devotion, spiritual discipline, and divine wisdom.',
+    outcomes: [
+      'Establish core spiritual habits for daily career guidance and peace.',
+      'Maintain moral clarity and Christian integrity in high-pressure environments.',
+      'Operate as a marketplace minister, bringing faith to your workspace.'
+    ]
+  },
+  {
+    _id: 'mock-curr-7',
+    title: 'Relationships and Community',
+    description: 'Mentorship, network, accountability, and collaboration. Build a strong support ecosystem of experienced guides and peers.',
+    outcomes: [
+      'Connect with seasoned mentors in your industry for 1-on-1 coaching.',
+      'Cultivate a high-value professional network aligned with your values.',
+      'Participate in active peer study circles for mutual growth and safety.'
+    ]
+  },
+  {
+    _id: 'mock-curr-8',
+    title: 'Finish What You Started',
+    description: 'How to sustain purpose, walk in excellence, and finish strong. Build the resilience and strategic habits needed to stay committed to your life assignment.',
+    outcomes: [
+      'Develop long-term persistence and self-discipline strategies.',
+      'Handle career transitions and setbacks with grace and fortitude.',
+      'Ensure a sustainable pace that avoids burnout while pursuing excellence.'
     ]
   }
 ]
@@ -303,9 +370,9 @@ const MOCK_CURRICULUM: CurriculumModule[] = [
 const MOCK_GALLERY: GalleryItem[] = [
   {
     _id: 'mock-gal-1',
-    title: 'Autumn Cohort Orientation',
+    title: 'Autumn Seminar Orientation',
     description: 'Our global participants meeting for the first time in their peer groups to establish study circles and discuss their Personal Purpose Statements.',
-    category: 'Cohorts',
+    category: 'Events',
     date: '2025-10-12',
     imageUrl: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80'
   },
@@ -319,9 +386,9 @@ const MOCK_GALLERY: GalleryItem[] = [
   },
   {
     _id: 'mock-gal-3',
-    title: 'Lakeside Spiritual Reflection Retreat',
+    title: 'Lakeside Spiritual Reflection Session',
     description: 'A beautiful morning session where students took time in complete silence by the lake to meditate, journal, and reflect on their divine assignments.',
-    category: 'Retreats',
+    category: 'Events',
     date: '2026-03-05',
     imageUrl: 'https://images.unsplash.com/photo-1492534513006-37715f336a39?auto=format&fit=crop&w=800&q=80'
   },
@@ -329,15 +396,15 @@ const MOCK_GALLERY: GalleryItem[] = [
     _id: 'mock-gal-4',
     title: 'One-on-One Mentorship Roundtable',
     description: 'Dr. Michelle Vance hosting an interactive career alignment session, reviewing curriculum progress and CV templates for upcoming internship applications.',
-    category: 'Community',
+    category: 'Events',
     date: '2026-04-10',
     imageUrl: 'https://images.unsplash.com/photo-1531538606174-0f90ff5dce83?auto=format&fit=crop&w=800&q=80'
   },
   {
     _id: 'mock-gal-5',
-    title: 'Cohort Team Project Presentation',
+    title: 'Seminar Team Project Presentation',
     description: 'Participants from our North American group presenting their joint case study on integrating ethical standards and corporate governance inside tech organizations.',
-    category: 'Cohorts',
+    category: 'Events',
     date: '2025-12-08',
     imageUrl: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80'
   },
@@ -350,6 +417,217 @@ const MOCK_GALLERY: GalleryItem[] = [
     imageUrl: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=800&q=80'
   }
 ]
+
+const MOCK_TEACHINGS: Teaching[] = [
+  {
+    _id: "teach-1",
+    title: "Living the Avodah: Work as Worship",
+    description: "Reclaiming the biblical truth that our everyday professional roles are holy assignments. When we construct code, balance accounts, or serve patients, we are performing an act of service that mirrors God's creative order.",
+    speaker: "Pastor Joshua Elijah",
+    duration: "42 mins",
+    date: "2026-06-05",
+    category: "Faith & Identity",
+    imageUrl: "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=1200&q=80",
+    studySheetUrl: "#",
+    youtubeUrl: "https://youtube.com/watch?v=mock-avodah",
+    spotifyUrl: "https://open.spotify.com/episode/mock-avodah"
+  },
+  {
+    _id: "teach-2",
+    title: "Daniel in Babylon: Competency and Covenant",
+    description: "How Daniel developed high-value skills that made him indispensable to kings, without compromising his spiritual dedication.",
+    speaker: "Dr. Michelle Vance",
+    duration: "35 mins",
+    date: "2026-05-28",
+    category: "Career Alignment",
+    imageUrl: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80",
+    studySheetUrl: "#",
+    youtubeUrl: "https://youtube.com/watch?v=mock-daniel",
+    spotifyUrl: "https://open.spotify.com/episode/mock-daniel"
+  },
+  {
+    _id: "teach-3",
+    title: "Redemptive Stewardship of Time and Talents",
+    description: "Moving from lazy procrastination to an energetic urgency. Realigning our schedules to match our divine career roadmaps.",
+    speaker: "Emmanuel Okoye",
+    duration: "28 mins",
+    date: "2026-05-14",
+    category: "Stewardship",
+    imageUrl: "https://images.unsplash.com/photo-1506880018603-83d5b814b5a6?auto=format&fit=crop&w=800&q=80",
+    studySheetUrl: "#",
+    youtubeUrl: "https://youtube.com/watch?v=mock-stewardship"
+  },
+  {
+    _id: "teach-4",
+    title: "The Spirit of Excellence in the Marketplace",
+    description: "Why technical competence is a spiritual prerequisite for Kingdom influence. Breaking lazy paradigms in modern work cultures.",
+    speaker: "Pastor Joshua Elijah",
+    duration: "50 mins",
+    date: "2026-04-30",
+    category: "Leadership",
+    imageUrl: "https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=800&q=80",
+    studySheetUrl: "#",
+    youtubeUrl: "https://youtube.com/watch?v=mock-excellence",
+    spotifyUrl: "https://open.spotify.com/episode/mock-excellence"
+  },
+  {
+    _id: "teach-5",
+    title: "Spiritual Roots of Vocational Identity",
+    description: "Discovering who you are in Christ first, so your job title stops being your main source of identity and validation.",
+    speaker: "Pastor Joshua Elijah",
+    duration: "45 mins",
+    date: "2026-04-16",
+    category: "Faith & Identity",
+    imageUrl: "https://images.unsplash.com/photo-1492534513006-37715f336a39?auto=format&fit=crop&w=800&q=80",
+    studySheetUrl: "#"
+  }
+];
+
+const MOCK_BOOKS: Book[] = [
+  {
+    _id: "book-1",
+    title: "Every Good Endeavor",
+    subtitle: "Connecting Your Work to God's Plan for the World",
+    author: "Timothy Keller",
+    category: "Marketplace Theology",
+    coverImageUrl: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=400&q=80",
+    description: [
+      {
+        _key: "block-1",
+        _type: "block",
+        style: "normal",
+        children: [
+          {
+            _key: "span-1",
+            _type: "span",
+            text: "A profound exploration of the Christian view of work. Keller shows how work is an essential part of God's design, how it can be a source of deep joy, and how to maintain ethical standards inside competitive corporate systems."
+          }
+        ]
+      }
+    ],
+    purchaseUrl: "https://www.amazon.com/Every-Good-Endeavor-Connecting-Plan/dp/1594632820",
+    workbookUrl: "#"
+  },
+  {
+    _id: "book-2",
+    title: "The Purpose Driven Life",
+    subtitle: "What on Earth Am I Here For?",
+    author: "Rick Warren",
+    category: "Vocational Identity",
+    coverImageUrl: "https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=400&q=80",
+    description: [
+      {
+        _key: "block-1",
+        _type: "block",
+        style: "normal",
+        children: [
+          {
+            _key: "span-1",
+            _type: "span",
+            text: "A modern classic that outlines the five purposes that human beings were created to fulfill. Highly recommended for young adults transitioning into their career who want to ground their lives in God's eternal design."
+          }
+        ]
+      }
+    ],
+    purchaseUrl: "https://www.amazon.com/Purpose-Driven-Life-What-Earth/dp/031033750X",
+    workbookUrl: "#"
+  },
+  {
+    _id: "book-3",
+    title: "Visionary Business",
+    subtitle: "An Entrepreneur's Guide to Success",
+    author: "Marc Allen",
+    category: "Marketplace Theology",
+    coverImageUrl: "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=400&q=80",
+    description: [
+      {
+        _key: "block-1",
+        _type: "block",
+        style: "normal",
+        children: [
+          {
+            _key: "span-1",
+            _type: "span",
+            text: "A practical guide showing how alignment with personal values, integrity, and a clear vision can build a highly successful, impact-driven venture. Perfect for entrepreneurs in the PCD program."
+          }
+        ]
+      }
+    ],
+    purchaseUrl: "https://www.amazon.com/Visionary-Business-Entrepreneurs-Guide-Success/dp/1577316715"
+  },
+  {
+    _id: "book-4",
+    title: "The Call",
+    subtitle: "Finding and Fulfilling the Central Purpose of Your Life",
+    author: "Os Guinness",
+    category: "Vocational Identity",
+    coverImageUrl: "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=400&q=80",
+    description: [
+      {
+        _key: "block-1",
+        _type: "block",
+        style: "normal",
+        children: [
+          {
+            _key: "span-1",
+            _type: "span",
+            text: "A masterful treatment of the concept of calling. Guinness explains the difference between our primary calling (to Christ) and our secondary callings (our careers and daily work), resolving common career anxieties."
+          }
+        ]
+      }
+    ],
+    purchaseUrl: "https://www.amazon.com/Call-Fulfilling-Central-Purpose-Life/dp/0849944379",
+    workbookUrl: "#"
+  },
+  {
+    _id: "book-5",
+    title: "Garden City",
+    subtitle: "Work, Rest, and the Art of Being Human",
+    author: "John Mark Comer",
+    category: "Spiritual Growth",
+    coverImageUrl: "https://images.unsplash.com/photo-1506880018603-83d5b814b5a6?auto=format&fit=crop&w=400&q=80",
+    description: [
+      {
+        _key: "block-1",
+        _type: "block",
+        style: "normal",
+        children: [
+          {
+            _key: "span-1",
+            _type: "span",
+            text: "A fresh, cultural, and highly engaging look at how God designed us to work, create, rest, and celebrate. Excellent reading for early career professionals seeking a sustainable, balanced rhythm of life."
+          }
+        ]
+      }
+    ],
+    purchaseUrl: "https://www.amazon.com/Garden-City-Work-Rest-Being/dp/0310337348",
+    workbookUrl: "#"
+  },
+  {
+    _id: "book-6",
+    title: "Celebration of Discipline",
+    subtitle: "The Path to Spiritual Growth",
+    author: "Richard J. Foster",
+    category: "Spiritual Growth",
+    coverImageUrl: "https://images.unsplash.com/photo-1491849798628-74a9b28d2d34?auto=format&fit=crop&w=400&q=80",
+    description: [
+      {
+        _key: "block-1",
+        _type: "block",
+        style: "normal",
+        children: [
+          {
+            _key: "span-1",
+            _type: "span",
+            text: "Explores the classic spiritual disciplines (meditation, prayer, fasting, study, simplicity, solitude, submission, service) as tools to keep our souls healthy while we engage in active marketplace careers."
+          }
+        ]
+      }
+    ],
+    purchaseUrl: "https://www.amazon.com/Celebration-Discipline-Path-Spiritual-Growth/dp/0060628391"
+  }
+];
+
 
 // Service layer which safely falls back if Sanity is not connected or returns empty/errors
 export async function getTestimonials(): Promise<Testimonial[]> {
@@ -557,3 +835,54 @@ export async function getGalleryItems(): Promise<GalleryItem[]> {
     return MOCK_GALLERY
   }
 }
+
+export async function getTeachings(): Promise<Teaching[]> {
+  if (projectId === 'PLACEHOLDER_ID') {
+    return MOCK_TEACHINGS
+  }
+  try {
+    const query = `*[_type == "teaching"] | order(date desc){
+      _id,
+      title,
+      speaker,
+      duration,
+      date,
+      category,
+      description,
+      "imageUrl": image.asset->url,
+      "studySheetUrl": studySheet.asset->url,
+      spotifyUrl,
+      youtubeUrl
+    }`
+    const result = await client.fetch<Teaching[]>(query)
+    return result && result.length > 0 ? result : MOCK_TEACHINGS
+  } catch (error) {
+    console.warn('Error fetching teachings from Sanity, falling back to mock data:', error)
+    return MOCK_TEACHINGS
+  }
+}
+
+export async function getBooks(): Promise<Book[]> {
+  if (projectId === 'PLACEHOLDER_ID') {
+    return MOCK_BOOKS
+  }
+  try {
+    const query = `*[_type == "book"] | order(title asc){
+      _id,
+      title,
+      subtitle,
+      author,
+      category,
+      "coverImageUrl": coverImage.asset->url,
+      description,
+      purchaseUrl,
+      workbookUrl
+    }`
+    const result = await client.fetch<Book[]>(query)
+    return result && result.length > 0 ? result : MOCK_BOOKS
+  } catch (error) {
+    console.warn('Error fetching books from Sanity, falling back to mock data:', error)
+    return MOCK_BOOKS
+  }
+}
+

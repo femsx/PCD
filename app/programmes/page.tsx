@@ -17,7 +17,7 @@ export default async function Programmes() {
     {
       icon: <Calendar className="w-8 h-8 text-pcd-yellow" />,
       title: "Duration & Format",
-      description: "A highly selective 10-week intensive cohort, held virtually with interactive weekend sessions, designed to fit into busy study or work schedules."
+      description: "An intensive study program covering \"The Blueprint Series\", held virtually with interactive weekend sessions, designed to fit into busy study or work schedules."
     },
   ];
 
@@ -28,7 +28,7 @@ export default async function Programmes() {
     },
     {
       title: "2. Group Discussions",
-      description: "Breakout cohort circles led by facilitators to discuss practical application, debate case studies, and cultivate lifelong, values-driven peer friendships."
+      description: "Breakout discussion circles led by facilitators to study \"The Blueprint Series\", discuss practical application, debate case studies, and cultivate lifelong friendships."
     },
     {
       title: "3. Mentorship Tracks",
@@ -47,13 +47,13 @@ export default async function Programmes() {
       number: "02",
       icon: <UserCheck className="w-6 h-6 text-pcd-yellow" />,
       title: "Get Interviewed & Accepted",
-      description: "Undergo a brief interview with our coordinators to assess alignment and expectations for the upcoming cohort."
+      description: "Undergo a brief interview with our coordinators to assess alignment and expectations for The Blueprint Series."
     },
     {
       number: "03",
       icon: <GraduationCap className="w-6 h-6 text-pcd-yellow" />,
       title: "Begin Your Journey",
-      description: "Join your assigned cohort, meet your dedicated mentor, and begin the transformation of a lifetime."
+      description: "Join the program, meet your dedicated mentor, and begin the transformation of a lifetime."
     }
   ];
 
@@ -73,7 +73,7 @@ export default async function Programmes() {
             The PCD <span className="text-gradient-gold">Programme</span>
           </h1>
           <p className="max-w-3xl mx-auto text-lg sm:text-xl text-white/80 leading-relaxed font-light">
-            An immersive, faith-driven experience designed to integrate your spiritual identity with world-class, strategic career development. We walk with you to uncover why you exist, map out your career path, and release you as a stellar steward in your field.
+            An immersive, faith-driven experience designed to integrate your spiritual identity with world-class, strategic career definition. We walk with you to uncover why you exist, map out your career path, and release you as a stellar steward in your field.
           </p>
         </div>
       </section>
@@ -229,7 +229,7 @@ export default async function Programmes() {
             <blockquote className="border-l-4 border-pcd-yellow pl-4 italic text-white/85 text-base leading-relaxed relative z-10">
               "Having a guide who has already walked the corporate line, maintaining their spiritual devotion and ethical anchors, gave me the courage to make tough strategic alignments. My mentor was my greatest anchor."
             </blockquote>
-            <p className="mt-4 font-bold text-pcd-yellow text-sm relative z-10 font-space uppercase tracking-widest">— PCD Alumni (Investment Analyst, London)</p>
+            <p className="mt-4 font-bold text-pcd-yellow text-sm relative z-10 font-space uppercase tracking-widest">— PCD Participant (Investment Analyst, London)</p>
           </div>
         </div>
       </section>
@@ -243,7 +243,7 @@ export default async function Programmes() {
             </h2>
             <div className="w-16 h-1 bg-gradient-gold mx-auto mt-4" />
             <p className="text-white/70 mt-4 max-w-md mx-auto font-light">
-              Ready to embark on a guided journey to align your faith and career? Join the next cohort in three simple steps.
+              Ready to embark on a guided journey to align your faith and career? Join "The Blueprint Series" in three simple steps.
             </p>
           </div>
 
@@ -280,7 +280,7 @@ export default async function Programmes() {
             Ready to Discover Your Purpose?
           </h2>
           <p className="text-lg sm:text-xl text-white/80 max-w-2xl mx-auto mb-8 font-light">
-            Take the first bold step. Apply to join our upcoming cohort of Purposeful Career Development and start leading with intent.
+            Take the first bold step. Start "The Blueprint Series" for Purposeful Career Definition and lead with intent. Catch up on the series via our Spotify and YouTube channels.
           </p>
           <div className="flex justify-center">
             <Link 

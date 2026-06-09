@@ -24,10 +24,9 @@ export default defineType({
       type: 'string',
       options: {
         list: [
-          { title: 'Cohorts', value: 'Cohorts' },
           { title: 'Seminars', value: 'Seminars' },
-          { title: 'Retreats', value: 'Retreats' },
-          { title: 'Community', value: 'Community' },
+          { title: 'Teaching Series', value: 'Teaching Series' },
+          { title: 'Events', value: 'Events' },
         ],
         layout: 'radio',
       },

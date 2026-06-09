@@ -15,7 +15,7 @@ interface GalleryViewProps {
   initialItems: GalleryItem[]
 }
 
-const CATEGORIES = ['All', 'Cohorts', 'Seminars', 'Retreats', 'Community'] as const
+const CATEGORIES = ['All', 'Seminars', 'Teaching Series', 'Events'] as const
 
 export default function GalleryView({ initialItems }: GalleryViewProps) {
   const [selectedCategory, setSelectedCategory] = useState<string>('All')

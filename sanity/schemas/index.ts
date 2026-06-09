@@ -1,20 +1,22 @@
 import testimonial from './testimonial'
 import event from './event'
-import post from './post'
 import milestone from './milestone'
 import teamMember from './teamMember'
 import curriculumModule from './curriculumModule'
 import galleryItem from './galleryItem'
 import siteSettings from './siteSettings'
+import teaching from './teaching'
+import book from './book'
 
 export const schemaTypes = [
   testimonial, 
   event, 
-  post, 
   milestone, 
   teamMember, 
   curriculumModule,
   galleryItem,
-  siteSettings
+  siteSettings,
+  teaching,
+  book
 ]
 

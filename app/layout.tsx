@@ -25,7 +25,7 @@ const creatoFont = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "PCD (Purpose and Career Development)",
+  title: "PCD (Purpose and Career Definition)",
   description: "A faith-based programme for young people integrating spiritual identity with practical career and life planning.",
 };
 
