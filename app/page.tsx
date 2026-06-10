@@ -57,7 +57,7 @@ export default async function Home() {
             A faith-based programme for young people that integrates spiritual identity with practical career and life planning to launch you into your God-given assignment.
           </p>
           
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 mb-16">
             <Link 
               href="/join" 
               className="w-full sm:w-auto px-8 py-4 bg-pcd-yellow text-pcd-purple font-space font-bold uppercase tracking-wider text-xs rounded-none shadow-lg hover:bg-pcd-yellow-hover hover:scale-[1.02] active:scale-[0.98] transition-all text-center border border-pcd-yellow/20"
@@ -70,6 +70,24 @@ export default async function Home() {
             >
               Learn More
             </Link>
+          </div>
+
+          {/* Impact Stats Grid */}
+          <div className="pt-10 border-t border-white/10 max-w-4xl mx-auto">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center divide-y md:divide-y-0 md:divide-x divide-white/10">
+              <div className="flex flex-col items-center justify-center py-4 md:py-0">
+                <span className="text-3xl lg:text-4xl font-black text-gradient-gold mb-1 tracking-tight font-space">200+</span>
+                <span className="text-white/60 font-space font-medium text-xs tracking-widest uppercase">Young People Equipped</span>
+              </div>
+              <div className="flex flex-col items-center justify-center py-4 md:py-0">
+                <span className="text-3xl lg:text-4xl font-black text-gradient-gold mb-1 tracking-tight font-space">3 Core</span>
+                <span className="text-white/60 font-space font-medium text-xs tracking-widest uppercase">Pillars of Alignment</span>
+              </div>
+              <div className="flex flex-col items-center justify-center py-4 md:py-0">
+                <span className="text-3xl lg:text-4xl font-black text-gradient-gold mb-1 tracking-tight font-space">1 Clear</span>
+                <span className="text-white/60 font-space font-medium text-xs tracking-widest uppercase">Mission of Impact</span>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -346,32 +364,6 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* 3. Impact Stats Bar */}
-      <section className="relative bg-pcd-purple/40 text-white py-16 px-4 border-y border-pcd-purple-light/20 shadow-inner">
-        {/* Subtle grid pattern overlay */}
-        <div className="absolute inset-0 bg-[radial-gradient(#ffffff03_1px,transparent_1px)] bg-[size:16px_16px] pointer-events-none" />
-        
-        <div className="relative max-w-7xl mx-auto z-10">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center divide-y md:divide-y-0 md:divide-x divide-pcd-purple-light/20">
-            
-            <div className="flex flex-col items-center justify-center py-4 md:py-0">
-              <span className="text-4xl lg:text-5xl font-black text-gradient-gold mb-2 tracking-tight font-space">200+</span>
-              <span className="text-white/60 font-space font-medium text-xs tracking-widest uppercase">Young People Equipped</span>
-            </div>
-            
-            <div className="flex flex-col items-center justify-center py-6 md:py-0">
-              <span className="text-4xl lg:text-5xl font-black text-gradient-gold mb-2 tracking-tight font-space">3 Core</span>
-              <span className="text-white/60 font-space font-medium text-xs tracking-widest uppercase">Pillars of Alignment</span>
-            </div>
-            
-            <div className="flex flex-col items-center justify-center py-4 md:py-0">
-              <span className="text-4xl lg:text-5xl font-black text-gradient-gold mb-2 tracking-tight font-space">1 Clear</span>
-              <span className="text-white/60 font-space font-medium text-xs tracking-widest uppercase">Mission of Impact</span>
-            </div>
-
-          </div>
-        </div>
-      </section>
 
       {/* 4. Intro Video Section */}
       <section className="relative py-24 md:py-32 px-4 bg-pcd-purple-dark border-b border-pcd-purple-light/20 transition-colors duration-300">
