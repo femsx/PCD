@@ -79,6 +79,83 @@ export default async function Home() {
         </div>
       </section>
 
+      {/* PCD 2.0 Registration Teaser Banner */}
+      <section className="relative py-16 md:py-24 px-4 bg-pcd-purple-dark border-t border-b border-pcd-purple-light/10 transition-colors duration-300">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(253,215,0,0.05),transparent_50%)]" />
+        <div className="max-w-7xl mx-auto relative z-10">
+          <div className="bg-pcd-purple/20 border border-pcd-purple-light/30 p-8 md:p-12 shadow-2xl card-glow flex flex-col lg:flex-row items-center gap-10 lg:gap-16">
+            
+            {/* Left: Flyer Placeholder */}
+            <div className="w-full lg:w-2/5 aspect-[4/5] max-w-[360px] bg-pcd-purple-dark border-2 border-dashed border-pcd-purple-light/50 flex flex-col items-center justify-center p-6 text-center relative group overflow-hidden">
+              <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff02_1px,transparent_1px),linear-gradient(to_bottom,#ffffff02_1px,transparent_1px)] bg-[size:20px_20px]" />
+              <div className="w-16 h-16 bg-pcd-purple/40 border border-pcd-purple-light text-pcd-yellow/60 flex items-center justify-center mb-4 rounded-none group-hover:scale-105 transition-transform">
+                <Layers size={28} />
+              </div>
+              <h4 className="font-space font-bold uppercase tracking-wider text-sm text-white/80 mb-2">PCD 2.0 Event Flyer</h4>
+              <p className="text-xs text-white/40 max-w-[220px] leading-relaxed">
+                Flyer designs are being finalized and will be uploaded via Sanity CMS shortly.
+              </p>
+              <div className="absolute bottom-4 text-[9px] font-space text-pcd-yellow/30 uppercase tracking-widest">
+                Placeholder State
+              </div>
+            </div>
+
+            {/* Right: Event Info */}
+            <div className="flex-grow flex flex-col justify-between">
+              <div>
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-none text-[9px] font-space font-bold tracking-widest uppercase bg-pcd-yellow/10 text-pcd-yellow border border-pcd-yellow/20 mb-6 animate-pulse">
+                  <Award size={10} /> Registrations Open
+                </span>
+                
+                <h3 className="text-3xl sm:text-4xl font-extrabold tracking-tight font-space uppercase text-white mb-4">
+                  PCD 2.0: Built On Purpose
+                </h3>
+                
+                <p className="text-white/80 leading-relaxed font-light text-sm sm:text-base mb-8">
+                  Get ready for the next edition of the Purpose and Career Definition program. Running in two customized cohort phases to align you with divine vision, kingdom placement, and professional excellence.
+                </p>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+                  <div className="bg-pcd-purple-dark/60 border border-pcd-purple-light/20 p-4 rounded-none">
+                    <div className="flex items-center gap-2 mb-2">
+                      <GraduationCap size={16} className="text-pcd-yellow" />
+                      <span className="font-space font-bold text-xs uppercase tracking-wider text-white">Phase 1: Students</span>
+                    </div>
+                    <p className="text-xs text-white/60 font-light mb-1">For secondary school students</p>
+                    <span className="text-[10px] font-space font-bold text-emerald-400 uppercase tracking-wider bg-emerald-500/10 px-2 py-0.5 border border-emerald-500/20">Open &bull; Sept 2026</span>
+                  </div>
+
+                  <div className="bg-pcd-purple-dark/60 border border-pcd-purple-light/20 p-4 rounded-none opacity-80">
+                    <div className="flex items-center gap-2 mb-2">
+                      <Users size={16} className="text-white/40" />
+                      <span className="font-space font-bold text-xs uppercase tracking-wider text-white/60">Phase 2: Youth</span>
+                    </div>
+                    <p className="text-xs text-white/40 font-light mb-1">For early professionals & youth</p>
+                    <span className="text-[10px] font-space font-bold text-white/40 uppercase tracking-wider bg-white/5 px-2 py-0.5 border border-white/10">Coming Soon</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex flex-col sm:flex-row gap-4">
+                <Link 
+                  href="/pcd2" 
+                  className="w-full sm:w-auto px-8 py-4 bg-pcd-yellow text-pcd-purple font-space font-bold uppercase tracking-wider text-xs rounded-none shadow-lg hover:bg-pcd-yellow-hover hover:scale-[1.02] active:scale-[0.98] transition-all text-center border border-pcd-yellow/20 flex items-center justify-center gap-2"
+                >
+                  Register Now <ArrowRight size={14} />
+                </Link>
+                <Link 
+                  href="/pcd2#phases" 
+                  className="w-full sm:w-auto px-8 py-4 bg-transparent text-white font-space font-bold uppercase tracking-wider text-xs rounded-none border border-white/20 hover:bg-white/10 hover:scale-[1.02] active:scale-[0.98] transition-all text-center"
+                >
+                  View Details
+                </Link>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
       {/* 2. Mission Snapshot (Three Pillars) */}
       <section id="pillars" className="relative py-24 md:py-32 px-4 bg-pcd-purple-dark border-t border-pcd-purple-light/10 transition-colors duration-300">
         <div className="max-w-7xl mx-auto">

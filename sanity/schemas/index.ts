@@ -7,6 +7,7 @@ import galleryItem from './galleryItem'
 import siteSettings from './siteSettings'
 import teaching from './teaching'
 import book from './book'
+import pcdEvent from './pcdEvent'
 
 export const schemaTypes = [
   testimonial, 
@@ -17,6 +18,7 @@ export const schemaTypes = [
   galleryItem,
   siteSettings,
   teaching,
-  book
+  book,
+  pcdEvent
 ]
 

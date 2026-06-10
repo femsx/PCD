@@ -91,6 +91,21 @@ export interface Book {
   workbookUrl?: string
 }
 
+export interface PcdEventConfig {
+  _id: string
+  title: string
+  eventFlyerUrl?: string
+  phase1Status: 'active' | 'locked'
+  phase2Status: 'active' | 'locked'
+  registrationDeadline?: string
+  flashbackImages?: Array<{
+    _id: string
+    title: string
+    description?: string
+    imageUrl?: string
+  }>
+}
+
 
 // Configured with placeholders, falling back to beautiful mock data for a global brand
 const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || 'PLACEHOLDER_ID'
@@ -885,4 +900,61 @@ export async function getBooks(): Promise<Book[]> {
     return MOCK_BOOKS
   }
 }
+
+export const MOCK_PCD_EVENT_CONFIG: PcdEventConfig = {
+  _id: 'mock-pcd-event',
+  title: 'PCD 2.0: Built On Purpose',
+  eventFlyerUrl: undefined, // Leaves default beautiful visual placeholder as fallback
+  phase1Status: 'active',
+  phase2Status: 'locked',
+  registrationDeadline: '2026-09-20T23:59:59Z',
+  flashbackImages: [
+    {
+      _id: 'mock-gal-2',
+      title: 'Inaugural Leadership Summit',
+      description: 'Participants gathered at the London Summit, detailing the theology of workplace excellence.',
+      imageUrl: 'https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=800&q=80',
+    },
+    {
+      _id: 'mock-gal-1',
+      title: 'Small-Group Mentorship Session',
+      description: 'Interactive roundtable reviewing curriculum progress and career roadmaps.',
+      imageUrl: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80',
+    },
+    {
+      _id: 'mock-gal-3',
+      title: 'Morning Spiritual Reflection',
+      description: 'Quiet reflection session by the lake to meditate, journal, and align with divine assignment.',
+      imageUrl: 'https://images.unsplash.com/photo-1506880018603-83d5b814b5a6?auto=format&fit=crop&w=800&q=80',
+    },
+  ],
+}
+
+export async function getPcdEventConfig(): Promise<PcdEventConfig> {
+  if (projectId === 'PLACEHOLDER_ID') {
+    return MOCK_PCD_EVENT_CONFIG
+  }
+  try {
+    const query = `*[_type == "pcdEvent"][0]{
+      _id,
+      title,
+      "eventFlyerUrl": eventFlyer.asset->url,
+      phase1Status,
+      phase2Status,
+      registrationDeadline,
+      "flashbackImages": flashbackImages[]->{
+        _id,
+        title,
+        description,
+        "imageUrl": image.asset->url
+      }
+    }`
+    const result = await client.fetch<PcdEventConfig | null>(query)
+    return result || MOCK_PCD_EVENT_CONFIG
+  } catch (error) {
+    console.warn('Error fetching PCD event config from Sanity, falling back to mock data:', error)
+    return MOCK_PCD_EVENT_CONFIG
+  }
+}
+
 
