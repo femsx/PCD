@@ -1,6 +1,13 @@
 import Link from 'next/link';
 import PcdLogo from '@/components/PcdLogo';
 
+// Edit these URLs to update the social media channels for the website
+const SOCIAL_LINKS = {
+  instagram: 'https://instagram.com/pcd_global',
+  twitter: 'https://twitter.com/pcd_global',
+  facebook: 'https://facebook.com/pcd_global',
+};
+
 export default function Footer() {
   return (
     <footer className="bg-pcd-purple-dark text-white pt-16 pb-24 md:pb-12 border-t border-pcd-purple-light/20 transition-colors duration-300">
@@ -51,18 +58,35 @@ export default function Footer() {
             <p className="text-sm text-white/60 mb-4 font-light leading-relaxed">
               Follow our global channels for real-time updates.
             </p>
-            {/* [REPLACE WITH REAL SOCIAL LINKS] */}
-            {/* Update the links below with the official social media URLs for the brand */}
+            {/* Update the URLs inside the SOCIAL_LINKS constant at the top of this file */}
             <div className="flex space-x-3.5">
-              <div className="w-9 h-9 border border-pcd-purple-light bg-pcd-purple text-white/80 hover:border-pcd-yellow hover:text-pcd-yellow flex items-center justify-center transition cursor-pointer text-xs font-space font-medium rounded-none" title="[REPLACE WITH REAL SOCIAL LINKS]">
+              <a 
+                href={SOCIAL_LINKS.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-9 h-9 border border-pcd-purple-light bg-pcd-purple text-white/80 hover:border-pcd-yellow hover:text-pcd-yellow flex items-center justify-center transition text-xs font-space font-medium rounded-none" 
+                title="Follow us on Instagram"
+              >
                 IG
-              </div>
-              <div className="w-9 h-9 border border-pcd-purple-light bg-pcd-purple text-white/80 hover:border-pcd-yellow hover:text-pcd-yellow flex items-center justify-center transition cursor-pointer text-xs font-space font-medium rounded-none" title="[REPLACE WITH REAL SOCIAL LINKS]">
+              </a>
+              <a 
+                href={SOCIAL_LINKS.twitter}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-9 h-9 border border-pcd-purple-light bg-pcd-purple text-white/80 hover:border-pcd-yellow hover:text-pcd-yellow flex items-center justify-center transition text-xs font-space font-medium rounded-none" 
+                title="Follow us on Twitter"
+              >
                 TW
-              </div>
-              <div className="w-9 h-9 border border-pcd-purple-light bg-pcd-purple text-white/80 hover:border-pcd-yellow hover:text-pcd-yellow flex items-center justify-center transition cursor-pointer text-xs font-space font-medium rounded-none" title="[REPLACE WITH REAL SOCIAL LINKS]">
+              </a>
+              <a 
+                href={SOCIAL_LINKS.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-9 h-9 border border-pcd-purple-light bg-pcd-purple text-white/80 hover:border-pcd-yellow hover:text-pcd-yellow flex items-center justify-center transition text-xs font-space font-medium rounded-none" 
+                title="Follow us on Facebook"
+              >
                 FB
-              </div>
+              </a>
             </div>
           </div>
  

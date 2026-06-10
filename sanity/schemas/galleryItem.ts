@@ -24,9 +24,7 @@ export default defineType({
       type: 'string',
       options: {
         list: [
-          { title: 'Seminars', value: 'Seminars' },
-          { title: 'Teaching Series', value: 'Teaching Series' },
-          { title: 'Events', value: 'Events' },
+          { title: 'PCD 1.0', value: 'PCD 1.0' },
         ],
         layout: 'radio',
       },

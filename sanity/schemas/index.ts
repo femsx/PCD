@@ -8,6 +8,7 @@ import siteSettings from './siteSettings'
 import teaching from './teaching'
 import book from './book'
 import pcdEvent from './pcdEvent'
+import instagramPost from './instagramPost'
 
 export const schemaTypes = [
   testimonial, 
@@ -19,6 +20,7 @@ export const schemaTypes = [
   siteSettings,
   teaching,
   book,
-  pcdEvent
+  pcdEvent,
+  instagramPost
 ]
 

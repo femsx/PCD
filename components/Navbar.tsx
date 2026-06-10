@@ -42,7 +42,7 @@ export default function Navbar() {
           <div className="flex justify-between items-center h-20">
             <div className="flex-shrink-0 flex items-center">
               <Link href="/" className="flex items-center">
-                <PcdLogo height={52} className="text-white hover:scale-102 transition-transform" />
+                <PcdLogo className="text-white hover:scale-[1.02] transition-transform" />
               </Link>
             </div>
             

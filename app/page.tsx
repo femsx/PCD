@@ -16,9 +16,11 @@ import {
   Users,
   Search,
   CheckCircle,
-  Layers
+  Layers,
+  Instagram,
+  Facebook
 } from 'lucide-react'
-import { getTestimonials, getUpcomingEvents, getLatestPosts } from '@/sanity/lib/client'
+import { getTestimonials, getUpcomingEvents, getInstagramPosts } from '@/sanity/lib/client'
 
 export const revalidate = 60 // Revalidate page every 60 seconds
 
@@ -26,7 +28,7 @@ export default async function Home() {
   // Fetch dynamic content from Sanity service (safely falls back to global mock data)
   const testimonials = await getTestimonials()
   const events = await getUpcomingEvents()
-  const posts = await getLatestPosts()
+  const instagramPosts = await getInstagramPosts()
 
   return (
     <div className="bg-pcd-purple-dark text-white overflow-hidden transition-colors duration-300 pb-16 md:pb-0">
@@ -456,20 +458,7 @@ export default async function Home() {
               </p>
             </div>
 
-            {/* Card 3: Entrepreneurs */}
-            <div className="group bg-pcd-purple/30 rounded-none p-8 lg:p-10 border border-pcd-purple-light/20 hover:border-pcd-yellow/30 hover:shadow-xl transition-all duration-300 card-glow">
-              <div className="w-14 h-14 bg-pcd-purple-dark border border-pcd-purple-light text-pcd-yellow flex items-center justify-center mb-6 group-hover:bg-pcd-yellow group-hover:text-pcd-purple group-hover:border-transparent transition-all duration-300 rounded-none">
-                <Rocket size={24} />
-              </div>
-              <h3 className="text-lg font-bold text-white mb-3 font-space group-hover:text-pcd-yellow transition-colors uppercase tracking-wide">
-                Market Pioneers
-              </h3>
-              <p className="text-white/70 text-sm font-light leading-relaxed">
-                Aspiring startup founders and kingdom builders seeking strategies to launch mission-driven market ventures.
-              </p>
-            </div>
-
-            {/* Card 4: Leaders */}
+            {/* Card 3: Leaders */}
             <div className="group bg-pcd-purple/30 rounded-none p-8 lg:p-10 border border-pcd-purple-light/20 hover:border-pcd-yellow/30 hover:shadow-xl transition-all duration-300 card-glow">
               <div className="w-14 h-14 bg-pcd-purple-dark border border-pcd-purple-light text-pcd-yellow flex items-center justify-center mb-6 group-hover:bg-pcd-yellow group-hover:text-pcd-purple group-hover:border-transparent transition-all duration-300 rounded-none">
                 <TrendingUp size={24} />
@@ -479,32 +468,6 @@ export default async function Home() {
               </h3>
               <p className="text-white/70 text-sm font-light leading-relaxed">
                 Talented young minds seeking to develop leadership capacities grounded in theological truths and marketplace excellence.
-              </p>
-            </div>
-
-            {/* Card 5: Job Seekers */}
-            <div className="group bg-pcd-purple/30 rounded-none p-8 lg:p-10 border border-pcd-purple-light/20 hover:border-pcd-yellow/30 hover:shadow-xl transition-all duration-300 card-glow">
-              <div className="w-14 h-14 bg-pcd-purple-dark border border-pcd-purple-light text-pcd-yellow flex items-center justify-center mb-6 group-hover:bg-pcd-yellow group-hover:text-pcd-purple group-hover:border-transparent transition-all duration-300 rounded-none">
-                <Search size={24} />
-              </div>
-              <h3 className="text-lg font-bold text-white mb-3 font-space group-hover:text-pcd-yellow transition-colors uppercase tracking-wide">
-                Opportunity Seekers
-              </h3>
-              <p className="text-white/70 text-sm font-light leading-relaxed">
-                Active candidates looking to structure their CVs, unlock global network placement, and secure divine assignments.
-              </p>
-            </div>
-
-            {/* Card 6: Mentors */}
-            <div className="group bg-pcd-purple/30 rounded-none p-8 lg:p-10 border border-pcd-purple-light/20 hover:border-pcd-yellow/30 hover:shadow-xl transition-all duration-300 card-glow">
-              <div className="w-14 h-14 bg-pcd-purple-dark border border-pcd-purple-light text-pcd-yellow flex items-center justify-center mb-6 group-hover:bg-pcd-yellow group-hover:text-pcd-purple group-hover:border-transparent transition-all duration-300 rounded-none">
-                <Users size={24} />
-              </div>
-              <h3 className="text-lg font-bold text-white mb-3 font-space group-hover:text-pcd-yellow transition-colors uppercase tracking-wide">
-                Mentors & Allies
-              </h3>
-              <p className="text-white/70 text-sm font-light leading-relaxed">
-                Experienced professionals and kingdom leaders dedicated to raising, mentoring, and pouring into the next generation.
               </p>
             </div>
 
@@ -632,48 +595,54 @@ export default async function Home() {
             })}
           </div>
         </div>
-      </section>
-
-      {/* 7. Latest Blog Posts */}
+      </section>      {/* 7. Latest Social Media Feed */}
       <section className="relative py-24 md:py-32 px-4 bg-pcd-purple-dark border-t border-pcd-purple-light/10 transition-colors duration-300">
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
             <div>
-              <h2 className="text-sm font-bold text-pcd-yellow font-space uppercase tracking-widest mb-3">Resource Hub</h2>
+              <h2 className="text-sm font-bold text-pcd-yellow font-space uppercase tracking-widest mb-3">Stay Connected</h2>
               <p className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight font-space uppercase">
-                Latest Purpose-Driven Articles
+                Latest from our Channels
               </p>
             </div>
-            <Link 
-              href="/blog" 
+            <a 
+              href="https://instagram.com/pcd_global" 
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-2 text-pcd-yellow font-space uppercase text-xs tracking-wider font-bold hover:text-pcd-yellow-hover transition-colors group"
             >
-              Read All Articles <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
-            </Link>
+              Follow Us on Instagram <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+            </a>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
-            {posts.map((post) => (
-              <article 
+            {instagramPosts.map((post) => (
+              <a 
                 key={post._id}
-                className="group bg-pcd-purple/30 rounded-none overflow-hidden border border-pcd-purple-light/20 shadow-sm hover:border-pcd-yellow/30 hover:shadow-xl transition-all duration-300 flex flex-col card-glow"
+                href={post.postUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group bg-pcd-purple/30 rounded-none overflow-hidden border border-pcd-purple-light/20 shadow-sm hover:border-pcd-yellow/30 hover:shadow-xl transition-all duration-300 flex flex-col card-glow cursor-pointer"
               >
-                {/* Article Cover Image Container */}
-                <div className="relative aspect-video w-full bg-pcd-purple-dark overflow-hidden border-b border-pcd-purple-light/20">
+                {/* Social Post Image Container */}
+                <div className="relative aspect-square w-full bg-pcd-purple-dark overflow-hidden border-b border-pcd-purple-light/20">
                   {post.imageUrl ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img 
                       src={post.imageUrl} 
-                      alt={post.title} 
+                      alt="Social Post Preview" 
                       className="object-cover w-full h-full group-hover:scale-[1.02] transition-transform duration-500"
                     />
                   ) : (
                     <div className="absolute inset-0 bg-pcd-purple-dark flex items-center justify-center text-white/20">
-                      <BookOpen size={48} className="stroke-[1.5]" />
+                      <Instagram size={48} className="stroke-[1.5]" />
                     </div>
                   )}
-                  <span className="absolute top-4 left-4 bg-pcd-yellow text-pcd-purple font-space font-bold text-[9px] tracking-wider uppercase px-3 py-1.5 border border-pcd-yellow/20 shadow-sm">
-                    {post.category}
+                  
+                  {/* Platform Badge Overlay */}
+                  <span className="absolute top-4 left-4 bg-pcd-yellow text-pcd-purple font-space font-bold text-[9px] tracking-wider uppercase px-3 py-1.5 border border-pcd-yellow/20 shadow-sm flex items-center gap-1.5">
+                    {post.platform === 'instagram' ? <Instagram size={10} /> : <Facebook size={10} />}
+                    {post.platform}
                   </span>
                 </div>
 
@@ -682,22 +651,16 @@ export default async function Home() {
                     <span className="text-[10px] text-white/50 uppercase tracking-wider font-space mb-3 block">
                       {new Date(post.publishedAt).toLocaleDateString('default', { month: 'long', day: 'numeric', year: 'numeric' })}
                     </span>
-                    <h3 className="text-lg font-bold text-white font-space mb-3 group-hover:text-pcd-yellow transition-colors line-clamp-2 leading-snug uppercase tracking-wide">
-                      {post.title}
-                    </h3>
-                    <p className="text-white/70 text-sm font-light leading-relaxed line-clamp-3 mb-6">
-                      {post.excerpt}
+                    <p className="text-white/80 text-sm font-light leading-relaxed line-clamp-4 mb-6 italic">
+                      "{post.caption}"
                     </p>
                   </div>
 
-                  <Link 
-                    href={`/blog/${post.slug.current}`}
-                    className="inline-flex items-center gap-1.5 text-pcd-yellow font-space font-bold text-xs uppercase tracking-widest hover:text-pcd-yellow-hover transition-colors group/btn"
-                  >
-                    Read Full Article <ArrowRight size={12} className="group-hover/btn:translate-x-1 transition-transform" />
-                  </Link>
+                  <span className="inline-flex items-center gap-1.5 text-pcd-yellow font-space font-bold text-xs uppercase tracking-widest hover:text-pcd-yellow-hover transition-colors group/btn">
+                    View Post <ArrowRight size={12} className="group-hover/btn:translate-x-1 transition-transform" />
+                  </span>
                 </div>
-              </article>
+              </a>
             ))}
           </div>
         </div>

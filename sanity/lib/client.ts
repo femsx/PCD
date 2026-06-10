@@ -60,9 +60,18 @@ export interface GalleryItem {
   _id: string
   title: string
   description?: string
-  category: 'Seminars' | 'Teaching Series' | 'Events'
+  category: 'Seminars' | 'Teaching Series' | 'Events' | 'PCD 1.0'
   date: string
   imageUrl?: string
+}
+
+export interface InstagramPost {
+  _id: string
+  caption: string
+  platform: 'instagram' | 'facebook'
+  postUrl: string
+  imageUrl?: string
+  publishedAt: string
 }
 
 export interface Teaching {
@@ -387,7 +396,7 @@ const MOCK_GALLERY: GalleryItem[] = [
     _id: 'mock-gal-1',
     title: 'Autumn Seminar Orientation',
     description: 'Our global participants meeting for the first time in their peer groups to establish study circles and discuss their Personal Purpose Statements.',
-    category: 'Events',
+    category: 'PCD 1.0',
     date: '2025-10-12',
     imageUrl: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80'
   },
@@ -395,7 +404,7 @@ const MOCK_GALLERY: GalleryItem[] = [
     _id: 'mock-gal-2',
     title: 'Marketplace Leadership Summit',
     description: 'Pastor Joshua Elijah keynote address at the London Summit, detailing the theology of workplace excellence and marketplace alignment.',
-    category: 'Seminars',
+    category: 'PCD 1.0',
     date: '2025-11-18',
     imageUrl: 'https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=800&q=80'
   },
@@ -403,7 +412,7 @@ const MOCK_GALLERY: GalleryItem[] = [
     _id: 'mock-gal-3',
     title: 'Lakeside Spiritual Reflection Session',
     description: 'A beautiful morning session where students took time in complete silence by the lake to meditate, journal, and reflect on their divine assignments.',
-    category: 'Events',
+    category: 'PCD 1.0',
     date: '2026-03-05',
     imageUrl: 'https://images.unsplash.com/photo-1492534513006-37715f336a39?auto=format&fit=crop&w=800&q=80'
   },
@@ -411,7 +420,7 @@ const MOCK_GALLERY: GalleryItem[] = [
     _id: 'mock-gal-4',
     title: 'One-on-One Mentorship Roundtable',
     description: 'Dr. Michelle Vance hosting an interactive career alignment session, reviewing curriculum progress and CV templates for upcoming internship applications.',
-    category: 'Events',
+    category: 'PCD 1.0',
     date: '2026-04-10',
     imageUrl: 'https://images.unsplash.com/photo-1531538606174-0f90ff5dce83?auto=format&fit=crop&w=800&q=80'
   },
@@ -419,7 +428,7 @@ const MOCK_GALLERY: GalleryItem[] = [
     _id: 'mock-gal-5',
     title: 'Seminar Team Project Presentation',
     description: 'Participants from our North American group presenting their joint case study on integrating ethical standards and corporate governance inside tech organizations.',
-    category: 'Events',
+    category: 'PCD 1.0',
     date: '2025-12-08',
     imageUrl: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80'
   },
@@ -427,7 +436,7 @@ const MOCK_GALLERY: GalleryItem[] = [
     _id: 'mock-gal-6',
     title: 'Vocation and Identity Webinar',
     description: 'Over 200 young professionals joined this live webinar session covering redemptive career plans and modern work stewardship principles.',
-    category: 'Seminars',
+    category: 'PCD 1.0',
     date: '2026-02-14',
     imageUrl: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=800&q=80'
   }
@@ -954,6 +963,54 @@ export async function getPcdEventConfig(): Promise<PcdEventConfig> {
   } catch (error) {
     console.warn('Error fetching PCD event config from Sanity, falling back to mock data:', error)
     return MOCK_PCD_EVENT_CONFIG
+  }
+}
+
+export const MOCK_INSTAGRAM_POSTS: InstagramPost[] = [
+  {
+    _id: 'mock-ig-1',
+    caption: "Unlocking structural clarity and divine direction in your career. Inside 'The Blueprint Series', we guide undergraduates and early-stage professionals through the critical transition from the classroom to marketplace placement. Join our global cohort today! 🎓✨ #PCDBlueprint #MarketplaceExcellence",
+    platform: 'instagram',
+    postUrl: 'https://www.instagram.com/pcd_global',
+    imageUrl: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80',
+    publishedAt: '2026-06-01T10:00:00Z'
+  },
+  {
+    _id: 'mock-ig-2',
+    caption: "Vocational mapping and career definition require deliberate mentorship. Our participants are paired with mature Christian executives who provide 1-on-1 feedback, CV styling, and interview preparation. Watch highlights from our recent London Roundtable. 💼🙌 #PurposeDrivenCareer #Mentorship",
+    platform: 'instagram',
+    postUrl: 'https://www.instagram.com/pcd_global',
+    imageUrl: 'https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=800&q=80',
+    publishedAt: '2026-06-04T14:30:00Z'
+  },
+  {
+    _id: 'mock-ig-3',
+    caption: "PCD 2.0 Registration is officially open! Volunteering tracks are available in Creative Media, Web Platform, and Event Operations. Apply your professional skills to scale our global ministry and impact lives worldwide. Link in bio! 🌐❤️ #PCD2 #Volunteering #BuiltOnPurpose",
+    platform: 'facebook',
+    postUrl: 'https://www.facebook.com/pcd_global',
+    imageUrl: 'https://images.unsplash.com/photo-1531538606174-0f90ff5dce83?auto=format&fit=crop&w=800&q=80',
+    publishedAt: '2026-06-08T09:15:00Z'
+  }
+]
+
+export async function getInstagramPosts(): Promise<InstagramPost[]> {
+  if (projectId === 'PLACEHOLDER_ID') {
+    return MOCK_INSTAGRAM_POSTS
+  }
+  try {
+    const query = `*[_type == "instagramPost"] | order(publishedAt desc)[0...3]{
+      _id,
+      caption,
+      platform,
+      postUrl,
+      "imageUrl": image.asset->url,
+      publishedAt
+    }`
+    const result = await client.fetch<InstagramPost[]>(query)
+    return result && result.length > 0 ? result : MOCK_INSTAGRAM_POSTS
+  } catch (error) {
+    console.warn('Error fetching Instagram posts from Sanity, falling back to mock data:', error)
+    return MOCK_INSTAGRAM_POSTS
   }
 }
 

@@ -15,15 +15,15 @@ interface GalleryViewProps {
   initialItems: GalleryItem[]
 }
 
-const CATEGORIES = ['All', 'Seminars', 'Teaching Series', 'Events'] as const
+const CATEGORIES = ['PCD 1.0'] as const
 
 export default function GalleryView({ initialItems }: GalleryViewProps) {
-  const [selectedCategory, setSelectedCategory] = useState<string>('All')
+  const [selectedCategory, setSelectedCategory] = useState<string>('PCD 1.0')
   const [activeIdx, setActiveIdx] = useState<number | null>(null)
 
   // Filter items based on selected category tab
   const filteredItems = initialItems.filter(item => 
-    selectedCategory === 'All' ? true : item.category === selectedCategory
+    item.category === 'PCD 1.0'
   )
 
   // Lightbox handlers
@@ -70,28 +70,7 @@ export default function GalleryView({ initialItems }: GalleryViewProps) {
 
   return (
     <div>
-      {/* Category Tabs / Filters */}
-      <div className="flex flex-wrap items-center justify-center gap-3 mb-12">
-        {CATEGORIES.map((category) => {
-          const isActive = selectedCategory === category
-          return (
-            <button
-              key={category}
-              onClick={() => {
-                setSelectedCategory(category)
-                setActiveIdx(null) // Reset lightbox index if category changes
-              }}
-              className={`px-6 py-2.5 rounded-none text-sm font-semibold transition-all duration-300 border font-space uppercase tracking-wider ${
-                isActive
-                  ? 'bg-pcd-yellow border-pcd-yellow text-pcd-purple shadow-lg shadow-pcd-yellow/15'
-                  : 'bg-pcd-purple/35 border-pcd-purple-light/20 text-white hover:border-pcd-yellow/30 hover:text-pcd-yellow'
-              }`}
-            >
-              {category}
-            </button>
-          )
-        })}
-      </div>
+      {/* Category Tabs / Filters hidden since only PCD 1.0 is active */}
 
       {/* Grid of Images */}
       {filteredItems.length === 0 ? (
