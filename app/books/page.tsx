@@ -9,7 +9,6 @@ import {
   Search, 
   ArrowRight,
   Book,
-  FileText,
   User,
   Quote,
   Compass,
@@ -66,22 +65,7 @@ export default function Books() {
     }
   };
 
-  const manualList = [
-    {
-      title: "PCD Identity & Purpose Workbook",
-      description: "A comprehensive 30-page study manual containing self-discovery worksheets, journaling prompts, and scripture mappings to draft your Personal Purpose Statement.",
-      pages: "32 pages",
-      format: "PDF (Digital Workbook)",
-      downloadUrl: "#"
-    },
-    {
-      title: "10-Day Strategic Career Planner",
-      description: "A step-by-step workbook outlining the alignment matrix, resume crafting keys, LinkedIn optimization worksheets, and networking templates.",
-      pages: "18 pages",
-      format: "PDF (Action Guide)",
-      downloadUrl: "#"
-    }
-  ];
+
 
   return (
     <div className="bg-pcd-purple-dark min-h-screen text-white transition-colors duration-300 pb-16 md:pb-0">
@@ -246,55 +230,7 @@ export default function Books() {
         )}
       </section>
 
-      {/* 4. Free Study Manuals & Guides Section */}
-      <section className="py-20 bg-pcd-purple-dark border-t border-pcd-purple-light/10 relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_right,rgba(253,215,0,0.03),transparent_40%)]" />
-        
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="text-center mb-16">
-            <span className="text-pcd-yellow font-bold uppercase tracking-widest text-xs font-space">FREE RESOURCES</span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-white mt-1 font-space uppercase">Study Manuals & Workbooks</h2>
-            <div className="w-12 h-0.5 bg-gradient-gold mx-auto mt-4" />
-            <p className="text-white/70 text-sm max-w-lg mx-auto mt-4 font-light">
-              Download our official PDF worksheets and roadmap frameworks to guide your self-study sessions.
-            </p>
-          </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {manualList.map((item, idx) => (
-              <div 
-                key={idx}
-                className="bg-pcd-purple/30 backdrop-blur-md rounded-none p-6 sm:p-8 border border-pcd-purple-light/20 hover:border-pcd-yellow/30 transition-all duration-300 flex flex-col justify-between card-glow"
-              >
-                <div>
-                  <div className="flex items-center space-x-3 mb-4">
-                    <div className="w-10 h-10 rounded-none bg-pcd-purple-dark border border-pcd-purple-light flex items-center justify-center text-pcd-yellow">
-                      <FileText className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <h3 className="text-lg font-bold text-white font-space uppercase tracking-wide">{item.title}</h3>
-                      <span className="text-[10px] text-white/50 uppercase tracking-widest font-space">{item.pages} &bull; {item.format}</span>
-                    </div>
-                  </div>
-                  
-                  <p className="text-white/70 text-sm leading-relaxed mb-6 font-light">
-                    {item.description}
-                  </p>
-                </div>
-
-                <div className="pt-4 border-t border-pcd-purple-light/20 flex justify-end">
-                  <a 
-                    href={item.downloadUrl}
-                    className="px-6 py-2.5 bg-pcd-yellow text-pcd-purple font-space font-bold uppercase tracking-wider text-[10px] rounded-none hover:bg-pcd-yellow-hover active:scale-[0.98] transition-all text-center shadow-md flex items-center gap-1.5 border border-pcd-yellow/20"
-                  >
-                    <Download size={12} /> Download PDF
-                  </a>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* 5. Footer CTA */}
       <section className="relative bg-gradient-to-br from-pcd-purple-dark to-pcd-purple text-white py-20 text-center overflow-hidden border-t border-pcd-purple-light/20">

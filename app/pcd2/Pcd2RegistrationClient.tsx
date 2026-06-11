@@ -260,7 +260,7 @@ export default function Pcd2RegistrationClient({ config }: Pcd2RegistrationClien
               </h3>
               
               <p className="text-pcd-yellow font-space text-xs tracking-wider uppercase mb-6 flex items-center gap-1.5 font-bold">
-                <Calendar size={13} /> September 2026
+                <Calendar size={13} /> September 2027
               </p>
               
               <p className={`text-sm sm:text-base leading-relaxed mb-8 font-light ${
@@ -458,7 +458,7 @@ export default function Pcd2RegistrationClient({ config }: Pcd2RegistrationClien
                   <span className="text-xs font-bold text-pcd-yellow font-space uppercase tracking-widest mb-2 block">Registration Form</span>
                   <h2 className="text-3xl font-extrabold text-white font-space uppercase tracking-tight">Phase 1 Application</h2>
                   <p className="text-white/60 text-xs sm:text-sm mt-2 font-light">
-                    Please complete the details below to reserve your space for the September 2026 secondary school cohort.
+                    Please complete the details below to reserve your space for the September 2027 secondary school cohort.
                   </p>
                 </div>
 
@@ -469,7 +469,7 @@ export default function Pcd2RegistrationClient({ config }: Pcd2RegistrationClien
                     </div>
                     <h3 className="text-xl font-bold font-space uppercase tracking-wide text-white mb-3">Registration Submitted!</h3>
                     <p className="text-sm text-white/85 leading-relaxed max-w-md mx-auto font-light">
-                      Thank you for registering for PCD 2.0: Built On Purpose. A confirmation email has been sent, and our admissions team will contact your parent/guardian closer to September 2026.
+                      Thank you for registering for PCD 2.0: Built On Purpose. A confirmation email has been sent, and our admissions team will contact your parent/guardian closer to September 2027.
                     </p>
                     <button 
                       onClick={() => setSubmitStatus('idle')}

@@ -128,27 +128,27 @@ export default async function Home() {
                 </span>
                 
                 <h3 className="text-3xl sm:text-4xl font-extrabold tracking-tight font-space uppercase text-white mb-4">
-                  PCD 2.0: Built On Purpose
+                  PCD 2.0: Built On Purpose Event
                 </h3>
                 
                 <p className="text-white/80 leading-relaxed font-light text-sm sm:text-base mb-8">
-                  Get ready for the next edition of the Purpose and Career Definition program. Running in two customized cohort phases to align you with divine vision, kingdom placement, and professional excellence.
+                  Get ready for the upcoming PCD 2.0 launch event. This special gathering is designed to align you with divine vision, kingdom placement, and professional excellence through dedicated event tracks for students and young professionals.
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
                   <div className="bg-pcd-purple-dark/60 border border-pcd-purple-light/20 p-4 rounded-none">
                     <div className="flex items-center gap-2 mb-2">
                       <GraduationCap size={16} className="text-pcd-yellow" />
-                      <span className="font-space font-bold text-xs uppercase tracking-wider text-white">Phase 1: Students</span>
+                      <span className="font-space font-bold text-xs uppercase tracking-wider text-white">Students Event</span>
                     </div>
                     <p className="text-xs text-white/60 font-light mb-1">For secondary school students</p>
-                    <span className="text-[10px] font-space font-bold text-emerald-400 uppercase tracking-wider bg-emerald-500/10 px-2 py-0.5 border border-emerald-500/20">Open &bull; Sept 2026</span>
+                    <span className="text-[10px] font-space font-bold text-emerald-400 uppercase tracking-wider bg-emerald-500/10 px-2 py-0.5 border border-emerald-500/20">Open &bull; Sept 2027</span>
                   </div>
 
                   <div className="bg-pcd-purple-dark/60 border border-pcd-purple-light/20 p-4 rounded-none opacity-80">
                     <div className="flex items-center gap-2 mb-2">
                       <Users size={16} className="text-white/40" />
-                      <span className="font-space font-bold text-xs uppercase tracking-wider text-white/60">Phase 2: Youth</span>
+                      <span className="font-space font-bold text-xs uppercase tracking-wider text-white/60">Youth Event</span>
                     </div>
                     <p className="text-xs text-white/40 font-light mb-1">For early professionals & youth</p>
                     <span className="text-[10px] font-space font-bold text-white/40 uppercase tracking-wider bg-white/5 px-2 py-0.5 border border-white/10">Coming Soon</span>
@@ -268,10 +268,10 @@ export default async function Home() {
             <div className="relative group bg-pcd-purple/30 p-8 border border-pcd-purple-light/20 hover:border-pcd-yellow/30 transition-all duration-300 card-glow rounded-none flex flex-col justify-between">
               <div>
                 <div className="absolute top-0 inset-x-0 h-1 bg-pcd-purple-light group-hover:bg-pcd-yellow transition-colors duration-300" />
-                <span className="text-[10px] font-space font-bold uppercase tracking-wider text-pcd-yellow mb-4 block">MAY 15TH-17TH</span>
-                <h4 className="font-bold font-space text-base text-white uppercase mb-2 group-hover:text-pcd-yellow transition-colors">Identity: The Original Blueprint</h4>
+                <span className="text-[10px] font-space font-bold uppercase tracking-wider text-pcd-yellow mb-4 block">May 15th-17th</span>
+                <h4 className="font-bold font-space text-base text-white uppercase mb-2 group-hover:text-pcd-yellow transition-colors">IDENTITY: THE ORIGINAL BLUEPRINT</h4>
                 <p className="text-white/60 text-xs font-light leading-relaxed">
-                  Knowing who you are before the world tells you. Discovering your true spiritual identity.
+                  Knowing who you are before the world tells you
                 </p>
               </div>
             </div>
@@ -280,10 +280,10 @@ export default async function Home() {
             <div className="relative group bg-pcd-purple/30 p-8 border border-pcd-purple-light/20 hover:border-pcd-yellow/30 transition-all duration-300 card-glow rounded-none flex flex-col justify-between">
               <div>
                 <div className="absolute top-0 inset-x-0 h-1 bg-pcd-purple-light group-hover:bg-pcd-yellow transition-colors duration-300" />
-                <span className="text-[10px] font-space font-bold uppercase tracking-wider text-pcd-yellow mb-4 block">JUNE 12TH-14TH</span>
-                <h4 className="font-bold font-space text-base text-white uppercase mb-2 group-hover:text-pcd-yellow transition-colors">You Were Sent Here</h4>
+                <span className="text-[10px] font-space font-bold uppercase tracking-wider text-pcd-yellow mb-4 block">June 12th-14th</span>
+                <h4 className="font-bold font-space text-base text-white uppercase mb-2 group-hover:text-pcd-yellow transition-colors">YOU WERE SENT HERE</h4>
                 <p className="text-white/60 text-xs font-light leading-relaxed">
-                  Understanding calling and assignment, mapping career paths onto a God-given vision.
+                  Understanding calling and assignment
                 </p>
               </div>
             </div>
@@ -292,10 +292,10 @@ export default async function Home() {
             <div className="relative group bg-pcd-purple/30 p-8 border border-pcd-purple-light/20 hover:border-pcd-yellow/30 transition-all duration-300 card-glow rounded-none flex flex-col justify-between">
               <div>
                 <div className="absolute top-0 inset-x-0 h-1 bg-pcd-purple-light group-hover:bg-pcd-yellow transition-colors duration-300" />
-                <span className="text-[10px] font-space font-bold uppercase tracking-wider text-pcd-yellow mb-4 block">JULY 10TH-12TH</span>
-                <h4 className="font-bold font-space text-base text-white uppercase mb-2 group-hover:text-pcd-yellow transition-colors">Wired: Passion & Potential</h4>
+                <span className="text-[10px] font-space font-bold uppercase tracking-wider text-pcd-yellow mb-4 block">July 10th-12th</span>
+                <h4 className="font-bold font-space text-base text-white uppercase mb-2 group-hover:text-pcd-yellow transition-colors">WIRED: PASSION AND POTENTIAL</h4>
                 <p className="text-white/60 text-xs font-light leading-relaxed">
-                  Unlocking the gifts, interests, and strengths uniquely wired into your design.
+                  Unlocking the gifts, interests and strengths wired into you
                 </p>
               </div>
             </div>
@@ -304,10 +304,10 @@ export default async function Home() {
             <div className="relative group bg-pcd-purple/30 p-8 border border-pcd-purple-light/20 hover:border-pcd-yellow/30 transition-all duration-300 card-glow rounded-none flex flex-col justify-between">
               <div>
                 <div className="absolute top-0 inset-x-0 h-1 bg-pcd-purple-light group-hover:bg-pcd-yellow transition-colors duration-300" />
-                <span className="text-[10px] font-space font-bold uppercase tracking-wider text-pcd-yellow mb-4 block">AUGUST 14TH-16TH</span>
-                <h4 className="font-bold font-space text-base text-white uppercase mb-2 group-hover:text-pcd-yellow transition-colors">It's All Part of the Plan</h4>
+                <span className="text-[10px] font-space font-bold uppercase tracking-wider text-pcd-yellow mb-4 block">August 14th-16th</span>
+                <h4 className="font-bold font-space text-base text-white uppercase mb-2 group-hover:text-pcd-yellow transition-colors">IT'S ALL PART OF THE PLAN</h4>
                 <p className="text-white/60 text-xs font-light leading-relaxed">
-                  How your story, background, pain, and experiences are preparation for leadership.
+                  How your story, pain and experiences are preparation
                 </p>
               </div>
             </div>
@@ -316,10 +316,10 @@ export default async function Home() {
             <div className="relative group bg-pcd-purple/30 p-8 border border-pcd-purple-light/20 hover:border-pcd-yellow/30 transition-all duration-300 card-glow rounded-none flex flex-col justify-between">
               <div>
                 <div className="absolute top-0 inset-x-0 h-1 bg-pcd-purple-light group-hover:bg-pcd-yellow transition-colors duration-300" />
-                <span className="text-[10px] font-space font-bold uppercase tracking-wider text-pcd-yellow mb-4 block">SEPTEMBER 11TH-13TH</span>
-                <h4 className="font-bold font-space text-base text-white uppercase mb-2 group-hover:text-pcd-yellow transition-colors">Vision & Strategy</h4>
+                <span className="text-[10px] font-space font-bold uppercase tracking-wider text-pcd-yellow mb-4 block">September 11th-13th</span>
+                <h4 className="font-bold font-space text-base text-white uppercase mb-2 group-hover:text-pcd-yellow transition-colors">VISION AND STRATEGY</h4>
                 <p className="text-white/60 text-xs font-light leading-relaxed">
-                  Turning purpose into a plan and professional roadmap you can actually execute.
+                  Turning purpose into a plan you can actually execute
                 </p>
               </div>
             </div>
@@ -328,10 +328,10 @@ export default async function Home() {
             <div className="relative group bg-pcd-purple/30 p-8 border border-pcd-purple-light/20 hover:border-pcd-yellow/30 transition-all duration-300 card-glow rounded-none flex flex-col justify-between">
               <div>
                 <div className="absolute top-0 inset-x-0 h-1 bg-pcd-purple-light group-hover:bg-pcd-yellow transition-colors duration-300" />
-                <span className="text-[10px] font-space font-bold uppercase tracking-wider text-pcd-yellow mb-4 block">OCTOBER 16TH-18TH</span>
-                <h4 className="font-bold font-space text-base text-white uppercase mb-2 group-hover:text-pcd-yellow transition-colors">The Engine: Faith</h4>
+                <span className="text-[10px] font-space font-bold uppercase tracking-wider text-pcd-yellow mb-4 block">October 16th-18th</span>
+                <h4 className="font-bold font-space text-base text-white uppercase mb-2 group-hover:text-pcd-yellow transition-colors">THE ENGINE: FAITH</h4>
                 <p className="text-white/60 text-xs font-light leading-relaxed">
-                  Living and working with intention, moral conviction, and divine direction.
+                  Living and working with intention, conviction and purpose
                 </p>
               </div>
             </div>
@@ -340,10 +340,10 @@ export default async function Home() {
             <div className="relative group bg-pcd-purple/30 p-8 border border-pcd-purple-light/20 hover:border-pcd-yellow/30 transition-all duration-300 card-glow rounded-none flex flex-col justify-between">
               <div>
                 <div className="absolute top-0 inset-x-0 h-1 bg-pcd-purple-light group-hover:bg-pcd-yellow transition-colors duration-300" />
-                <span className="text-[10px] font-space font-bold uppercase tracking-wider text-pcd-yellow mb-4 block">NOVEMBER 13TH-15TH</span>
-                <h4 className="font-bold font-space text-base text-white uppercase mb-2 group-hover:text-pcd-yellow transition-colors">Relationships & Community</h4>
+                <span className="text-[10px] font-space font-bold uppercase tracking-wider text-pcd-yellow mb-4 block">November 13th-15th</span>
+                <h4 className="font-bold font-space text-base text-white uppercase mb-2 group-hover:text-pcd-yellow transition-colors">RELATIONSHIPS AND COMMUNITY</h4>
                 <p className="text-white/60 text-xs font-light leading-relaxed">
-                  Mentorship, industry networks, mutual accountability, and collaboration.
+                  Mentorship, network, accountability, collaboration
                 </p>
               </div>
             </div>
@@ -352,10 +352,10 @@ export default async function Home() {
             <div className="relative group bg-pcd-purple/30 p-8 border border-pcd-purple-light/20 hover:border-pcd-yellow/30 transition-all duration-300 card-glow rounded-none flex flex-col justify-between">
               <div>
                 <div className="absolute top-0 inset-x-0 h-1 bg-pcd-purple-light group-hover:bg-pcd-yellow transition-colors duration-300" />
-                <span className="text-[10px] font-space font-bold uppercase tracking-wider text-pcd-yellow mb-4 block">DECEMBER 11TH-13TH</span>
-                <h4 className="font-bold font-space text-base text-white uppercase mb-2 group-hover:text-pcd-yellow transition-colors">Finish What You Started</h4>
+                <span className="text-[10px] font-space font-bold uppercase tracking-wider text-pcd-yellow mb-4 block">December 11th-13th</span>
+                <h4 className="font-bold font-space text-base text-white uppercase mb-2 group-hover:text-pcd-yellow transition-colors">FINISH WHAT YOU STARTED</h4>
                 <p className="text-white/60 text-xs font-light leading-relaxed">
-                  How to sustain purpose, walk in marketplace excellence, and finish strong.
+                  How to sustain purpose, walk in excellence, and finish strong
                 </p>
               </div>
             </div>

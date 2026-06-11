@@ -3,9 +3,7 @@
 import React from 'react';
 
 export default function WhatsAppButton() {
-  const phoneNumber = "2349080393294"; 
-  const message = encodeURIComponent("Hi PCD, I'd like to find out more about the programme.");
-  const whatsappUrl = `https://wa.me/${phoneNumber}?text=${message}`;
+  const whatsappUrl = "https://wa.me/2349080393294";
 
   return (
     <a

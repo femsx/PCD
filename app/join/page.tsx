@@ -4,6 +4,9 @@ import React, { useState } from 'react';
 import { Calendar, Users, Award, CheckCircle, ArrowRight, Clock, Send, AlertCircle, BookOpen, Heart, Globe } from 'lucide-react';
 import Link from 'next/link';
 
+// TODO: Replace with live Web3Forms Access Key
+const WEB3FORMS_ACCESS_KEY = "YOUR_ACCESS_KEY_HERE";
+
 export default function JoinMovement() {
   const [joinType, setJoinType] = useState<'blueprint' | 'representative' | 'pcd2'>('blueprint');
   
@@ -29,23 +32,6 @@ export default function JoinMovement() {
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState('');
 
-  const blueprintPerks = [
-    {
-      icon: <Users className="w-5 h-5 text-pcd-yellow" />,
-      title: "Paired Industry Mentorship",
-      desc: "Direct 1-on-1 access to mature Christian executives matching your field."
-    },
-    {
-      icon: <Calendar className="w-5 h-5 text-pcd-yellow" />,
-      title: "Masterclass Curriculum",
-      desc: "Comprehensive modules spanning Biblical Theology, CV Styling, & Marketplace Strategy."
-    },
-    {
-      icon: <Award className="w-5 h-5 text-pcd-yellow" />,
-      title: "Active Study Circles",
-      desc: "Life-long community accountability and peer study groups."
-    }
-  ];
 
   const representativePerks = [
     {
@@ -89,7 +75,7 @@ export default function JoinMovement() {
     setSubmitStatus('idle');
     setErrorMessage('');
 
-    const accessKey = "YOUR_ACCESS_KEY_HERE"; // User can swap this with their Web3Forms Access Key
+    const accessKey = WEB3FORMS_ACCESS_KEY;
 
     const formData = {
       access_key: accessKey,
@@ -289,19 +275,108 @@ export default function JoinMovement() {
                 {joinType === 'blueprint' ? 'Blueprint Overview' : joinType === 'representative' ? 'Representative Info' : 'PCD 2.0 Info'}
               </h2>
               
-              <div className="space-y-6">
-                {(joinType === 'blueprint' ? blueprintPerks : joinType === 'representative' ? representativePerks : pcd2Perks).map((perk, idx) => (
-                  <div key={idx} className="flex items-start space-x-4">
-                    <div className="p-3 bg-pcd-purple-dark border border-pcd-purple-light text-pcd-yellow rounded-none flex-shrink-0">
-                      {perk.icon}
+              {joinType === 'blueprint' ? (
+                <div className="space-y-6 text-sm font-light leading-relaxed">
+                  <div>
+                    <p className="font-space font-bold uppercase text-pcd-yellow text-sm tracking-wider">
+                      One Topic. Three Days. Every Month.
+                    </p>
+                    <p className="text-white/90 text-xs mt-1">
+                      Until you're not just thinking about purpose, but fully living it.
+                    </p>
+                  </div>
+
+                  <div className="bg-pcd-purple-dark/40 border border-pcd-purple-light/10 p-5 space-y-4">
+                    <div className="flex items-start space-x-3">
+                      <div className="p-2 bg-pcd-purple-dark border border-pcd-purple-light text-pcd-yellow rounded-none flex-shrink-0 mt-0.5">
+                        <Calendar className="w-4 h-4" />
+                      </div>
+                      <div>
+                        <h4 className="font-bold text-white text-xs font-space uppercase">Structured Teaching</h4>
+                        <p className="text-white/70 text-xs mt-1">
+                          Three days of structured teaching, honest conversation with people who've walked it, and practical steps that move you forward.
+                        </p>
+                      </div>
                     </div>
-                    <div>
-                      <h3 className="font-bold text-white text-sm font-space uppercase">{perk.title}</h3>
-                      <p className="text-white/70 text-xs mt-1 leading-relaxed font-light">{perk.desc}</p>
+                    
+                    <div className="flex items-start space-x-3">
+                      <div className="p-2 bg-pcd-purple-dark border border-pcd-purple-light text-pcd-yellow rounded-none flex-shrink-0 mt-0.5">
+                        <Heart className="w-4 h-4" />
+                      </div>
+                      <div>
+                        <h4 className="font-bold text-white text-xs font-space uppercase">Inside-Out Curriculum</h4>
+                        <p className="text-white/70 text-xs mt-1">
+                          We start from the inside out:
+                        </p>
+                        <ul className="mt-2.5 space-y-2 text-xs text-white/80">
+                          <li className="flex items-start space-x-2">
+                            <span className="text-pcd-yellow font-bold">—</span>
+                            <span><strong className="text-pcd-yellow">First</strong>, who you are: your identity, your calling, your passion, and your story.</span>
+                          </li>
+                          <li className="flex items-start space-x-2">
+                            <span className="text-pcd-yellow font-bold">—</span>
+                            <span><strong className="text-pcd-yellow">Then</strong>, how you move: with vision, with faith, and with real intention.</span>
+                          </li>
+                          <li className="flex items-start space-x-2">
+                            <span className="text-pcd-yellow font-bold">—</span>
+                            <span><strong className="text-pcd-yellow">Then</strong>, how you build: relationships that hold, and a life marked by excellence.</span>
+                          </li>
+                        </ul>
+                      </div>
                     </div>
                   </div>
-                ))}
-              </div>
+
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="bg-pcd-purple-dark/60 border border-pcd-purple-light/20 p-3 text-center">
+                      <span className="block text-xl font-extrabold text-pcd-yellow font-space">8</span>
+                      <span className="text-[10px] uppercase tracking-wider text-white/60 font-space font-bold">Topics</span>
+                    </div>
+                    <div className="bg-pcd-purple-dark/60 border border-pcd-purple-light/20 p-3 text-center">
+                      <span className="block text-xl font-extrabold text-pcd-yellow font-space">3 Days</span>
+                      <span className="text-[10px] uppercase tracking-wider text-white/60 font-space font-bold">Each Month</span>
+                    </div>
+                  </div>
+
+                  <div className="border-t border-pcd-purple-light/20 pt-4">
+                    <p className="text-xs italic text-white/80 leading-relaxed">
+                      "And at the end of it, you won't just have heard good things, you'll be someone who's actually living them."
+                    </p>
+                    <div className="flex items-center space-x-2 mt-3 text-pcd-yellow">
+                      <Globe className="w-4 h-4" />
+                      <span className="text-[10px] font-space font-bold uppercase tracking-wider">This is Built on Purpose.</span>
+                    </div>
+                  </div>
+
+                  <div className="border-t border-pcd-purple-light/20 pt-4 space-y-3">
+                    <p className="text-xs text-white/70 font-light">
+                      Join the community for updates and announcements:
+                    </p>
+                    <a 
+                      href="https://chat.whatsapp.com/BpQQbi0AdLICAzUYhcVnF5?mode=gi_t"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full bg-[#25D366] hover:bg-[#20BA5A] text-white font-space font-bold uppercase tracking-wider text-xs py-3.5 px-4 rounded-none hover:scale-[1.01] active:scale-[0.99] transition-all shadow-md flex items-center justify-center space-x-2 border border-[#25D366]/20"
+                    >
+                      <span>Join WhatsApp Community</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </a>
+                  </div>
+                </div>
+              ) : (
+                <div className="space-y-6">
+                  {(joinType === 'representative' ? representativePerks : pcd2Perks).map((perk, idx) => (
+                    <div key={idx} className="flex items-start space-x-4">
+                      <div className="p-3 bg-pcd-purple-dark border border-pcd-purple-light text-pcd-yellow rounded-none flex-shrink-0">
+                        {perk.icon}
+                      </div>
+                      <div>
+                        <h3 className="font-bold text-white text-sm font-space uppercase">{perk.title}</h3>
+                        <p className="text-white/70 text-xs mt-1 leading-relaxed font-light">{perk.desc}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
 
             <div className="bg-gradient-to-br from-pcd-purple-dark to-pcd-purple text-white rounded-none p-8 shadow-2xl relative overflow-hidden border border-pcd-purple-light/20">

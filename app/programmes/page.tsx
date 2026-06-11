@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import { BookOpen, Users, Compass, Award, Calendar, CheckCircle, ArrowRight, UserCheck, Milestone, GraduationCap } from 'lucide-react';
+import { BookOpen, Users, Compass, Award, Calendar, CheckCircle, ArrowRight, UserCheck, Milestone, GraduationCap, Share2 } from 'lucide-react';
 import { getCurriculumModules } from '@/sanity/lib/client';
 
 export const revalidate = 60; // Revalidate every minute
@@ -41,19 +41,19 @@ export default async function Programmes() {
       number: "01",
       icon: <BookOpen className="w-6 h-6 text-pcd-yellow" />,
       title: "Submit Application",
-      description: "Fill out the contact application form detailing your background, current career path, and spiritual journey."
+      description: "Fill out the application form detailing your background, career path, and expectations."
     },
     {
       number: "02",
-      icon: <UserCheck className="w-6 h-6 text-pcd-yellow" />,
-      title: "Get Interviewed & Accepted",
-      description: "Undergo a brief interview with our coordinators to assess alignment and expectations for The Blueprint Series."
+      icon: <Users className="w-6 h-6 text-pcd-yellow" />,
+      title: "Join the Community & The Journey Begins",
+      description: "Get connected to our interactive group channels, meet other participants, and access foundational resources."
     },
     {
       number: "03",
-      icon: <GraduationCap className="w-6 h-6 text-pcd-yellow" />,
-      title: "Begin Your Journey",
-      description: "Join the program, meet your dedicated mentor, and begin the transformation of a lifetime."
+      icon: <Share2 className="w-6 h-6 text-pcd-yellow" />,
+      title: "Follow Us on Social Media",
+      description: "Follow our official channels for real-time announcements, teachings, and media updates."
     }
   ];
 

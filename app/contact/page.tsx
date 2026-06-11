@@ -3,6 +3,9 @@
 import React, { useState } from 'react';
 import { Mail, Phone, MapPin, Send, HelpCircle, ChevronDown, ChevronUp, CheckCircle, AlertCircle, Clock } from 'lucide-react';
 
+// TODO: Replace with live Web3Forms Access Key
+const WEB3FORMS_ACCESS_KEY = "YOUR_ACCESS_KEY_HERE";
+
 interface FAQItem {
   question: string;
   answer: string;
@@ -54,7 +57,7 @@ export default function Contact() {
     setErrorMessage('');
 
     // Web3Forms endpoint integration
-    const accessKey = "YOUR_ACCESS_KEY_HERE"; // User can swap this with their Web3Forms Access Key
+    const accessKey = WEB3FORMS_ACCESS_KEY;
 
     const formData = {
       access_key: accessKey,
@@ -134,7 +137,7 @@ export default function Contact() {
                   </div>
                   <div>
                     <h3 className="font-bold text-white text-sm font-space uppercase">Email Us</h3>
-                    <p className="text-white/70 text-sm mt-1">info@pcdprogramme.org</p>
+                    <p className="text-white/70 text-sm mt-1">pcdglobalproject@gmail.com</p>
                     <p className="text-white/40 text-xs mt-0.5">We respond within 24–48 hours</p>
                   </div>
                 </div>
@@ -145,7 +148,7 @@ export default function Contact() {
                   </div>
                   <div>
                     <h3 className="font-bold text-white text-sm font-space uppercase">Call or Text</h3>
-                    <p className="text-white/70 text-sm mt-1">+234 (0) 803 000 0000</p>
+                    <p className="text-white/70 text-sm mt-1">+234 908 039 3294</p>
                     <p className="text-white/40 text-xs mt-0.5">Mon - Fri, 9am - 5pm WAT</p>
                   </div>
                 </div>
