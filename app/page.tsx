@@ -47,9 +47,9 @@ export default async function Home() {
             <Award size={12} /> Global Mentorship & Equipping Programme
           </span>
           
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight mb-8 leading-[1.15] max-w-4xl mx-auto font-space uppercase">
-            Discover Your <span className="text-gradient-gold">Purpose</span>.<br className="hidden sm:inline" /> 
-            Build Your <span className="text-gradient-gold">Career</span>.<br className="hidden sm:inline" /> 
+          <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight mb-8 leading-[1.25] sm:leading-[1.15] max-w-4xl mx-auto font-space uppercase">
+            Discover Your <span className="text-gradient-gold">Purpose</span>.<br /> 
+            Build Your <span className="text-gradient-gold">Career</span>.<br /> 
             Live with <span className="text-gradient-gold">Intention</span>.
           </h1>
           
