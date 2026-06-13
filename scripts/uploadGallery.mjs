@@ -80,7 +80,7 @@ async function uploadImages() {
     return;
   }
 
-  console.log(`Found ${files.length} images to upload.\n`);
+  console.log(`Found ${files.length} images to process.\n`);
 
   for (let i = 0; i < files.length; i++) {
     const filename = files[i];
@@ -91,9 +91,18 @@ async function uploadImages() {
     const stats = fs.statSync(filePath);
     const photoDate = stats.mtime.toISOString().split('T')[0];
 
-    console.log(`[${i + 1}/${files.length}] Uploading: ${filename}...`);
+    console.log(`[${i + 1}/${files.length}] Processing: ${filename}...`);
 
     try {
+      // Check if document with this title already exists in Sanity to prevent duplicates
+      const query = `*[_type == "galleryItem" && title == $title][0]`;
+      const existingDoc = await client.fetch(query, { title });
+      
+      if (existingDoc) {
+        console.log(`  ✓ Gallery Item "${title}" already exists. Skipping.`);
+        continue;
+      }
+
       // Step A: Upload image asset to Sanity CDN
       const imageAsset = await client.assets.upload('image', fs.createReadStream(filePath), {
         filename: filename,

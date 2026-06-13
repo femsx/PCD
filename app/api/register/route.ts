@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
+import { createClient } from 'next-sanity';
 
-// Example type for incoming registration payload
 interface RegistrationPayload {
   fullName: string;
   schoolName: string;
@@ -15,7 +15,6 @@ export async function POST(request: Request) {
   try {
     const body: RegistrationPayload = await request.json();
 
-    // 1. Basic validation
     const { fullName, schoolName, studentClass, email, phone, referral, cohort } = body;
     if (!fullName || !schoolName || !studentClass || !email || !phone) {
       return NextResponse.json(
@@ -24,73 +23,44 @@ export async function POST(request: Request) {
       );
     }
 
-    // Logging registration submission (in production, integrate with database/Sanity write token)
-    console.log(`[PCD 2.0 Registration] Success submission received for ${fullName} (${email})`);
+    const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
+    const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET || 'production';
+    const token = process.env.SANITY_WRITE_TOKEN;
 
-    /*
-      ======================================================================
-      OPTION A: Write to Sanity CMS (using a secure write-token client)
-      ======================================================================
-      To write back to Sanity, configure a write client in your environment:
-      
-      import { createClient } from '@sanity/client';
-      
-      const writeClient = createClient({
-        projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID,
-        dataset: process.env.NEXT_PUBLIC_SANITY_DATASET || 'production',
-        apiVersion: '2024-05-20',
-        token: process.env.SANITY_WRITE_TOKEN, // Secure server-only environment token
-        useCdn: false, // Must be false to ensure immediate write access
-      });
+    if (!projectId || !token) {
+      console.error('Sanity configurations missing for Registration API');
+      return NextResponse.json(
+        { error: 'Server configuration error' },
+        { status: 500 }
+      );
+    }
 
-      await writeClient.create({
-        _type: 'registration',
-        fullName,
-        schoolName,
-        studentClass,
-        email,
-        phone,
-        referral,
-        cohort,
-        registeredAt: new Date().toISOString(),
-      });
-    */
+    // Initialize authenticated write client
+    const writeClient = createClient({
+      projectId,
+      dataset,
+      apiVersion: '2024-05-20',
+      useCdn: false,
+      token,
+    });
 
-    /*
-      ======================================================================
-      OPTION B: Send to an external SQL/NoSQL Database (e.g., PostgreSQL, Supabase, Prisma)
-      ======================================================================
-      
-      import { prisma } from '@/lib/db';
-      
-      await prisma.registration.create({
-        data: {
-          fullName,
-          schoolName,
-          studentClass,
-          email,
-          phone,
-          referral,
-          cohort,
-        }
-      });
-    */
+    // Save registration to Sanity CMS
+    const createdDoc = await writeClient.create({
+      _type: 'registration',
+      fullName,
+      schoolName,
+      studentClass,
+      email,
+      phone,
+      referral,
+      cohort,
+      registeredAt: new Date().toISOString(),
+    });
 
-    /*
-      ======================================================================
-      OPTION C: Trigger email notification / integrations (e.g., Resend, Mailchimp)
-      ======================================================================
-      
-      await resend.emails.send({
-        from: 'PCD Admissions <admissions@purposeandcareer.org>',
-        to: email,
-        subject: 'PCD 2.0 Registration Confirmation',
-        react: <ConfirmationEmail studentName={fullName} cohort={cohort} />,
-      });
-    */
+    console.log(`[PCD 2.0 Registration] Success submission received and saved for ${fullName} (${email}), Doc ID: ${createdDoc._id}`);
 
     return NextResponse.json(
-      { message: 'Registration successfully submitted', student: fullName },
+      { message: 'Registration successfully submitted and accepted', student: fullName, id: createdDoc._id },
       { status: 200 }
     );
   } catch (error) {
@@ -101,3 +71,4 @@ export async function POST(request: Request) {
     );
   }
 }
+

@@ -3,8 +3,7 @@
 import React, { useState } from 'react';
 import { Mail, Phone, MapPin, Send, HelpCircle, ChevronDown, ChevronUp, CheckCircle, AlertCircle, Clock } from 'lucide-react';
 
-// TODO: Replace with live Web3Forms Access Key
-const WEB3FORMS_ACCESS_KEY = "YOUR_ACCESS_KEY_HERE";
+// Submissions are routed directly to Sanity CMS via the backend API route
 
 interface FAQItem {
   question: string;
@@ -56,32 +55,26 @@ export default function Contact() {
     setSubmitStatus('idle');
     setErrorMessage('');
 
-    // Web3Forms endpoint integration
-    const accessKey = WEB3FORMS_ACCESS_KEY;
-
     const formData = {
-      access_key: accessKey,
       name,
       email,
-      phone,
+      phone: phone || undefined,
       subject,
       message,
-      from_name: "PCD Website Form Submission",
     };
 
     try {
-      const response = await fetch('https://api.web3forms.com/submit', {
+      const response = await fetch('/api/contact', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Accept': 'application/json',
         },
         body: JSON.stringify(formData),
       });
 
       const data = await response.json();
 
-      if (response.status === 200 || data.success) {
+      if (response.ok) {
         setSubmitStatus('success');
         // Reset form
         setName('');
@@ -91,7 +84,7 @@ export default function Contact() {
         setMessage('');
       } else {
         setSubmitStatus('error');
-        setErrorMessage(data.message || "Failed to submit. Please verify the form service setup.");
+        setErrorMessage(data.error || "Failed to submit. Please try again.");
       }
     } catch (error) {
       setSubmitStatus('error');

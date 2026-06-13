@@ -4,8 +4,7 @@ import React, { useState } from 'react';
 import { Calendar, Users, Award, CheckCircle, ArrowRight, Clock, Send, AlertCircle, BookOpen, Heart, Globe } from 'lucide-react';
 import Link from 'next/link';
 
-// TODO: Replace with live Web3Forms Access Key
-const WEB3FORMS_ACCESS_KEY = "YOUR_ACCESS_KEY_HERE";
+// Submissions are routed directly to Sanity CMS via the backend API route
 
 export default function JoinMovement() {
   const [joinType, setJoinType] = useState<'blueprint' | 'representative' | 'pcd2'>('blueprint');
@@ -75,49 +74,32 @@ export default function JoinMovement() {
     setSubmitStatus('idle');
     setErrorMessage('');
 
-    const accessKey = WEB3FORMS_ACCESS_KEY;
-
     const formData = {
-      access_key: accessKey,
       name,
       email,
       phone,
       location,
       referral,
       motivation,
-      subject: joinType === 'blueprint' 
-        ? "PCD Blueprint Series Application" 
-        : joinType === 'representative' 
-          ? "PCD Representative Volunteer Application" 
-          : "PCD 2.0 Volunteer Application",
-      join_type: joinType,
-      ...(joinType === 'blueprint' && {
-        status,
-        field,
-      }),
-      ...(joinType === 'representative' && {
-        institution,
-      }),
-      ...(joinType === 'pcd2' && {
-        volunteer_role: field,
-        portfolio_url: portfolio,
-      }),
-      from_name: `PCD Join Movement - ${joinType === 'blueprint' ? 'Blueprint' : joinType === 'representative' ? 'Representative' : 'PCD 2.0'}`,
+      joinType,
+      status: joinType === 'blueprint' ? status : undefined,
+      field: (joinType === 'blueprint' || joinType === 'pcd2') ? field : undefined,
+      institution: joinType === 'representative' ? institution : undefined,
+      portfolio: joinType === 'pcd2' ? portfolio : undefined,
     };
 
     try {
-      const response = await fetch('https://api.web3forms.com/submit', {
+      const response = await fetch('/api/join', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Accept': 'application/json',
         },
         body: JSON.stringify(formData),
       });
 
       const data = await response.json();
 
-      if (response.status === 200 || data.success) {
+      if (response.ok) {
         setSubmitStatus('success');
         // Reset form fields
         setName('');
@@ -132,7 +114,7 @@ export default function JoinMovement() {
         setPortfolio('');
       } else {
         setSubmitStatus('error');
-        setErrorMessage(data.message || "Failed to submit application. Please verify parameters.");
+        setErrorMessage(data.error || "Failed to submit application. Please try again.");
       }
     } catch (error) {
       setSubmitStatus('error');
