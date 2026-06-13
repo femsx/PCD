@@ -6,7 +6,8 @@ import {
   ChevronLeft, 
   ChevronRight, 
   Maximize2, 
-  Image as ImageIcon 
+  Image as ImageIcon,
+  Download
 } from 'lucide-react'
 
 interface AlbumImage {
@@ -200,7 +201,7 @@ export default function CollectionView({ images, albumTitle }: CollectionViewPro
               </div>
 
               {/* Bottom Footer Details */}
-              <div className="border-t border-pcd-purple-light/25 pt-6">
+              <div className="border-t border-pcd-purple-light/25 pt-6 flex flex-col gap-4">
                 {/* Index Indicator */}
                 <div className="text-xs text-white/50 font-semibold flex items-center justify-between font-space uppercase tracking-wider">
                   <span>Photo Detail</span>
@@ -208,6 +209,16 @@ export default function CollectionView({ images, albumTitle }: CollectionViewPro
                     {activeIdx + 1} of {images.length}
                   </span>
                 </div>
+
+                <a
+                  href={currentImage.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  download
+                  className="mt-2 inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 border border-pcd-yellow text-pcd-yellow font-bold font-space text-[10px] tracking-wider uppercase hover:bg-pcd-yellow hover:text-pcd-purple transition-all duration-300"
+                >
+                  <Download size={14} /> Download High-Res
+                </a>
               </div>
 
             </div>
