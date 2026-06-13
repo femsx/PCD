@@ -3,7 +3,7 @@ import event from './event'
 import milestone from './milestone'
 import teamMember from './teamMember'
 import curriculumModule from './curriculumModule'
-import galleryItem from './galleryItem'
+import galleryCollection from './galleryCollection'
 import siteSettings from './siteSettings'
 import teaching from './teaching'
 import book from './book'
@@ -19,7 +19,7 @@ export const schemaTypes = [
   milestone, 
   teamMember, 
   curriculumModule,
-  galleryItem,
+  galleryCollection,
   siteSettings,
   teaching,
   book,
@@ -29,5 +29,6 @@ export const schemaTypes = [
   joinSubmission,
   registration
 ]
+
 
 

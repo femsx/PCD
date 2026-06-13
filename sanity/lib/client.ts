@@ -65,6 +65,28 @@ export interface GalleryItem {
   imageUrl?: string
 }
 
+export interface GalleryCollection {
+  _id: string
+  title: string
+  slug: { current: string }
+  coverImageUrl?: string
+  date: string
+  imageCount: number
+}
+
+export interface GalleryCollectionDetail {
+  _id: string
+  title: string
+  slug: { current: string }
+  coverImageUrl?: string
+  date: string
+  images: Array<{
+    url: string
+    caption?: string
+    alt?: string
+  }>
+}
+
 export interface InstagramPost {
   _id: string
   caption: string
@@ -839,24 +861,121 @@ export async function getCurriculumModules(): Promise<CurriculumModule[]> {
   }
 }
 
-export async function getGalleryItems(): Promise<GalleryItem[]> {
+export async function getGalleryCollections(): Promise<GalleryCollection[]> {
   if (projectId === 'PLACEHOLDER_ID') {
-    return MOCK_GALLERY
+    return [
+      {
+        _id: 'mock-col-1',
+        title: 'PCD 1.0',
+        slug: { current: 'pcd-1-0' },
+        coverImageUrl: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80',
+        date: '2025-10-12',
+        imageCount: 6,
+      }
+    ]
   }
   try {
-    const query = `*[_type == "galleryItem"] | order(date desc){
+    const query = `*[_type == "galleryCollection"] | order(date desc){
       _id,
       title,
-      description,
-      category,
+      slug,
+      "coverImageUrl": coverImage.asset->url,
       date,
-      "imageUrl": image.asset->url
+      "imageCount": count(images)
     }`
-    const result = await client.fetch<GalleryItem[]>(query)
-    return result && result.length > 0 ? result : MOCK_GALLERY
+    const result = await client.fetch<GalleryCollection[]>(query)
+    return result && result.length > 0 ? result : [
+      {
+        _id: 'mock-col-1',
+        title: 'PCD 1.0',
+        slug: { current: 'pcd-1-0' },
+        coverImageUrl: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80',
+        date: '2025-10-12',
+        imageCount: 6,
+      }
+    ]
   } catch (error) {
-    console.warn('Error fetching gallery items from Sanity, falling back to mock data:', error)
-    return MOCK_GALLERY
+    console.warn('Error fetching gallery collections from Sanity, falling back to mock data:', error)
+    return [
+      {
+        _id: 'mock-col-1',
+        title: 'PCD 1.0',
+        slug: { current: 'pcd-1-0' },
+        coverImageUrl: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80',
+        date: '2025-10-12',
+        imageCount: 6,
+      }
+    ]
+  }
+}
+
+export async function getGalleryCollectionBySlug(slug: string): Promise<GalleryCollectionDetail | null> {
+  if (projectId === 'PLACEHOLDER_ID') {
+    if (slug === 'pcd-1-0') {
+      return {
+        _id: 'mock-col-1',
+        title: 'PCD 1.0',
+        slug: { current: 'pcd-1-0' },
+        coverImageUrl: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80',
+        date: '2025-10-12',
+        images: MOCK_GALLERY.map(img => ({
+          url: img.imageUrl || '',
+          caption: img.title,
+          alt: img.description || img.title
+        }))
+      }
+    }
+    return null
+  }
+  try {
+    const query = `*[_type == "galleryCollection" && slug.current == $slug][0]{
+      _id,
+      title,
+      slug,
+      "coverImageUrl": coverImage.asset->url,
+      date,
+      "images": images[]{
+        "url": asset->url,
+        caption,
+        alt
+      }
+    }`
+    const result = await client.fetch<GalleryCollectionDetail | null>(query, { slug })
+    if (result) return result;
+    
+    // fallback to mock if slug is pcd-1-0
+    if (slug === 'pcd-1-0') {
+      return {
+        _id: 'mock-col-1',
+        title: 'PCD 1.0',
+        slug: { current: 'pcd-1-0' },
+        coverImageUrl: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80',
+        date: '2025-10-12',
+        images: MOCK_GALLERY.map(img => ({
+          url: img.imageUrl || '',
+          caption: img.title,
+          alt: img.description || img.title
+        }))
+      }
+    }
+    return null;
+  } catch (error) {
+    console.warn(`Error fetching gallery collection by slug ${slug} from Sanity, falling back to mock:`, error)
+    if (slug === 'pcd-1-0') {
+      return {
+        _id: 'mock-col-1',
+        title: 'PCD 1.0',
+        slug: { current: 'pcd-1-0' },
+        coverImageUrl: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80',
+        date: '2025-10-12',
+        images: MOCK_GALLERY.map(img => ({
+          url: img.imageUrl || '',
+          caption: img.title,
+          alt: img.description || img.title
+        }))
+      }
+    }
+    return null
   }
 }
 

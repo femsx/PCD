@@ -1,11 +1,11 @@
-import { getGalleryItems } from '@/sanity/lib/client'
+import { getGalleryCollections } from '@/sanity/lib/client'
 import GalleryView from './GalleryView'
 import { Image as ImageIcon } from 'lucide-react'
 
 export const revalidate = 60 // Revalidate page every 60 seconds
 
 export default async function GalleryPage() {
-  const items = await getGalleryItems()
+  const collections = await getGalleryCollections()
 
   return (
     <div className="bg-pcd-purple-dark min-h-screen pb-20 transition-colors duration-300">
@@ -26,7 +26,7 @@ export default async function GalleryPage() {
             Our <span className="text-gradient-gold">Journey</span> in Focus
           </h1>
           <p className="text-base sm:text-lg text-white/80 max-w-2xl mx-auto font-light leading-relaxed">
-            A visual record of our global community. Explore photos from teaching series, live seminars, programme events, and mentorship roundtables across the world.
+            A visual record of our global community. Explore folders and albums from teaching series, live seminars, programme events, and mentorship roundtables across the world.
           </p>
         </div>
 
@@ -40,9 +40,10 @@ export default async function GalleryPage() {
 
       {/* Gallery Core Interactive Layout */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12">
-        <GalleryView initialItems={items} />
+        <GalleryView initialCollections={collections} />
       </div>
       
     </div>
   )
 }
+

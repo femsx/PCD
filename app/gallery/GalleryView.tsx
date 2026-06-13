@@ -1,118 +1,56 @@
 "use client"
 
-import { useState, useEffect, useCallback } from 'react'
-import { GalleryItem } from '@/sanity/lib/client'
-import { 
-  X, 
-  ChevronLeft, 
-  ChevronRight, 
-  Calendar, 
-  Maximize2, 
-  Image as ImageIcon 
-} from 'lucide-react'
+import { GalleryCollection } from '@/sanity/lib/client'
+import { Calendar, FolderOpen, ArrowRight } from 'lucide-react'
+import Link from 'next/link'
 
 interface GalleryViewProps {
-  initialItems: GalleryItem[]
+  initialCollections: GalleryCollection[]
 }
 
-const CATEGORIES = ['PCD 1.0'] as const
-
-export default function GalleryView({ initialItems }: GalleryViewProps) {
-  const [selectedCategory, setSelectedCategory] = useState<string>('PCD 1.0')
-  const [activeIdx, setActiveIdx] = useState<number | null>(null)
-
-  // Filter items based on selected category tab
-  const filteredItems = initialItems.filter(item => 
-    item.category === 'PCD 1.0'
-  )
-
-  // Lightbox handlers
-  const handleClose = useCallback(() => {
-    setActiveIdx(null)
-  }, [])
-
-  const handlePrev = useCallback(() => {
-    if (activeIdx === null) return
-    setActiveIdx((prevIdx) => (prevIdx === null ? null : (prevIdx - 1 + filteredItems.length) % filteredItems.length))
-  }, [activeIdx, filteredItems.length])
-
-  const handleNext = useCallback(() => {
-    if (activeIdx === null) return
-    setActiveIdx((prevIdx) => (prevIdx === null ? null : (prevIdx + 1) % filteredItems.length))
-  }, [activeIdx, filteredItems.length])
-
-  // Keypress event listener (Esc, Left, Right)
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (activeIdx === null) return
-      if (e.key === 'Escape') handleClose()
-      if (e.key === 'ArrowLeft') handlePrev()
-      if (e.key === 'ArrowRight') handleNext()
-    }
-
-    window.addEventListener('keydown', handleKeyDown)
-    return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [activeIdx, handleClose, handlePrev, handleNext])
-
-  // Disable page scroll when lightbox is active
-  useEffect(() => {
-    if (activeIdx !== null) {
-      document.body.style.overflow = 'hidden'
-    } else {
-      document.body.style.overflow = 'unset'
-    }
-    return () => {
-      document.body.style.overflow = 'unset'
-    }
-  }, [activeIdx])
-
-  const currentItem = activeIdx !== null ? filteredItems[activeIdx] : null
-
+export default function GalleryView({ initialCollections }: GalleryViewProps) {
   return (
     <div>
-      {/* Category Tabs / Filters hidden since only PCD 1.0 is active */}
-
-      {/* Grid of Images */}
-      {filteredItems.length === 0 ? (
+      {initialCollections.length === 0 ? (
         <div className="text-center py-20 bg-pcd-purple/30 rounded-none border border-pcd-purple-light/20 shadow-sm card-glow">
-          <ImageIcon size={48} className="mx-auto text-white/20 mb-4 stroke-[1.5]" />
-          <h3 className="text-xl font-bold text-white mb-2 font-space uppercase">No Images Found</h3>
+          <FolderOpen size={48} className="mx-auto text-white/20 mb-4 stroke-[1.5]" />
+          <h3 className="text-xl font-bold text-white mb-2 font-space uppercase">No Albums Found</h3>
           <p className="text-white/60 font-light max-w-sm mx-auto text-sm">
-            We are currently adding photos to the {selectedCategory} category. Please check back later!
+            We are currently adding albums to our gallery. Please check back later!
           </p>
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredItems.map((item, index) => (
-            <div
-              key={item._id}
-              onClick={() => setActiveIdx(index)}
-              className="group bg-pcd-purple/30 rounded-none overflow-hidden border border-pcd-purple-light/20 shadow-sm hover:border-pcd-yellow/30 hover:shadow-xl transition-all duration-300 flex flex-col cursor-pointer card-glow"
+          {initialCollections.map((col) => (
+            <Link
+              key={col._id}
+              href={`/gallery/${col.slug.current}`}
+              className="group bg-pcd-purple/30 rounded-none overflow-hidden border border-pcd-purple-light/20 shadow-sm hover:border-pcd-yellow/30 hover:shadow-xl transition-all duration-300 flex flex-col cursor-pointer card-glow animate-in fade-in duration-300"
             >
-              {/* Image Container */}
+              {/* Cover Image Container */}
               <div className="relative aspect-[4/3] w-full bg-pcd-purple-dark/20 overflow-hidden border-b border-pcd-purple-light/20">
-                {item.imageUrl ? (
+                {col.coverImageUrl ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
-                    src={item.imageUrl}
-                    alt={item.title}
+                    src={col.coverImageUrl}
+                    alt={col.title}
                     className="object-cover w-full h-full group-hover:scale-102 transition-transform duration-500"
                   />
                 ) : (
                   <div className="absolute inset-0 flex items-center justify-center text-pcd-yellow/20">
-                    <ImageIcon size={48} className="stroke-[1.5]" />
+                    <FolderOpen size={48} className="stroke-[1.5]" />
                   </div>
                 )}
                 
-                {/* Category tag label */}
-                <span className="absolute top-4 left-4 bg-pcd-yellow text-pcd-purple font-extrabold text-[10px] tracking-wider px-3 py-1.5 rounded-none font-space uppercase shadow-sm">
-                  {item.category}
+                {/* Image Count tag label */}
+                <span className="absolute top-4 left-4 bg-pcd-yellow text-pcd-purple font-extrabold text-[10px] tracking-wider px-3 py-1.5 rounded-none font-space uppercase shadow-sm z-10">
+                  {col.imageCount} {col.imageCount === 1 ? 'Photo' : 'Photos'}
                 </span>
 
-                {/* Overlaid Zoom Icon on Hover */}
+                {/* Overlaid Open Album Icon on Hover */}
                 <div className="absolute inset-0 bg-pcd-purple-dark/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
                   <div className="w-12 h-12 rounded-none bg-pcd-yellow text-pcd-purple flex items-center justify-center shadow-lg transform scale-90 group-hover:scale-100 transition-all duration-300">
-                    <Maximize2 size={18} />
+                    <FolderOpen size={18} />
                   </div>
                 </div>
               </div>
@@ -120,133 +58,34 @@ export default function GalleryView({ initialItems }: GalleryViewProps) {
               {/* Title & Metadata details */}
               <div className="p-6 flex-grow flex flex-col justify-between">
                 <div>
-                  <h3 className="text-lg font-bold text-white group-hover:text-pcd-yellow transition-colors mb-2 line-clamp-1 font-space uppercase">
-                    {item.title}
+                  <h3 className="text-lg font-bold text-white group-hover:text-pcd-yellow transition-colors mb-2 font-space uppercase">
+                    {col.title}
                   </h3>
-                  {item.description && (
-                    <p className="text-white/70 text-sm font-light leading-relaxed line-clamp-2 mb-4">
-                      {item.description}
-                    </p>
-                  )}
-                </div>
-                
-                <div className="flex items-center gap-1.5 text-xs text-white/40 font-medium border-t border-pcd-purple-light/20 pt-4">
-                  <Calendar size={13} />
-                  <span>
-                    {new Date(item.date).toLocaleDateString('default', {
-                      month: 'long',
-                      day: 'numeric',
-                      year: 'numeric',
-                    })}
-                  </span>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      )}
-
-      {/* Lightbox Modal Overlay */}
-      {currentItem && activeIdx !== null && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/95 backdrop-blur-sm p-4 sm:p-6 md:p-10 transition-opacity duration-300">
-          
-          {/* Close Backdrop */}
-          <div className="absolute inset-0 cursor-default" onClick={handleClose} />
-
-          {/* Core Lightbox Container */}
-          <div className="relative w-full max-w-5xl bg-pcd-purple-dark rounded-none overflow-hidden border border-pcd-purple-light/35 shadow-2xl z-10 flex flex-col md:flex-row h-auto max-h-[85vh] md:h-[650px] animate-in fade-in zoom-in-95 duration-200">
-            
-            {/* 1. Left Side: Photo Frame */}
-            <div className="relative flex-grow bg-black flex items-center justify-center group h-[300px] md:h-full md:w-3/5">
-              {currentItem.imageUrl ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={currentItem.imageUrl}
-                  alt={currentItem.title}
-                  className="object-contain w-full h-full max-h-full"
-                />
-              ) : (
-                <div className="text-white/20">
-                  <ImageIcon size={64} className="stroke-[1.5]" />
-                </div>
-              )}
-
-              {/* Navigation controls inside image container */}
-              <button
-                onClick={handlePrev}
-                aria-label="Previous photo"
-                className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-none bg-black/40 text-white flex items-center justify-center hover:bg-black/60 active:scale-95 transition-all"
-              >
-                <ChevronLeft size={24} />
-              </button>
-              <button
-                onClick={handleNext}
-                aria-label="Next photo"
-                className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-none bg-black/40 text-white flex items-center justify-center hover:bg-black/60 active:scale-95 transition-all"
-              >
-                <ChevronRight size={24} />
-              </button>
-            </div>
-
-            {/* 2. Right Side: Meta Details Panel */}
-            <div className="w-full md:w-2/5 p-6 sm:p-8 flex flex-col justify-between bg-pcd-purple/40 h-[250px] md:h-full overflow-y-auto border-t md:border-t-0 md:border-l border-pcd-purple-light/20">
-              
-              {/* Header Details */}
-              <div>
-                <div className="flex items-center justify-between gap-4 mb-4">
-                  <span className="inline-flex px-3 py-1 rounded-none text-xs font-bold bg-pcd-yellow/10 text-pcd-yellow border border-pcd-yellow/20 font-space uppercase">
-                    {currentItem.category}
-                  </span>
-                  
-                  {/* Close modal button */}
-                  <button
-                    onClick={handleClose}
-                    aria-label="Close Lightbox"
-                    className="p-1 rounded-none text-white/40 hover:bg-pcd-purple-dark hover:text-white transition-colors"
-                  >
-                    <X size={20} />
-                  </button>
-                </div>
-
-                <h2 className="text-xl sm:text-2xl font-bold text-white mb-4 leading-tight font-space uppercase">
-                  {currentItem.title}
-                </h2>
-                
-                {currentItem.description && (
-                  <p className="text-white/70 text-sm font-light leading-relaxed mb-6">
-                    {currentItem.description}
+                  <p className="text-white/60 text-xs font-light leading-relaxed mb-4">
+                    Click to view the full photo collection from this album.
                   </p>
-                )}
-              </div>
-
-              {/* Bottom Footer Details */}
-              <div className="border-t border-pcd-purple-light/25 pt-6">
-                <div className="flex items-center gap-2 text-xs text-white/40 font-medium mb-4">
-                  <Calendar size={14} />
-                  <span>
-                    Taken on{' '}
-                    {new Date(currentItem.date).toLocaleDateString('default', {
-                      month: 'long',
-                      day: 'numeric',
-                      year: 'numeric',
-                    })}
-                  </span>
                 </div>
                 
-                {/* Index Indicator */}
-                <div className="text-xs text-white/50 font-semibold flex items-center justify-between font-space uppercase tracking-wider">
-                  <span>Photo Detail</span>
-                  <span>
-                    {activeIdx + 1} of {filteredItems.length}
+                <div className="flex items-center justify-between text-xs text-white/40 border-t border-pcd-purple-light/20 pt-4">
+                  <div className="flex items-center gap-1.5 font-medium">
+                    <Calendar size={13} />
+                    <span>
+                      {new Date(col.date).toLocaleDateString('default', {
+                        month: 'long',
+                        year: 'numeric',
+                      })}
+                    </span>
+                  </div>
+                  <span className="text-pcd-yellow font-space font-bold uppercase tracking-wider text-[10px] flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                    View Album <ArrowRight size={12} />
                   </span>
                 </div>
               </div>
-
-            </div>
-
-          </div>
+            </Link>
+          ))}
         </div>
       )}
     </div>
   )
 }
+
