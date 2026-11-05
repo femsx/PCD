@@ -27,67 +27,45 @@ export const metadata: import('next').Metadata = {
 const DEFAULT_CAREER_MODULES: CurriculumModule[] = [
   {
     _id: 'career-curr-1',
-    title: 'Career Assessment & Vocational Discovery',
-    description: 'Uncovering your natural abilities, vocational interests, and cognitive strengths through structured self-assessment. Learn how to demystify job markets and identify career paths where you are built to thrive.',
+    title: 'Step 1: Discovering How You Are Wired',
+    description: 'Before you worry about job titles, start by noticing the clues in your everyday life. Uncover what naturally gives you energy, your strongest gifts, and whether you lean toward Science & Discovery, Arts & Expression, Commercial & Business, or Hands-On Making.',
     outcomes: [
-      'Evaluate your skills, strengths, and work values using structured career assessment tools.',
-      'Explore viable industry sectors and map your personality to high-alignment roles.',
-      'Overcome choice paralysis and narrow down your top target career pathways.'
+      'Spot the everyday activities, subjects, and problems that naturally give you energy.',
+      'Understand your primary and secondary life streams (Science, Arts, Commercial, or Hands-On Making).',
+      'Identify the core values and convictions that matter most to your heart.'
     ],
     category: 'career'
   },
   {
     _id: 'career-curr-2',
-    title: 'Strategic Planning & Career Roadmapping',
-    description: 'Translating raw ambition into an actionable, step-by-step career blueprint. Learn how to set measurable career milestones, evaluate trade-offs, and map your educational and skill milestones effectively.',
+    title: 'Step 2: Exploring the 12 Spheres of Influence',
+    description: 'Move from broad school streams into the real worlds where people make a difference—Health, Education, Media, Entertainment & Fashion, Science & Tech, Business, Law & Government, Architecture, Agriculture, Sports, Community Impact, and Culinary/Hospitality.',
     outcomes: [
-      'Build a personalized 1-to-3 year career roadmap with concrete quarterly benchmarks.',
-      'Identify critical certifications, apprenticeships, or specialized training required for entry.',
-      'Develop a decision-making framework to evaluate internships and entry-level offers.'
-    ],
-    category: 'career'
-  },
-  {
-    _id: 'career-curr-3',
-    title: 'Marketplace Preparation & Professional Tooling',
-    description: 'Equipping young people with the essential practical tools needed to stand out. From crafting results-driven CVs and portfolios to mastering modern competency interviews and authentic personal branding.',
-    outcomes: [
-      'Write a standout, modern CV and tailored portfolio highlighting tangible achievements.',
-      'Master situational and competency-based interview techniques with poise and confidence.',
-      'Build an optimized LinkedIn presence and network footprint that attracts real opportunities.'
+      'Explore all 12 Spheres of Influence in society and see where your natural gifts fit best.',
+      'Learn how to blend two different spheres you love (like Health + Media, or Sports + Business).',
+      'Narrow down from dozens of vague ideas to 1 or 2 exciting spheres without feeling overwhelmed.'
     ],
     category: 'career'
   },
   {
     _id: 'career-curr-4',
-    title: 'Navigating Diverse Career Styles & Paths',
-    description: 'Broadening perspectives on modern work. Compare traditional corporate ladders, fast-paced startups, freelancing, remote international opportunities, public sector roles, and entrepreneurial ventures.',
+    title: 'Step 3: Tailored Paths & Different Ways to Work',
+    description: 'Look inside your chosen spheres to see what real people actually do on an ordinary day—and discover the different ways people work, from hospitals, schools, and companies to creative studios, remote teams, and starting your own venture.',
     outcomes: [
-      'Understand the realities, risks, and benefits of corporate, startup, and freelance work styles.',
-      'Learn how to position yourself for global remote roles and cross-border opportunities.',
-      'Explore side projects, internships, and apprenticeships to test career styles risk-free.'
+      'Discover specific, real-world paths inside your favorite spheres and the subjects that help.',
+      'Understand the different ways people work—teams, independent crafts, remote work, service, and entrepreneurship.',
+      'Test your favorite path safely using a simple 7-day or 30-day "Tiny Test Drive."'
     ],
     category: 'career'
   },
   {
     _id: 'career-curr-5',
-    title: 'Skill Acquisition & Future-Proofing',
-    description: 'Identifying and cultivating high-leverage technical and human skills that compound over time. Build digital fluency, critical problem-solving, and continuous learning habits that employers prize.',
+    title: 'Step 4: Small Daily Habits & Your 1-to-3 Year Plan',
+    description: 'Big dreams are built through small habits practiced consistently. Turn what you have discovered about yourself into simple weekly habits, life-long human skills, and a clear 1-to-3 year direction.',
     outcomes: [
-      'Identify high-demand technical and transferrable skills in your chosen industry.',
-      'Design a self-directed learning routine for tools, software, and emerging domain skills.',
-      'Develop high-order communication, emotional intelligence, and collaborative instincts.'
-    ],
-    category: 'career'
-  },
-  {
-    _id: 'career-curr-6',
-    title: 'Workplace Navigation & Career Transitions',
-    description: 'Making a smooth, confident jump from the classroom to full-time workplace responsibility. Learn how to navigate workplace culture, manage superiors, handle feedback, and sustain continuous promotion.',
-    outcomes: [
-      'Thrive in your first 90 days on a new job with high dependability and proactive initiative.',
-      'Build healthy relationships with managers, senior sponsors, and cross-functional teams.',
-      'Navigate career pivots, office dynamics, and workplace setbacks with wisdom and resilience.'
+      'Build a simple, step-by-step action plan for This Month, Next 3–6 Months, and 1–3 Years out.',
+      'Grow the 6 life-long skills that help in every field—speaking, writing, problem-solving, digital comfort, empathy, and consistency.',
+      'Walk with mentors and people ahead of you who can guide your next steps.'
     ],
     category: 'career'
   }
@@ -121,7 +99,7 @@ export default async function Programmes() {
     },
     {
       title: "2. Targeted Events & Workshops",
-      description: "Hands-on, practical deep-dive sessions focusing on skill acquisition, CV building, career mapping exercises, and interactive peer challenges."
+      description: "Hands-on, practical deep-dive sessions focusing on vocational discovery, skill acquisition, career mapping exercises, and interactive peer challenges."
     },
     {
       title: "3. Mentorship & Coaching",
@@ -302,6 +280,15 @@ export default async function Programmes() {
             <p className="text-white/75 mt-4 max-w-2xl mx-auto font-light">
               Translating purpose into practical execution. Developed around core career counseling principles, these modules guide young people through choosing, planning, preparation, diverse work styles, and workplace navigation.
             </p>
+            <div className="mt-6 flex justify-center">
+              <Link
+                href="/career-studio"
+                className="bg-pcd-yellow text-pcd-purple font-space font-bold uppercase tracking-wider text-xs py-3.5 px-8 rounded-none hover:bg-pcd-yellow-hover transition-all shadow-lg inline-flex items-center space-x-2"
+              >
+                <span>Launch Interactive Career Blueprint Studio (Surveys, Tasks &amp; Notes)</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
           </div>
 
           {/* Career Modules Grid */}

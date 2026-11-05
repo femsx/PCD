@@ -29,6 +29,7 @@ export default function Navbar() {
     { name: 'Home', href: '/', icon: Home },
     { name: 'About', href: '/about', icon: Award },
     { name: 'Programmes', href: '/programmes', icon: Briefcase },
+    { name: 'Career Studio', href: '/career-studio', icon: Compass },
     { name: 'Teachings', href: '/teachings', icon: GraduationCap },
     { name: 'Books', href: '/books', icon: Book },
     { name: 'Gallery', href: '/gallery', icon: Compass },
