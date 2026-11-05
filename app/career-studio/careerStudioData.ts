@@ -385,3 +385,272 @@ export function generateDynamicHybridIdeas(
   }
   return results;
 }
+
+// ---------------------------------------------------------------------------
+// 6. "READ THIS FIRST" ORIENTATION GUIDE (5 Truths About Your Future)
+// ---------------------------------------------------------------------------
+
+export interface GuideChapter {
+  id: string;
+  number: string;
+  title: string;
+  subtitle: string;
+  body: string;
+  keyTakeaway: string;
+}
+
+export const READ_FIRST_GUIDE_CHAPTERS: GuideChapter[] = [
+  {
+    id: 'truth-1',
+    number: 'Truth #1',
+    title: 'Some Paths Are Straight Highways; Others Are Winding Rivers',
+    subtitle: 'Understanding Linear vs. Flexible Careers',
+    body:
+      'In the real world, not all careers work the same way. Some callings—like becoming a Medical Doctor, Surgeon, Pharmacist, Lawyer, Pilot, or Civil Engineer—are like straight highways: you need specific school subjects early and step-by-step formal training. Many other callings—like Media, Technology, Entrepreneurship, Design, Agribusiness, Ministry, or Policy—are like winding rivers: people enter them from many different school streams, combine skills along the way, and invent new lanes as they grow.',
+    keyTakeaway:
+      'Check the "🛤️ Structured Track" vs. "🌊 Flexible Track" badge on each path in Step 3 so you know when strict school subjects matter early and when you have many doors in.',
+  },
+  {
+    id: 'truth-2',
+    number: 'Truth #2',
+    title: 'Conviction vs. Drifting ("You Can’t Steer a Parked Car")',
+    subtitle: 'Why Focus Matters Even When Careers Can Change',
+    body:
+      'When some young people hear that careers can change over time, they make the mistake of drifting—dabbling in ten things with half their heart and never mastering anything. Think of a car: you cannot steer a car that is parked in the driveway; it only turns once it is moving forward! Committing to a clear direction with full conviction for your current season builds discipline, confidence, and deep skill. Even if your path evolves five years from now, none of that growth is ever wasted.',
+    keyTakeaway:
+      'Explore broadly first, then pick ONE clear "Season of Conviction" focus for the next 6 to 12 months and give it your whole heart.',
+  },
+  {
+    id: 'truth-3',
+    number: 'Truth #3',
+    title: 'There Are 10,000+ Paths in the World (Our Cards Are Doors, Not Walls)',
+    subtitle: 'Why You Are Never Limited to Only the Examples on a Screen',
+    body:
+      'No book or website can list all 10,000+ ways human beings serve the world—especially since brand-new careers are born every single year! Think of the 4 Broad Streams in Step 1 as continents, the 12 Spheres of Influence in Step 2 as countries, and the Career Cards in Step 3 as sample cities. They are here to spark your imagination, not to lock you in a box.',
+    keyTakeaway:
+      'If your exact dream isn’t listed on a card in Step 3, use the "+ Create My Own Custom Path" builder in Step 3 to add your own!',
+  },
+  {
+    id: 'truth-4',
+    number: 'Truth #4',
+    title: 'Your Purpose Is Bigger Than Any Single Job Title',
+    subtitle: 'Who You Are Becoming & The Problem You Help Solve',
+    body:
+      'A job title is simply the vehicle you drive during your working hours; your Purpose is who you are becoming and the problem in the world (your Global Mission / SDG) you care about solving. Between ages 18 and 40, you might change vehicles two or three times—going from a teacher to a curriculum writer to a school founder—while your core Purpose stays rock-solid.',
+    keyTakeaway:
+      'Fall in love with the Sphere of Influence and the problem you want to help solve, not just a fancy title.',
+  },
+  {
+    id: 'truth-5',
+    number: 'Truth #5',
+    title: 'How to Use This Studio Step-by-Step (From Broad to Tailored)',
+    subtitle: 'Walk Through Steps 1 to 7 in Order',
+    body:
+      'This studio is designed like a funnel—taking you gently from a wide view of who you are to a tailored, practical plan:\n• Step 1: Set your Life Stage & answer 16 everyday questions to see your Broad Stream.\n• Step 2: Pick 1 to 3 Spheres of Influence & see how your worlds blend.\n• Step 3: Explore specific paths (or add your own!), check the School Subject Bridge, and compare your top 3 ideas.\n• Step 4 & 5: Choose your Work Style, write your "Season of Conviction" focus, and pick small weekly habits.\n• Step 6 & 7: Talk with your AI Mentor and print/save your Personal Direction Blueprint!',
+    keyTakeaway:
+      'Take your time, answer honestly for who you are today, and revisit your Blueprint every 6–12 months as you grow.',
+  },
+];
+
+// ---------------------------------------------------------------------------
+// 7. LINEAR (STRUCTURED) VS. FLEXIBLE (MULTI-ROUTE) TRACK CLASSIFICATION
+// ---------------------------------------------------------------------------
+
+export type TrackType = 'linear' | 'flexible';
+
+export const PATH_TRACK_TYPES: Record<
+  string,
+  { type: TrackType; badge: string; shortNote: string }
+> = {
+  'health-clinical': {
+    type: 'linear',
+    badge: '🛤️ Structured / Linear Track',
+    shortNote: 'Requires core Science subjects (Biology/Chemistry) & formal medical/nursing school.',
+  },
+  'health-pharmacy-lab': {
+    type: 'linear',
+    badge: '🛤️ Structured / Linear Track',
+    shortNote: 'Requires strong Chemistry & Biology and an accredited university/diploma lab program.',
+  },
+  'health-mind-nutrition': {
+    type: 'flexible',
+    badge: '🌊 Flexible / Multi-Route Track',
+    shortNote: 'Can be entered via Psychology, Health Science, Nutrition, Counseling, or Public Health.',
+  },
+  'edu-teacher': {
+    type: 'linear',
+    badge: '🛤️ Structured / Linear Track',
+    shortNote: 'Built on mastering your teaching subject plus Education (B.Ed, NCE, or PGDE).',
+  },
+  'edu-creator': {
+    type: 'flexible',
+    badge: '🌊 Flexible / Multi-Route Track',
+    shortNote: 'Open to any stream! Built by combining clear teaching with writing, video, or design.',
+  },
+  'edu-leadership': {
+    type: 'flexible',
+    badge: '🌊 Flexible / Multi-Route Track',
+    shortNote: 'Grows through teaching experience, youth mentoring, counseling, and leadership.',
+  },
+  'media-journalism': {
+    type: 'flexible',
+    badge: '🌊 Flexible / Multi-Route Track',
+    shortNote: 'Entered via Mass Comm, Literature, or by writing/reporting on Science, Sports, or Business.',
+  },
+  'media-film-video': {
+    type: 'flexible',
+    badge: '🌊 Flexible / Multi-Route Track',
+    shortNote: 'Hands-on craft! Learned through film academies, media degrees, or consistent practice.',
+  },
+  'media-pr-brand': {
+    type: 'flexible',
+    badge: '🌊 Flexible / Multi-Route Track',
+    shortNote: 'Blends communication, psychology, and business; open to Arts, Commercial, or Science minds.',
+  },
+  'ent-music-acting': {
+    type: 'flexible',
+    badge: '🌊 Flexible / Multi-Route Track',
+    shortNote: 'Built on daily craft practice, auditions, studio work, or theatre/music training.',
+  },
+  'ent-fashion-style': {
+    type: 'flexible',
+    badge: '🌊 Flexible / Multi-Route Track',
+    shortNote: 'Learned via fashion academies, textile design degrees, or hands-on tailoring apprenticeships.',
+  },
+  'ent-animation-games': {
+    type: 'flexible',
+    badge: '🌊 Flexible / Multi-Route Track',
+    shortNote: 'Entered through self-taught digital art, animation bootcamps, or multimedia degrees.',
+  },
+  'tech-software-ai': {
+    type: 'flexible',
+    badge: '🌊 Flexible / Multi-Route Track',
+    shortNote: 'Can be learned via Computer Science, coding bootcamps, or self-taught projects from any stream.',
+  },
+  'tech-engineering': {
+    type: 'linear',
+    badge: '🛤️ Structured / Linear Track',
+    shortNote: 'Requires Mathematics & Physics and formal Engineering or Technical Polytechnic training.',
+  },
+  'tech-data-cyber': {
+    type: 'flexible',
+    badge: '🌊 Flexible / Multi-Route Track',
+    shortNote: 'Entered via IT/Math degrees, cybersecurity certifications, or hands-on lab practice.',
+  },
+  'biz-entrepreneur': {
+    type: 'flexible',
+    badge: '🌊 Flexible / Multi-Route Track',
+    shortNote: 'Open to every stream! Built by solving real problems, serving customers, and learning trade.',
+  },
+  'biz-finance-accounting': {
+    type: 'linear',
+    badge: '🛤️ Structured / Linear Track',
+    shortNote: 'Structured path through Accounting, Finance, or Economics + professional exams (like ICAN/ACCA).',
+  },
+  'biz-management-projects': {
+    type: 'flexible',
+    badge: '🌊 Flexible / Multi-Route Track',
+    shortNote: 'Grows by organizing teams and projects across Tech, Construction, Events, or Healthcare.',
+  },
+  'law-lawyer-judge': {
+    type: 'linear',
+    badge: '🛤️ Structured / Linear Track',
+    shortNote: 'Requires Literature & English, a Law degree (LL.B), and Law School qualification.',
+  },
+  'law-policy-diplomat': {
+    type: 'flexible',
+    badge: '🌊 Flexible / Multi-Route Track',
+    shortNote: 'Entered via International Relations, Economics, Law, Science Policy, or Civic Leadership.',
+  },
+  'law-rights-advocate': {
+    type: 'flexible',
+    badge: '🌊 Flexible / Multi-Route Track',
+    shortNote: 'Open to passionate leaders from Law, Social Work, Media, Education, or Community service.',
+  },
+  'arch-architect': {
+    type: 'linear',
+    badge: '🛤️ Structured / Linear Track',
+    shortNote: 'Requires Math, Physics/Technical Drawing, and formal Architecture or Building training.',
+  },
+  'arch-interior-craft': {
+    type: 'flexible',
+    badge: '🌊 Flexible / Multi-Route Track',
+    shortNote: 'Learned through design academies, Fine Art, carpentry/craft apprenticeships, or practice.',
+  },
+  'arch-real-estate': {
+    type: 'flexible',
+    badge: '🌊 Flexible / Multi-Route Track',
+    shortNote: 'Combines Estate Management, Business, Urban Planning, or Property Entrepreneurship.',
+  },
+  'agri-modern-farmer': {
+    type: 'flexible',
+    badge: '🌊 Flexible / Multi-Route Track',
+    shortNote: 'Entered via Agriculture, Business,Agritech, or hands-on farm & food entrepreneurship.',
+  },
+  'agri-food-vet': {
+    type: 'linear',
+    badge: '🛤️ Structured / Linear Track',
+    shortNote: 'Requires Biology & Chemistry and formal Veterinary Medicine or Food Science training.',
+  },
+  'agri-climate-nature': {
+    type: 'flexible',
+    badge: '🌊 Flexible / Multi-Route Track',
+    shortNote: 'Welcomes Environmental Scientists, Geographers, Engineers, and Community Advocates.',
+  },
+  'sport-athlete-coach': {
+    type: 'flexible',
+    badge: '🌊 Flexible / Multi-Route Track',
+    shortNote: 'Built on disciplined athletic training, Human Kinetics, and certified coaching badges.',
+  },
+  'sport-physio-fitness': {
+    type: 'linear',
+    badge: '🛤️ Structured / Linear Track',
+    shortNote: 'Physiotherapy requires Science subjects & degree; Fitness Coaching offers certification routes.',
+  },
+  'sport-business-media': {
+    type: 'flexible',
+    badge: '🌊 Flexible / Multi-Route Track',
+    shortNote: 'Blends love for sports with Media, Journalism, Marketing, or Business Management.',
+  },
+  'comm-nonprofit': {
+    type: 'flexible',
+    badge: '🌊 Flexible / Multi-Route Track',
+    shortNote: 'Open to every stream! Built by organizing people and solving local community problems.',
+  },
+  'comm-counselor-pastor': {
+    type: 'flexible',
+    badge: '🌊 Flexible / Multi-Route Track',
+    shortNote: 'Grows through Counseling, Psychology, Theology/Ministry training, and faithful mentorship.',
+  },
+  'comm-social-work': {
+    type: 'flexible',
+    badge: '🌊 Flexible / Multi-Route Track',
+    shortNote: 'Entered via Social Work, Sociology, Education, Health, or hands-on youth advocacy.',
+  },
+  'hosp-chef-food': {
+    type: 'flexible',
+    badge: '🌊 Flexible / Multi-Route Track',
+    shortNote: 'Learned through culinary schools, Food & Nutrition, or hands-on kitchen apprenticeships.',
+  },
+  'hosp-events-tourism': {
+    type: 'flexible',
+    badge: '🌊 Flexible / Multi-Route Track',
+    shortNote: 'Open to organized, hospitable leaders from Business, Arts, Tourism, or Media.',
+  },
+  'hosp-aviation': {
+    type: 'linear',
+    badge: '🛤️ Structured / Linear Track',
+    shortNote: 'Pilots & Aircraft Engineers require Physics/Math & certified Aviation School licensing.',
+  },
+};
+
+export interface CustomUserPath {
+  id: string;
+  sphereId: string;
+  title: string;
+  trackType: TrackType;
+  whatYouDo: string;
+  helpfulSubjectsAndSkills: string[];
+  tinyTestDrive: string;
+}
+

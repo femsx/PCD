@@ -27,6 +27,10 @@ import {
   SPHERE_LEARNING_BRIDGES,
   HYBRID_SPHERE_STORIES,
   generateDynamicHybridIdeas,
+  READ_FIRST_GUIDE_CHAPTERS,
+  PATH_TRACK_TYPES,
+  CustomUserPath,
+  TrackType,
 } from './careerStudioData';
 
 // ---------------------------------------------------------------------------
@@ -851,6 +855,22 @@ export default function CareerStudioClient() {
   const [savingBlueprint, setSavingBlueprint] = useState<boolean>(false);
   const [copiedSummary, setCopiedSummary] = useState<boolean>(false);
 
+  // "Read This First" Guide State (Collapsible Orientation Guide at the beginning)
+  const [showReadFirstGuide, setShowReadFirstGuide] = useState<boolean>(false);
+
+  // "My Season of Conviction" (6-to-12 Month Focused Commitment)
+  const [convictionFocus, setConvictionFocus] = useState<string>('');
+  const [convictionWhy, setConvictionWhy] = useState<string>('');
+
+  // Custom User-Created Paths (Because 10,000+ paths exist beyond our sample cards!)
+  const [customPaths, setCustomPaths] = useState<CustomUserPath[]>([]);
+  const [customTitle, setCustomTitle] = useState<string>('');
+  const [customSphereId, setCustomSphereId] = useState<string>('health');
+  const [customTrackType, setCustomTrackType] = useState<TrackType>('flexible');
+  const [customWhatYouDo, setCustomWhatYouDo] = useState<string>('');
+  const [customSubjects, setCustomSubjects] = useState<string>('');
+  const [customTestDrive, setCustomTestDrive] = useState<string>('');
+
   // Load saved state from localStorage
   useEffect(() => {
     try {
@@ -862,6 +882,15 @@ export default function CareerStudioClient() {
 
       const sRef = localStorage.getItem('pcd_youth_ref_code');
       if (sRef) setBlueprintRefCode(sRef);
+
+      const sConvFocus = localStorage.getItem('pcd_youth_conviction_focus');
+      if (sConvFocus) setConvictionFocus(sConvFocus);
+
+      const sConvWhy = localStorage.getItem('pcd_youth_conviction_why');
+      if (sConvWhy) setConvictionWhy(sConvWhy);
+
+      const sCustomPaths = localStorage.getItem('pcd_youth_custom_paths');
+      if (sCustomPaths) setCustomPaths(JSON.parse(sCustomPaths));
 
       const sSurvey = localStorage.getItem('pcd_youth_survey');
       if (sSurvey) setSurveyAnswers(JSON.parse(sSurvey));
@@ -895,6 +924,18 @@ export default function CareerStudioClient() {
   }, [lifeStage]);
 
   useEffect(() => {
+    localStorage.setItem('pcd_youth_conviction_focus', convictionFocus);
+  }, [convictionFocus]);
+
+  useEffect(() => {
+    localStorage.setItem('pcd_youth_conviction_why', convictionWhy);
+  }, [convictionWhy]);
+
+  useEffect(() => {
+    localStorage.setItem('pcd_youth_custom_paths', JSON.stringify(customPaths));
+  }, [customPaths]);
+
+  useEffect(() => {
     if (Object.keys(surveyAnswers).length > 0) {
       localStorage.setItem('pcd_youth_survey', JSON.stringify(surveyAnswers));
     }
@@ -919,6 +960,40 @@ export default function CareerStudioClient() {
   useEffect(() => {
     localStorage.setItem('pcd_youth_skills', JSON.stringify(skillLevels));
   }, [skillLevels]);
+
+  // Add Custom Path in Step 3 (in-place, no tab jumping)
+  const handleAddCustomPath = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!customTitle.trim()) return;
+    const id = `custom-${Date.now()}`;
+    const created: CustomUserPath = {
+      id,
+      sphereId: customSphereId,
+      title: customTitle.trim(),
+      trackType: customTrackType,
+      whatYouDo:
+        customWhatYouDo.trim() ||
+        `Serving people and solving real problems through ${customTitle.trim()}.`,
+      helpfulSubjectsAndSkills: customSubjects
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean),
+      tinyTestDrive:
+        customTestDrive.trim() ||
+        `Talk to one person who works in ${customTitle.trim()} or watch a day-in-the-life documentary this week.`,
+    };
+    setCustomPaths((prev) => [created, ...prev]);
+    setFavoritePathIds((prev) => [id, ...prev]);
+    setCustomTitle('');
+    setCustomWhatYouDo('');
+    setCustomSubjects('');
+    setCustomTestDrive('');
+  };
+
+  const deleteCustomPath = (id: string) => {
+    setCustomPaths((prev) => prev.filter((p) => p.id !== id));
+    setFavoritePathIds((prev) => prev.filter((pid) => pid !== id));
+  };
 
   // ---------------------------------------------------------------------------
   // COMPUTED STREAM & SPHERE ALIGNMENT (Step 1 -> Step 2 -> Step 3)
@@ -1145,6 +1220,9 @@ export default function CareerStudioClient() {
       studentName,
       lifeStage,
       blueprintRefCode,
+      convictionFocus,
+      convictionWhy,
+      customPaths,
       surveyAnswers,
       wiringProfile,
       selectedSpheres,
@@ -1171,6 +1249,9 @@ export default function CareerStudioClient() {
         const parsed = JSON.parse(String(ev.target?.result || '{}'));
         if (parsed.studentName !== undefined) setStudentName(parsed.studentName);
         if (parsed.lifeStage && LIFE_STAGES[parsed.lifeStage as LifeStageId]) setLifeStage(parsed.lifeStage);
+        if (parsed.convictionFocus !== undefined) setConvictionFocus(parsed.convictionFocus);
+        if (parsed.convictionWhy !== undefined) setConvictionWhy(parsed.convictionWhy);
+        if (Array.isArray(parsed.customPaths)) setCustomPaths(parsed.customPaths);
         if (parsed.surveyAnswers) setSurveyAnswers(parsed.surveyAnswers);
         if (Array.isArray(parsed.selectedSpheres)) setSelectedSpheres(parsed.selectedSpheres);
         if (Array.isArray(parsed.favoritePathIds)) setFavoritePathIds(parsed.favoritePathIds);
@@ -1209,29 +1290,63 @@ export default function CareerStudioClient() {
     [selectedSpheres, sphereNamesMap],
   );
 
-  // Starred Career Paths objects
+  // Starred Career Paths objects (including user's custom paths!)
   const starredPathsList = useMemo(() => {
-    const list: { sphereName: string; sdgBadge: string; path: SphereOfInfluence['examplePaths'][0] }[] = [];
+    const list: {
+      sphereName: string;
+      sdgBadge: string;
+      trackBadge: string;
+      path: SphereOfInfluence['examplePaths'][0];
+    }[] = [];
+
+    customPaths.forEach((cp) => {
+      if (favoritePathIds.includes(cp.id)) {
+        const sp = SPHERES_OF_INFLUENCE.find((s) => s.id === cp.sphereId);
+        list.push({
+          sphereName: sp ? `${sp.name} (My Custom Path)` : 'My Custom Path',
+          sdgBadge: sp?.sdgBadge || 'Personal Mission',
+          trackBadge:
+            cp.trackType === 'linear'
+              ? '🛤️ Structured / Linear Track'
+              : '🌊 Flexible / Multi-Route Track',
+          path: {
+            id: cp.id,
+            title: cp.title,
+            whatYouDo: cp.whatYouDo,
+            whyYouMightLoveIt: 'Added by me as a custom career direction I want to explore.',
+            helpfulSubjectsAndSkills: cp.helpfulSubjectsAndSkills,
+            tinyTestDrive: cp.tinyTestDrive,
+          },
+        });
+      }
+    });
+
     SPHERES_OF_INFLUENCE.forEach((sp) => {
       sp.examplePaths.forEach((p) => {
         if (favoritePathIds.includes(p.id)) {
-          list.push({ sphereName: sp.name, sdgBadge: sp.sdgBadge, path: p });
+          const td = PATH_TRACK_TYPES[p.id];
+          list.push({
+            sphereName: sp.name,
+            sdgBadge: sp.sdgBadge,
+            trackBadge: td ? td.badge : '🌊 Flexible / Multi-Route Track',
+            path: p,
+          });
         }
       });
     });
     return list;
-  }, [favoritePathIds]);
+  }, [favoritePathIds, customPaths]);
 
   const copySummaryForMentorOrParent = () => {
     const stageInfo = LIFE_STAGES[lifeStage];
     const spheresText = activeSpheresList.map((s) => `• ${s.name} (${s.sdgBadge})`).join('\n');
-    const pathsText = starredPathsList.map((p) => `• ${p.path.title} [${p.sphereName}] — 7-Day Test: ${p.path.tinyTestDrive}`).join('\n');
+    const pathsText = starredPathsList.map((p) => `• ${p.path.title} [${p.sphereName} • ${p.trackBadge}] — 7-Day Test: ${p.path.tinyTestDrive}`).join('\n');
     const habitsText = tasks.slice(0, 5).map((t) => `• [${t.status.toUpperCase()}] ${t.title}`).join('\n');
 
     const summary = `MY PERSONAL PURPOSE & CAREER DIRECTION BLUEPRINT
 Name: ${studentName || 'Young Explorer'}
 Current Stage: ${stageInfo.title} (${stageInfo.ageRange})
-${blueprintRefCode ? `PCD Reference Code: ${blueprintRefCode}\n` : ''}
+${blueprintRefCode ? `PCD Reference Code: ${blueprintRefCode}\n` : ''}${convictionFocus ? `My Season of Conviction (6-12 Month Focus): ${convictionFocus}\n` : ''}
 1. HOW I AM WIRED (BROAD STREAMS):
 • Primary Stream: ${BROAD_STREAMS[wiringProfile.primaryStream].name} (${wiringProfile.streamTotals[wiringProfile.primaryStream]}%)
 • Secondary Stream: ${BROAD_STREAMS[wiringProfile.secondaryStream].name} (${wiringProfile.streamTotals[wiringProfile.secondaryStream]}%)
@@ -1265,7 +1380,7 @@ ${habitsText}`;
           selectedSpheres: activeSpheresList.map((s) => s.name),
           favoritePaths: starredPathsList.map((p) => p.path.title),
           sdgMissions: activeSpheresList.map((s) => s.sdgBadge),
-          topHabit: tasks[0]?.title || '',
+          topHabit: convictionFocus || tasks[0]?.title || '',
         }),
       });
       const data = await res.json();
@@ -1293,10 +1408,21 @@ ${habitsText}`;
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
             <div>
-              <div className="flex items-center gap-3 mb-3">
+              <div className="flex flex-wrap items-center gap-3 mb-3">
                 <span className="bg-pcd-yellow/15 border border-pcd-yellow/30 text-pcd-yellow px-3 py-1 text-xs font-bold uppercase tracking-widest font-space">
                   Step-by-Step Youth Career Discovery Guide
                 </span>
+                <button
+                  onClick={() => setShowReadFirstGuide((prev) => !prev)}
+                  className="bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/50 text-emerald-300 px-3 py-1 text-xs font-bold uppercase tracking-wider font-space flex items-center gap-1.5 transition-colors"
+                >
+                  <BookOpen className="w-3.5 h-3.5" />
+                  <span>
+                    {showReadFirstGuide
+                      ? 'Hide "Read This First" Guide'
+                      : '📖 Read This First: How Careers Actually Work (3-Min Guide)'}
+                  </span>
+                </button>
                 <Link
                   href="/programmes"
                   className="text-xs text-white/70 hover:text-pcd-yellow underline font-space uppercase tracking-wider"
@@ -1384,6 +1510,98 @@ ${habitsText}`;
 
       {/* MAIN WORKSPACE */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
+        {/* ===================================================================
+            CLICKABLE "READ THIS FIRST" ORIENTATION GUIDE (Before You Begin)
+           =================================================================== */}
+        <div className="mb-8 print:hidden">
+          {!showReadFirstGuide ? (
+            <div
+              onClick={() => setShowReadFirstGuide(true)}
+              className="bg-emerald-500/10 hover:bg-emerald-500/15 border-2 border-emerald-400/40 p-5 cursor-pointer transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+            >
+              <div className="flex items-start sm:items-center gap-3.5">
+                <div className="bg-emerald-500/20 border border-emerald-400/50 p-2.5 text-emerald-300 shrink-0">
+                  <BookOpen className="w-5 h-5" />
+                </div>
+                <div>
+                  <span className="text-[11px] font-space font-bold uppercase tracking-widest text-emerald-300 block">
+                    New Here? Read This First (3-Minute Orientation)
+                  </span>
+                  <h3 className="text-base sm:text-lg font-extrabold font-space uppercase text-white">
+                    5 Truths About How Careers Actually Work & How to Use This Studio
+                  </h3>
+                  <p className="text-xs text-white/80 font-light mt-0.5">
+                    Why some paths are straight highways while others change and evolve, why 10,000+ paths exist beyond our cards, and why <strong>focused conviction</strong> matters for your season.
+                  </p>
+                </div>
+              </div>
+              <span className="bg-pcd-yellow text-pcd-purple-dark font-space font-bold uppercase text-xs px-4 py-2.5 shrink-0 self-start sm:self-center">
+                Click to Read Guide ↓
+              </span>
+            </div>
+          ) : (
+            <div className="bg-pcd-purple-dark/95 border-2 border-emerald-400/60 p-6 sm:p-8 space-y-6 shadow-2xl">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-pcd-purple-light/30 pb-4">
+                <div>
+                  <span className="text-xs font-space font-bold uppercase tracking-widest text-emerald-300">
+                    Before You Begin • 3-Minute Orientation Guide
+                  </span>
+                  <h2 className="text-2xl sm:text-3xl font-extrabold font-space uppercase text-white mt-1">
+                    5 Truths About How Careers Actually Work
+                  </h2>
+                  <p className="text-xs sm:text-sm text-white/80 font-light mt-1 max-w-3xl">
+                    Read these 5 short truths before you start clicking. They will take the pressure off your shoulders and help you get 10x more value out of this studio.
+                  </p>
+                </div>
+                <button
+                  onClick={() => setShowReadFirstGuide(false)}
+                  className="bg-pcd-yellow text-pcd-purple-dark font-space font-bold uppercase text-xs px-5 py-2.5 shrink-0 hover:bg-pcd-yellow-hover transition-colors"
+                >
+                  ✓ Got It — Close Guide
+                </button>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                {READ_FIRST_GUIDE_CHAPTERS.map((ch, idx) => (
+                  <div
+                    key={ch.id}
+                    className={`bg-pcd-purple/30 border border-pcd-purple-light/30 p-5 flex flex-col justify-between ${
+                      idx === 4 ? 'lg:col-span-2 border-pcd-yellow/40 bg-pcd-purple/40' : ''
+                    }`}
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-2 mb-1.5">
+                        <span className="text-xs font-space font-extrabold uppercase text-pcd-yellow">
+                          {ch.number} • {ch.subtitle}
+                        </span>
+                      </div>
+                      <h3 className="text-lg font-extrabold font-space uppercase text-white mb-2">
+                        {ch.title}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-white/85 font-light leading-relaxed whitespace-pre-line mb-4">
+                        {ch.body}
+                      </p>
+                    </div>
+                    <div className="bg-pcd-purple-dark/80 border border-emerald-400/30 p-3 text-xs text-emerald-300">
+                      <strong className="font-space uppercase">How This Helps You Here:</strong>{' '}
+                      <span className="text-white/90 font-light">{ch.keyTakeaway}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="flex justify-end pt-2">
+                <button
+                  onClick={() => setShowReadFirstGuide(false)}
+                  className="bg-pcd-yellow text-pcd-purple-dark font-space font-bold uppercase text-xs px-6 py-3 hover:bg-pcd-yellow-hover transition-colors"
+                >
+                  ✓ I’m Ready — Let’s Start Step 1 ↓
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+
         {/* ===================================================================
             STEP 1: START BROAD — MY LIFE STAGE & HOW AM I WIRED?
            =================================================================== */}
@@ -1830,7 +2048,7 @@ ${habitsText}`;
                     Tailored Paths & What to Study Inside Your Chosen Spheres
                   </h2>
                   <p className="text-sm text-white/80 font-light mt-1">
-                    For each of your chosen spheres below, see the <strong>School Subjects & Learning Bridge</strong> (including how to cross over if you are in a different school stream!), star your favorite paths, and save any <strong>7-Day Tiny Test Drive</strong> you want to try.
+                    For each of your chosen spheres below, see the <strong>School Subjects & Learning Bridge</strong> (including how to cross over if you are in a different school stream!), check whether a path is a <strong>Structured Highway</strong> or a <strong>Flexible River</strong>, and star your favorites.
                   </p>
                 </div>
                 <button
@@ -1841,10 +2059,31 @@ ${habitsText}`;
                 </button>
               </div>
 
+              {/* Straight Highways vs. Winding Rivers Legend */}
+              <div className="bg-pcd-purple-dark/80 border border-pcd-yellow/35 p-4 sm:p-5 mb-8 grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="flex items-start gap-3">
+                  <span className="text-xs font-space font-bold uppercase px-2.5 py-1 bg-amber-500/20 border border-amber-400/40 text-amber-300 shrink-0">
+                    🛤️ Structured / Linear Track
+                  </span>
+                  <p className="text-xs text-white/80 font-light leading-relaxed">
+                    <strong>Straight Highway:</strong> Requires specific school subjects early on (like Chemistry + Biology for Medicine, or Math + Physics for Engineering) and formal degrees or licenses.
+                  </p>
+                </div>
+                <div className="flex items-start gap-3">
+                  <span className="text-xs font-space font-bold uppercase px-2.5 py-1 bg-sky-500/20 border border-sky-400/40 text-sky-300 shrink-0">
+                    🌊 Flexible / Multi-Route Track
+                  </span>
+                  <p className="text-xs text-white/80 font-light leading-relaxed">
+                    <strong>Winding River:</strong> Open to many school streams, university majors, vocational academies, or self-taught projects—and often evolves into new roles over time!
+                  </p>
+                </div>
+              </div>
+
               {/* Paths grouped by chosen Sphere */}
               <div className="space-y-12">
                 {activeSpheresList.map((sphere) => {
                   const bridge = SPHERE_LEARNING_BRIDGES[sphere.id];
+                  const sphereCustomPaths = customPaths.filter((cp) => cp.sphereId === sphere.id);
                   return (
                     <div key={sphere.id} className="space-y-5">
                       <div className="border-b border-pcd-yellow/30 pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -1918,6 +2157,8 @@ ${habitsText}`;
                           const isFav = favoritePathIds.includes(path.id);
                           const testDriveTitle = `7-Day Test Drive: ${path.title}`;
                           const isTestDriveSaved = tasks.some((t) => t.title === testDriveTitle);
+                          const trackMeta = PATH_TRACK_TYPES[path.id];
+                          const isLinear = trackMeta?.type === 'linear';
                           return (
                             <div
                               key={path.id}
@@ -1947,6 +2188,25 @@ ${habitsText}`;
                                 <h4 className="text-lg font-bold font-space uppercase text-white mb-2">
                                   {path.title}
                                 </h4>
+
+                                {/* Track Type Badge (Structured Highway vs. Flexible River) */}
+                                {trackMeta && (
+                                  <div className="mb-3">
+                                    <span
+                                      className={`inline-block text-[10px] font-space font-bold uppercase px-2 py-0.5 border mb-1 ${
+                                        isLinear
+                                          ? 'bg-amber-500/20 border-amber-400/40 text-amber-300'
+                                          : 'bg-sky-500/20 border-sky-400/40 text-sky-300'
+                                      }`}
+                                    >
+                                      {trackMeta.badge}
+                                    </span>
+                                    <p className="text-[11px] text-white/70 font-light leading-snug">
+                                      {trackMeta.shortNote}
+                                    </p>
+                                  </div>
+                                )}
+
                                 <p className="text-xs text-white/85 mb-3 leading-relaxed">
                                   <strong className="text-pcd-yellow">What You Actually Do:</strong>{' '}
                                   {path.whatYouDo}
@@ -1989,10 +2249,213 @@ ${habitsText}`;
                             </div>
                           );
                         })}
+
+                        {/* Any Custom User Paths created for this Sphere */}
+                        {sphereCustomPaths.map((cp) => {
+                          const isFav = favoritePathIds.includes(cp.id);
+                          const testDriveTitle = `7-Day Test Drive: ${cp.title}`;
+                          const isTestDriveSaved = tasks.some((t) => t.title === testDriveTitle);
+                          const isLinear = cp.trackType === 'linear';
+                          return (
+                            <div
+                              key={cp.id}
+                              className={`p-5 border flex flex-col justify-between transition-all ${
+                                isFav
+                                  ? 'bg-pcd-yellow/15 border-pcd-yellow'
+                                  : 'bg-pcd-purple-dark/75 border-emerald-400/40'
+                              }`}
+                            >
+                              <div>
+                                <div className="flex items-center justify-between gap-2 mb-2">
+                                  <span className="text-[10px] font-space uppercase text-emerald-300 font-bold">
+                                    ✨ My Custom Path • {sphere.shortTag}
+                                  </span>
+                                  <div className="flex items-center gap-1.5">
+                                    <button
+                                      onClick={() => toggleFavoritePath(cp.id)}
+                                      className={`text-[11px] font-space font-bold uppercase px-2.5 py-0.5 ${
+                                        isFav
+                                          ? 'bg-pcd-yellow text-pcd-purple-dark'
+                                          : 'border border-pcd-yellow/40 text-pcd-yellow hover:bg-pcd-yellow/10'
+                                      }`}
+                                    >
+                                      {isFav ? '★ Starred' : '☆ Star'}
+                                    </button>
+                                    <button
+                                      onClick={() => deleteCustomPath(cp.id)}
+                                      className="text-white/40 hover:text-red-400 p-1"
+                                      title="Delete Custom Path"
+                                    >
+                                      <Trash2 className="w-3.5 h-3.5" />
+                                    </button>
+                                  </div>
+                                </div>
+
+                                <h4 className="text-lg font-bold font-space uppercase text-white mb-2">
+                                  {cp.title}
+                                </h4>
+
+                                <div className="mb-3">
+                                  <span
+                                    className={`inline-block text-[10px] font-space font-bold uppercase px-2 py-0.5 border ${
+                                      isLinear
+                                        ? 'bg-amber-500/20 border-amber-400/40 text-amber-300'
+                                        : 'bg-sky-500/20 border-sky-400/40 text-sky-300'
+                                    }`}
+                                  >
+                                    {isLinear
+                                      ? '🛤️ Structured / Linear Track'
+                                      : '🌊 Flexible / Multi-Route Track'}
+                                  </span>
+                                </div>
+
+                                <p className="text-xs text-white/85 mb-3 leading-relaxed">
+                                  <strong className="text-pcd-yellow">What You Actually Do:</strong>{' '}
+                                  {cp.whatYouDo}
+                                </p>
+                                <div className="text-xs text-white/75 mb-4">
+                                  <strong className="text-white">Helpful Subjects & Skills:</strong>{' '}
+                                  {cp.helpfulSubjectsAndSkills.join(' • ')}
+                                </div>
+                              </div>
+
+                              <div className="bg-pcd-purple/40 border border-pcd-yellow/30 p-3 mt-2">
+                                <div className="text-[11px] font-space uppercase font-bold text-pcd-yellow mb-1">
+                                  7-Day Tiny Test Drive:
+                                </div>
+                                <p className="text-xs text-white/85 font-light mb-2.5">
+                                  {cp.tinyTestDrive}
+                                </p>
+                                <button
+                                  onClick={() => addQuickTask(testDriveTitle, cp.tinyTestDrive)}
+                                  className={`w-full text-[11px] font-space font-bold uppercase py-1.5 transition-colors ${
+                                    isTestDriveSaved
+                                      ? 'bg-emerald-500/20 border border-emerald-400/40 text-emerald-300'
+                                      : 'bg-pcd-yellow text-pcd-purple-dark hover:bg-pcd-yellow-hover'
+                                  }`}
+                                >
+                                  {isTestDriveSaved
+                                    ? '✓ Saved to My Step 5 Action Plan'
+                                    : '+ Save Test Drive for Step 5'}
+                                </button>
+                              </div>
+                            </div>
+                          );
+                        })}
                       </div>
                     </div>
                   );
                 })}
+              </div>
+
+              {/* + Create My Own Custom Path Builder (10,000+ Paths Exist!) */}
+              <div className="mt-12 bg-pcd-purple-dark/90 border-2 border-dashed border-pcd-yellow/50 p-6 sm:p-8">
+                <div className="max-w-3xl mb-5">
+                  <span className="text-xs font-space font-bold uppercase tracking-widest text-emerald-300">
+                    Remember Truth #3: 10,000+ Career Paths Exist!
+                  </span>
+                  <h3 className="text-xl sm:text-2xl font-extrabold font-space uppercase mt-1 mb-2">
+                    + Don’t See Your Exact Dream Card Above? Create Your Own Custom Path
+                  </h3>
+                  <p className="text-xs sm:text-sm text-white/80 font-light leading-relaxed">
+                    Our pre-made cards are just sample doors to spark your imagination. Whether you want to be a <strong>Sports Physiotherapist, Marine Biologist, Robotics Designer, Aviation Pilot, Pastry Chef, Documentary Filmmaker, or Voice Actor</strong>, add your custom card below and it will be starred and added to your personal Blueprint!
+                  </p>
+                </div>
+
+                <form onSubmit={handleAddCustomPath} className="grid grid-cols-1 md:grid-cols-12 gap-4">
+                  <div className="md:col-span-5">
+                    <label className="block text-[11px] font-space font-bold uppercase text-pcd-yellow mb-1">
+                      1. Career / Path Name *
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      placeholder="e.g., Sports Physiotherapist, Aviation Pilot, Game Sound Designer"
+                      value={customTitle}
+                      onChange={(e) => setCustomTitle(e.target.value)}
+                      className="w-full bg-pcd-purple/50 border border-pcd-purple-light/40 px-3 py-2 text-xs text-white placeholder-white/40 focus:outline-none focus:border-pcd-yellow"
+                    />
+                  </div>
+
+                  <div className="md:col-span-4">
+                    <label className="block text-[11px] font-space font-bold uppercase text-pcd-yellow mb-1">
+                      2. Which Sphere Does It Belong To?
+                    </label>
+                    <select
+                      value={customSphereId}
+                      onChange={(e) => setCustomSphereId(e.target.value)}
+                      className="w-full bg-pcd-purple/50 border border-pcd-purple-light/40 px-3 py-2 text-xs text-white font-space focus:outline-none focus:border-pcd-yellow"
+                    >
+                      {SPHERES_OF_INFLUENCE.map((sp) => (
+                        <option key={sp.id} value={sp.id}>
+                          {sp.name}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div className="md:col-span-3">
+                    <label className="block text-[11px] font-space font-bold uppercase text-pcd-yellow mb-1">
+                      3. What Kind of Entry Route?
+                    </label>
+                    <select
+                      value={customTrackType}
+                      onChange={(e) => setCustomTrackType(e.target.value as TrackType)}
+                      className="w-full bg-pcd-purple/50 border border-pcd-purple-light/40 px-3 py-2 text-xs text-white font-space focus:outline-none focus:border-pcd-yellow"
+                    >
+                      <option value="flexible">🌊 Flexible / Multi-Route</option>
+                      <option value="linear">🛤️ Structured / Linear Track</option>
+                    </select>
+                  </div>
+
+                  <div className="md:col-span-6">
+                    <label className="block text-[11px] font-space font-bold uppercase text-pcd-yellow mb-1">
+                      4. What Do People in This Role Actually Do?
+                    </label>
+                    <input
+                      type="text"
+                      placeholder="e.g., Help athletes recover from injuries and stay strong..."
+                      value={customWhatYouDo}
+                      onChange={(e) => setCustomWhatYouDo(e.target.value)}
+                      className="w-full bg-pcd-purple/50 border border-pcd-purple-light/40 px-3 py-2 text-xs text-white placeholder-white/40 focus:outline-none focus:border-pcd-yellow"
+                    />
+                  </div>
+
+                  <div className="md:col-span-6">
+                    <label className="block text-[11px] font-space font-bold uppercase text-pcd-yellow mb-1">
+                      5. Helpful School Subjects or Skills (comma-separated)
+                    </label>
+                    <input
+                      type="text"
+                      placeholder="e.g., Biology, Physical Education, Empathy, Communication"
+                      value={customSubjects}
+                      onChange={(e) => setCustomSubjects(e.target.value)}
+                      className="w-full bg-pcd-purple/50 border border-pcd-purple-light/40 px-3 py-2 text-xs text-white placeholder-white/40 focus:outline-none focus:border-pcd-yellow"
+                    />
+                  </div>
+
+                  <div className="md:col-span-9">
+                    <label className="block text-[11px] font-space font-bold uppercase text-pcd-yellow mb-1">
+                      6. My 7-Day Tiny Test Drive for This Path
+                    </label>
+                    <input
+                      type="text"
+                      placeholder="e.g., Watch 2 day-in-the-life videos and interview 1 person or teacher in this field this week."
+                      value={customTestDrive}
+                      onChange={(e) => setCustomTestDrive(e.target.value)}
+                      className="w-full bg-pcd-purple/50 border border-pcd-purple-light/40 px-3 py-2 text-xs text-white placeholder-white/40 focus:outline-none focus:border-pcd-yellow"
+                    />
+                  </div>
+
+                  <div className="md:col-span-3 flex items-end">
+                    <button
+                      type="submit"
+                      className="w-full bg-pcd-yellow text-pcd-purple-dark font-space font-bold uppercase text-xs py-2.5 px-4 hover:bg-pcd-yellow-hover transition-colors"
+                    >
+                      + Add & Star My Custom Path
+                    </button>
+                  </div>
+                </form>
               </div>
             </div>
 
@@ -2220,6 +2683,48 @@ ${habitsText}`;
               >
                 + Add 3 Starter Habits for My Stage ({currentStageInfo.ageRange})
               </button>
+            </div>
+
+            {/* "My Season of Conviction" (6-to-12 Month Focused Direction) */}
+            <div className="bg-pcd-purple-dark/90 border-2 border-pcd-yellow/50 p-6 sm:p-8 space-y-4">
+              <div className="max-w-3xl">
+                <span className="text-xs font-space font-bold uppercase tracking-widest text-emerald-300">
+                  Truth #2 • Conviction Without Fear (“You Can’t Steer a Parked Car”)
+                </span>
+                <h3 className="text-xl sm:text-2xl font-extrabold font-space uppercase mt-1 mb-1">
+                  🔥 My Season of Conviction: My 6-to-12 Month Focus
+                </h3>
+                <p className="text-xs sm:text-sm text-white/80 font-light leading-relaxed">
+                  You don’t need to lock in the next 40 years today—careers can grow, pivot, and combine! <strong>But drifting from idea to idea every week builds nothing.</strong> Pick ONE clear direction to give your best energy and conviction to for the next 6 to 12 months.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-space font-bold uppercase text-pcd-yellow mb-1.5">
+                    1. For the Next 6 to 12 Months, I Am Focusing My Energy On:
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="e.g., Building my foundation in Health & Biotech + Science Communication..."
+                    value={convictionFocus}
+                    onChange={(e) => setConvictionFocus(e.target.value)}
+                    className="w-full bg-pcd-purple/40 border border-pcd-yellow/40 px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-white/40 focus:outline-none focus:border-pcd-yellow"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-space font-bold uppercase text-pcd-yellow mb-1.5">
+                    2. Why I Have Conviction About This Season (Who It Helps & Why It Matters):
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="e.g., Because I love understanding how the body works and helping people live healthier lives..."
+                    value={convictionWhy}
+                    onChange={(e) => setConvictionWhy(e.target.value)}
+                    className="w-full bg-pcd-purple/40 border border-pcd-yellow/40 px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-white/40 focus:outline-none focus:border-pcd-yellow"
+                  />
+                </div>
+              </div>
             </div>
 
             {/* Quick-Add SDG Impact Habits from Chosen Spheres */}
@@ -2787,6 +3292,21 @@ ${habitsText}`;
                 </div>
               </div>
 
+              {/* Section 1B: My Season of Conviction (6-to-12 Month Focused Commitment) */}
+              <div className="bg-pcd-purple/35 border-2 border-pcd-yellow/50 p-5">
+                <div className="text-xs font-space font-bold uppercase text-pcd-yellow mb-1">
+                  🔥 My Season of Conviction (My 6-to-12 Month Focus — “You Can’t Steer a Parked Car”)
+                </div>
+                <div className="text-base sm:text-lg font-bold text-white mb-1">
+                  {convictionFocus || 'Exploring my chosen Spheres of Influence and practicing 1–2 small weekly habits with focus.'}
+                </div>
+                {convictionWhy && (
+                  <p className="text-xs text-white/85 font-light">
+                    <strong className="text-emerald-300">Why This Matters to Me:</strong> {convictionWhy}
+                  </p>
+                )}
+              </div>
+
               {/* Section 2: Chosen Spheres of Influence & SDG Global Missions */}
               <div className="space-y-4">
                 <h3 className="text-lg font-extrabold font-space uppercase text-pcd-yellow border-b border-pcd-purple-light/25 pb-2">
@@ -2851,9 +3371,14 @@ ${habitsText}`;
                       className="bg-pcd-purple/25 border border-pcd-purple-light/30 p-4 flex flex-col justify-between"
                     >
                       <div>
-                        <span className="text-[10px] font-space uppercase text-pcd-yellow font-bold">
-                          {item.sphereName}
-                        </span>
+                        <div className="flex flex-wrap items-center justify-between gap-1 mb-1">
+                          <span className="text-[10px] font-space uppercase text-pcd-yellow font-bold">
+                            {item.sphereName}
+                          </span>
+                          <span className="text-[9px] font-space uppercase px-1.5 py-0.5 bg-pcd-purple-dark/80 border border-pcd-purple-light/30 text-white/80">
+                            {item.trackBadge}
+                          </span>
+                        </div>
                         <h4 className="text-base font-bold font-space uppercase mt-0.5 mb-2">
                           ★ {item.path.title}
                         </h4>
