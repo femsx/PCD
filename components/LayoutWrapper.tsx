@@ -8,8 +8,10 @@ import { ThemeProvider } from './ThemeProvider'
 
 export default function LayoutWrapper({
   children,
+  whatsappNumber,
 }: {
   children: React.ReactNode
+  whatsappNumber?: string
 }) {
   const pathname = usePathname()
   const isStudio = pathname?.startsWith('/studio')
@@ -24,7 +26,7 @@ export default function LayoutWrapper({
       <main className="min-h-screen">
         {children}
       </main>
-      <WhatsAppButton />
+      <WhatsAppButton phoneNumber={whatsappNumber} />
       <Footer />
     </ThemeProvider>
   )

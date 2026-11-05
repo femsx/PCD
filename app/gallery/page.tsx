@@ -4,6 +4,12 @@ import { Image as ImageIcon } from 'lucide-react'
 
 export const revalidate = 60 // Revalidate page every 60 seconds
 
+export const metadata: import('next').Metadata = {
+  title: 'Media Gallery',
+  description: 'Photos and memories from PCD events, seminars and milestones.',
+  alternates: { canonical: '/gallery' },
+}
+
 export default async function GalleryPage() {
   const collections = await getGalleryCollections()
 

@@ -18,6 +18,19 @@ export default defineType({
       validation: (Rule) => Rule.required().max(250),
     }),
     defineField({
+      name: 'category',
+      title: 'Module Category',
+      type: 'string',
+      options: {
+        list: [
+          { title: 'Purpose Definition', value: 'purpose' },
+          { title: 'Career Direction', value: 'career' },
+        ],
+        layout: 'radio',
+      },
+      initialValue: 'purpose',
+    }),
+    defineField({
       name: 'outcomes',
       title: 'Key Outcomes / What Participants Gain',
       type: 'array',

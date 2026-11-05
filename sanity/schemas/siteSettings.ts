@@ -9,8 +9,14 @@ export default defineType({
       name: 'whatsappNumber',
       title: 'WhatsApp Number',
       type: 'string',
-      description: '[REPLACE WITH REAL WHATSAPP NUMBER] Enter your primary business WhatsApp phone number (e.g. 2348030000000) without "+" or spaces.',
+      description: 'Enter your primary business WhatsApp phone number (e.g. 2348030000000) without "+" or spaces.',
       validation: (Rule) => Rule.required(),
+    }),
+    defineField({
+      name: 'introVideoUrl',
+      title: 'Intro Video URL (YouTube)',
+      type: 'url',
+      description: 'YouTube link for the "Watch: What is PCD?" section on the homepage. Leave empty to show a "coming soon" state.',
     }),
   ],
 })

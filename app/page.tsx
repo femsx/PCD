@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Image from 'next/image'
 import { 
   Compass, 
   Briefcase, 
@@ -20,7 +21,9 @@ import {
   Instagram,
   Facebook
 } from 'lucide-react'
-import { getTestimonials, getUpcomingEvents, getInstagramPosts } from '@/sanity/lib/client'
+import { getTestimonials, getUpcomingEvents, getInstagramPosts, getPcdEventConfig, getSiteSettings } from '@/sanity/lib/client'
+import NewsletterForm from '@/components/NewsletterForm'
+import IntroVideoPlayer from '@/components/IntroVideoPlayer'
 
 export const revalidate = 60 // Revalidate page every 60 seconds
 
@@ -29,6 +32,8 @@ export default async function Home() {
   const testimonials = await getTestimonials()
   const events = await getUpcomingEvents()
   const instagramPosts = await getInstagramPosts()
+  const pcdConfig = await getPcdEventConfig()
+  const siteSettings = await getSiteSettings()
 
   return (
     <div className="bg-pcd-purple-dark text-white overflow-hidden transition-colors duration-300 pb-16 md:pb-0">
@@ -105,7 +110,19 @@ export default async function Home() {
         <div className="max-w-7xl mx-auto relative z-10">
           <div className="bg-pcd-purple/20 border border-pcd-purple-light/30 p-8 md:p-12 shadow-2xl card-glow flex flex-col lg:flex-row items-center gap-10 lg:gap-16">
             
-            {/* Left: Flyer Placeholder */}
+            {/* Left: Event Flyer (from Sanity) or placeholder */}
+            {pcdConfig.eventFlyerUrl ? (
+              <div className="w-full lg:w-2/5 aspect-[4/5] max-w-[360px] border border-pcd-purple-light/40 relative group overflow-hidden shadow-xl">
+                <Image
+                  src={pcdConfig.eventFlyerUrl}
+                  alt="PCD 2.0 Event Flyer"
+                  fill
+                  unoptimized
+                  sizes="(max-width: 1024px) 100vw, 360px"
+                  className="object-cover group-hover:scale-[1.02] transition-transform duration-500"
+                />
+              </div>
+            ) : (
             <div className="w-full lg:w-2/5 aspect-[4/5] max-w-[360px] bg-pcd-purple-dark border-2 border-dashed border-pcd-purple-light/50 flex flex-col items-center justify-center p-6 text-center relative group overflow-hidden">
               <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff02_1px,transparent_1px),linear-gradient(to_bottom,#ffffff02_1px,transparent_1px)] bg-[size:20px_20px]" />
               <div className="w-16 h-16 bg-pcd-purple/40 border border-pcd-purple-light text-pcd-yellow/60 flex items-center justify-center mb-4 rounded-none group-hover:scale-105 transition-transform">
@@ -119,6 +136,7 @@ export default async function Home() {
                 Placeholder State
               </div>
             </div>
+            )}
 
             {/* Right: Event Info */}
             <div className="flex-grow flex flex-col justify-between">
@@ -203,9 +221,9 @@ export default async function Home() {
               <p className="text-white/70 leading-relaxed mb-6 font-light text-sm sm:text-base">
                 Helping participants understand their true spiritual identity and why they exist. Discovering purpose begins first with knowing God and realizing you are designed for a specific destiny.
               </p>
-              <div className="flex items-center gap-2 text-pcd-yellow font-space font-semibold text-xs group-hover:gap-3 transition-all duration-300 uppercase tracking-widest">
+              <Link href="/about" className="flex items-center gap-2 text-pcd-yellow font-space font-semibold text-xs group-hover:gap-3 transition-all duration-300 uppercase tracking-widest">
                 Learn to Align <ArrowRight size={14} />
-              </div>
+              </Link>
             </div>
 
             {/* Card 2 */}
@@ -219,9 +237,9 @@ export default async function Home() {
               <p className="text-white/70 leading-relaxed mb-6 font-light text-sm sm:text-base">
                 Aligning career choices with a God-given vision. A career is not merely a job or a paycheck, but the physical channel through which God's intent and grace is expressed in the world.
               </p>
-              <div className="flex items-center gap-2 text-pcd-yellow font-space font-semibold text-xs group-hover:gap-3 transition-all duration-300 uppercase tracking-widest">
+              <Link href="/programmes" className="flex items-center gap-2 text-pcd-yellow font-space font-semibold text-xs group-hover:gap-3 transition-all duration-300 uppercase tracking-widest">
                 Discover Career Paths <ArrowRight size={14} />
-              </div>
+              </Link>
             </div>
 
             {/* Card 3 */}
@@ -235,9 +253,9 @@ export default async function Home() {
               <p className="text-white/70 leading-relaxed mb-6 font-light text-sm sm:text-base">
                 Living intentionally with urgency and grace. Actively mastering your talents, managing opportunities as sacred trusts, and taking bold steps today for an eternal impact.
               </p>
-              <div className="flex items-center gap-2 text-pcd-yellow font-space font-semibold text-xs group-hover:gap-3 transition-all duration-300 uppercase tracking-widest">
+              <Link href="/join" className="flex items-center gap-2 text-pcd-yellow font-space font-semibold text-xs group-hover:gap-3 transition-all duration-300 uppercase tracking-widest">
                 Begin Live Action <ArrowRight size={14} />
-              </div>
+              </Link>
             </div>
 
           </div>
@@ -376,35 +394,8 @@ export default async function Home() {
             <div className="w-12 h-0.5 bg-gradient-gold mx-auto" />
           </div>
 
-          {/* Interactive video placeholder container */}
-          <div className="group relative rounded-none overflow-hidden aspect-video shadow-2xl bg-pcd-purple border border-pcd-purple-light/30">
-            {/* Abstract visual graphic simulating video overlay */}
-            <div className="absolute inset-0 bg-gradient-to-tr from-pcd-purple-dark via-pcd-purple/90 to-pcd-purple-dark opacity-90 group-hover:opacity-85 transition-opacity duration-300" />
-            <div className="absolute inset-0 bg-[radial-gradient(#ffffff03_1px,transparent_1px)] bg-[size:20px_20px]" />
-            
-            {/* Logo watermark */}
-            <div className="absolute top-6 left-6 text-lg font-space font-bold tracking-widest text-white/20 uppercase">
-              PCD 2.0
-            </div>
-            
-            {/* Centered play button overlay */}
-            <div className="absolute inset-0 flex flex-col items-center justify-center z-10">
-              <button 
-                aria-label="Play video"
-                className="w-20 h-20 rounded-none bg-pcd-yellow text-pcd-purple flex items-center justify-center shadow-lg hover:scale-105 active:scale-95 transition-all duration-300 relative border border-pcd-yellow/20 group/btn"
-              >
-                <Play size={24} className="ml-1 relative fill-current" />
-              </button>
-              <span className="mt-6 text-xs font-space font-semibold tracking-widest text-white/70 uppercase">
-                Click to Watch Introduction
-              </span>
-            </div>
-
-            {/* Video footer tag */}
-            <div className="absolute bottom-4 left-0 right-0 text-center text-white/50 text-[10px] font-space font-light tracking-widest uppercase">
-              Video Introduction &bull; Duration: 3 mins
-            </div>
-          </div>
+          {/* Intro video (URL managed in Sanity -> Global Settings) */}
+          <IntroVideoPlayer videoUrl={siteSettings.introVideoUrl} />
         </div>
       </section>
 
@@ -672,32 +663,32 @@ export default async function Home() {
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6">
             
             {/* Partner 1 */}
-            <div className="group w-full h-24 border border-pcd-purple-light/20 bg-pcd-purple/10 flex items-center justify-center p-6 grayscale opacity-60 hover:grayscale-0 hover:opacity-100 hover:border-pcd-yellow/30 hover:bg-pcd-purple/20 transition-all duration-300 rounded-none cursor-pointer">
+            <div className="group w-full h-24 border border-pcd-purple-light/20 bg-pcd-purple/10 flex items-center justify-center p-6 grayscale opacity-60 hover:grayscale-0 hover:opacity-100 hover:border-pcd-yellow/30 hover:bg-pcd-purple/20 transition-all duration-300 rounded-none">
               <span className="font-space font-bold text-sm tracking-widest text-white/50 group-hover:text-white uppercase">UG Law School</span>
             </div>
 
             {/* Partner 2 */}
-            <div className="group w-full h-24 border border-pcd-purple-light/20 bg-pcd-purple/10 flex items-center justify-center p-6 grayscale opacity-60 hover:grayscale-0 hover:opacity-100 hover:border-pcd-yellow/30 hover:bg-pcd-purple/20 transition-all duration-300 rounded-none cursor-pointer">
+            <div className="group w-full h-24 border border-pcd-purple-light/20 bg-pcd-purple/10 flex items-center justify-center p-6 grayscale opacity-60 hover:grayscale-0 hover:opacity-100 hover:border-pcd-yellow/30 hover:bg-pcd-purple/20 transition-all duration-300 rounded-none">
               <span className="font-space font-bold text-sm tracking-widest text-white/50 group-hover:text-white uppercase">Kingdom Alliance</span>
             </div>
 
             {/* Partner 3 */}
-            <div className="group w-full h-24 border border-pcd-purple-light/20 bg-pcd-purple/10 flex items-center justify-center p-6 grayscale opacity-60 hover:grayscale-0 hover:opacity-100 hover:border-pcd-yellow/30 hover:bg-pcd-purple/20 transition-all duration-300 rounded-none cursor-pointer">
+            <div className="group w-full h-24 border border-pcd-purple-light/20 bg-pcd-purple/10 flex items-center justify-center p-6 grayscale opacity-60 hover:grayscale-0 hover:opacity-100 hover:border-pcd-yellow/30 hover:bg-pcd-purple/20 transition-all duration-300 rounded-none">
               <span className="font-space font-bold text-sm tracking-widest text-white/50 group-hover:text-white uppercase">Mentors Network</span>
             </div>
 
             {/* Partner 4 */}
-            <div className="group w-full h-24 border border-pcd-purple-light/20 bg-pcd-purple/10 flex items-center justify-center p-6 grayscale opacity-60 hover:grayscale-0 hover:opacity-100 hover:border-pcd-yellow/30 hover:bg-pcd-purple/20 transition-all duration-300 rounded-none cursor-pointer">
+            <div className="group w-full h-24 border border-pcd-purple-light/20 bg-pcd-purple/10 flex items-center justify-center p-6 grayscale opacity-60 hover:grayscale-0 hover:opacity-100 hover:border-pcd-yellow/30 hover:bg-pcd-purple/20 transition-all duration-300 rounded-none">
               <span className="font-space font-bold text-sm tracking-widest text-white/50 group-hover:text-white uppercase">SGI Foundation</span>
             </div>
 
             {/* Partner 5 */}
-            <div className="group w-full h-24 border border-pcd-purple-light/20 bg-pcd-purple/10 flex items-center justify-center p-6 grayscale opacity-60 hover:grayscale-0 hover:opacity-100 hover:border-pcd-yellow/30 hover:bg-pcd-purple/20 transition-all duration-300 rounded-none cursor-pointer">
+            <div className="group w-full h-24 border border-pcd-purple-light/20 bg-pcd-purple/10 flex items-center justify-center p-6 grayscale opacity-60 hover:grayscale-0 hover:opacity-100 hover:border-pcd-yellow/30 hover:bg-pcd-purple/20 transition-all duration-300 rounded-none">
               <span className="font-space font-bold text-sm tracking-widest text-white/50 group-hover:text-white uppercase">Adinkra Group</span>
             </div>
 
             {/* Partner 6 */}
-            <div className="group w-full h-24 border border-pcd-purple-light/20 bg-pcd-purple/10 flex items-center justify-center p-6 grayscale opacity-60 hover:grayscale-0 hover:opacity-100 hover:border-pcd-yellow/30 hover:bg-pcd-purple/20 transition-all duration-300 rounded-none cursor-pointer">
+            <div className="group w-full h-24 border border-pcd-purple-light/20 bg-pcd-purple/10 flex items-center justify-center p-6 grayscale opacity-60 hover:grayscale-0 hover:opacity-100 hover:border-pcd-yellow/30 hover:bg-pcd-purple/20 transition-all duration-300 rounded-none">
               <span className="font-space font-bold text-sm tracking-widest text-white/50 group-hover:text-white uppercase">Hyperlink Media</span>
             </div>
 
@@ -725,20 +716,7 @@ export default async function Home() {
                 Join our newsletter list to receive strategic career advice, theological insights on work, and spiritual updates directly from PCD guides.
               </p>
 
-              <form className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
-                <input 
-                  type="email" 
-                  placeholder="Enter your professional email" 
-                  required
-                  className="px-5 py-3.5 text-white w-full focus:outline-none focus:border-pcd-yellow bg-pcd-purple-dark border border-pcd-purple-light rounded-none text-sm"
-                />
-                <button 
-                  type="submit" 
-                  className="w-full sm:w-auto px-6 py-3.5 bg-pcd-yellow text-pcd-purple font-space font-bold uppercase tracking-wider text-xs rounded-none hover:bg-pcd-yellow-hover active:scale-[0.98] transition-all shadow-md shrink-0 whitespace-nowrap border border-pcd-yellow/20"
-                >
-                  Subscribe
-                </button>
-              </form>
+              <NewsletterForm source="home" variant="banner" />
               
               <span className="inline-block mt-4 text-[9px] font-space text-white/50 tracking-widest uppercase">
                 No spam &bull; Safe and secure &bull; Unsubscribe at any time

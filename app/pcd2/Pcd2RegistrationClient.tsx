@@ -27,12 +27,14 @@ export default function Pcd2RegistrationClient({ config }: Pcd2RegistrationClien
   const formRef = useRef<HTMLDivElement>(null);
 
   // Phase 1 Registration Form State
-  const [fullName, setFullName] = useState('');
   const [schoolName, setSchoolName] = useState('');
-  const [studentClass, setStudentClass] = useState('');
-  const [email, setEmail] = useState('');
-  const [phone, setPhone] = useState('');
-  const [referral, setReferral] = useState('Social Media');
+  const [schoolAddress, setSchoolAddress] = useState('');
+  const [coordinatorName, setCoordinatorName] = useState('');
+  const [coordinatorEmail, setCoordinatorEmail] = useState('');
+  const [coordinatorPhone, setCoordinatorPhone] = useState('');
+  const [numberOfStudents, setNumberOfStudents] = useState('');
+  const [supervisorOption, setSupervisorOption] = useState('school_supervisor');
+  const [specialRequirements, setSpecialRequirements] = useState('');
 
   // Form submission status states
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -52,6 +54,15 @@ export default function Pcd2RegistrationClient({ config }: Pcd2RegistrationClien
     formRef.current?.scrollIntoView({ behavior: 'smooth' });
   };
 
+  // Human-readable deadline derived from Sanity (fixed timezone avoids hydration mismatches)
+  const deadlineLabel = config.registrationDeadline
+    ? new Intl.DateTimeFormat('en-GB', {
+        dateStyle: 'full',
+        timeStyle: 'short',
+        timeZone: 'Africa/Lagos',
+      }).format(new Date(config.registrationDeadline))
+    : null;
+
   const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault();
     if (isDeadlinePassed || config.phase1Status === 'locked') return;
@@ -65,12 +76,14 @@ export default function Pcd2RegistrationClient({ config }: Pcd2RegistrationClien
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          fullName,
           schoolName,
-          studentClass,
-          email,
-          phone,
-          referral,
+          schoolAddress,
+          coordinatorName,
+          coordinatorEmail,
+          coordinatorPhone,
+          numberOfStudents: parseInt(numberOfStudents, 10),
+          supervisorOption,
+          specialRequirements,
           cohort: 'Phase 1: Secondary Students',
         }),
       });
@@ -78,12 +91,14 @@ export default function Pcd2RegistrationClient({ config }: Pcd2RegistrationClien
       if (response.ok) {
         setSubmitStatus('success');
         // Reset fields
-        setFullName('');
         setSchoolName('');
-        setStudentClass('');
-        setEmail('');
-        setPhone('');
-        setReferral('Social Media');
+        setSchoolAddress('');
+        setCoordinatorName('');
+        setCoordinatorEmail('');
+        setCoordinatorPhone('');
+        setNumberOfStudents('');
+        setSupervisorOption('school_supervisor');
+        setSpecialRequirements('');
       } else {
         setSubmitStatus('error');
       }
@@ -304,9 +319,21 @@ export default function Pcd2RegistrationClient({ config }: Pcd2RegistrationClien
             <div>
               {/* Flyer Container */}
               <div className="w-full aspect-[16/10] mb-6 bg-pcd-purple-dark/40 border border-dashed border-pcd-purple-light/25 flex flex-col items-center justify-center text-center relative group overflow-hidden">
-                <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff01_1px,transparent_1px),linear-gradient(to_bottom,#ffffff01_1px,transparent_1px)] bg-[size:16px_16px]" />
-                <span className="text-[10px] font-space font-bold uppercase tracking-wider text-white/40">Phase 2 Flyer Placeholder</span>
-                <span className="text-[9px] text-white/30 mt-1 font-light">Upload via Sanity / local image</span>
+                {config.phase2FlyerUrl ? (
+                  <Image
+                    src={config.phase2FlyerUrl}
+                    alt="Phase 2 Event Flyer"
+                    fill
+                    unoptimized
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    className="object-cover group-hover:scale-[1.02] transition-transform duration-500"
+                  />
+                ) : (
+                  <>
+                    <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff01_1px,transparent_1px),linear-gradient(to_bottom,#ffffff01_1px,transparent_1px)] bg-[size:16px_16px]" />
+                    <span className="text-[10px] font-space font-bold uppercase tracking-wider text-white/40">Phase 2 Flyer Coming Soon</span>
+                  </>
+                )}
               </div>
 
               <div className={`w-14 h-14 bg-pcd-purple-dark border flex items-center justify-center mb-6 rounded-none ${
@@ -333,20 +360,21 @@ export default function Pcd2RegistrationClient({ config }: Pcd2RegistrationClien
               </p>
             </div>
 
-            <button 
-              disabled={config.phase2Status === 'locked'}
-              className={`w-full py-4 font-space font-bold uppercase tracking-wider text-xs rounded-none transition-all flex items-center justify-center gap-2 ${
-                config.phase2Status === 'active'
-                  ? 'bg-pcd-yellow text-pcd-purple hover:bg-pcd-yellow-hover'
-                  : 'bg-pcd-purple-dark border border-pcd-purple-light/30 text-white/40 cursor-not-allowed'
-              }`}
-            >
-              {config.phase2Status === 'active' ? (
-                <>Register Now <ArrowRight size={14} /></>
-              ) : (
-                <>Locked <Lock size={12} /></>
-              )}
-            </button>
+            {config.phase2Status === 'active' ? (
+              <Link
+                href="/contact"
+                className="w-full py-4 font-space font-bold uppercase tracking-wider text-xs rounded-none transition-all flex items-center justify-center gap-2 bg-pcd-yellow text-pcd-purple hover:bg-pcd-yellow-hover"
+              >
+                Register Interest <ArrowRight size={14} />
+              </Link>
+            ) : (
+              <button
+                disabled
+                className="w-full py-4 font-space font-bold uppercase tracking-wider text-xs rounded-none transition-all flex items-center justify-center gap-2 bg-pcd-purple-dark border border-pcd-purple-light/30 text-white/40 cursor-not-allowed"
+              >
+                Locked <Lock size={12} />
+              </button>
+            )}
           </div>
 
         </div>
@@ -458,7 +486,7 @@ export default function Pcd2RegistrationClient({ config }: Pcd2RegistrationClien
                   <span className="text-xs font-bold text-pcd-yellow font-space uppercase tracking-widest mb-2 block">Registration Form</span>
                   <h2 className="text-3xl font-extrabold text-white font-space uppercase tracking-tight">Phase 1 Application</h2>
                   <p className="text-white/60 text-xs sm:text-sm mt-2 font-light">
-                    Please complete the details below to reserve your space for the September 2027 secondary school cohort.
+                    Please complete the details below to reserve your space for the September 2027 secondary school cohort.{deadlineLabel ? ` Registrations close on ${deadlineLabel}.` : ''}
                   </p>
                 </div>
 
@@ -469,13 +497,13 @@ export default function Pcd2RegistrationClient({ config }: Pcd2RegistrationClien
                     </div>
                     <h3 className="text-xl font-bold font-space uppercase tracking-wide text-white mb-3">Registration Submitted!</h3>
                     <p className="text-sm text-white/85 leading-relaxed max-w-md mx-auto font-light">
-                      Thank you for registering for PCD 2.0: Built On Purpose. A confirmation email has been sent, and our admissions team will contact your parent/guardian closer to September 2027.
+                      Thank you for submitting your school's reservation for PCD 2.0: Built On Purpose. Our admissions team will review your details and contact you at the coordinator email or phone number provided.
                     </p>
                     <button 
                       onClick={() => setSubmitStatus('idle')}
                       className="mt-8 px-6 py-2.5 bg-pcd-yellow text-pcd-purple font-space font-bold uppercase tracking-wider text-[11px] rounded-none hover:bg-pcd-yellow-hover transition-colors"
                     >
-                      Register Another Student
+                      Register Another School
                     </button>
                   </div>
                 ) : (
@@ -489,27 +517,12 @@ export default function Pcd2RegistrationClient({ config }: Pcd2RegistrationClien
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                       <div>
-                        <label htmlFor="studentName" className="block text-[11px] font-bold text-white/80 mb-2 font-space uppercase tracking-wider">
-                          Student Full Name *
-                        </label>
-                        <input
-                          type="text"
-                          id="studentName"
-                          required
-                          value={fullName}
-                          onChange={(e) => setFullName(e.target.value)}
-                          placeholder="e.g. Samuel Adebayo"
-                          className="w-full px-4 py-3 rounded-none border border-pcd-purple-light/30 bg-pcd-purple-dark text-white focus:outline-none focus:border-pcd-yellow focus:ring-1 focus:ring-pcd-yellow transition-all text-sm font-light"
-                        />
-                      </div>
-
-                      <div>
-                        <label htmlFor="school" className="block text-[11px] font-bold text-white/80 mb-2 font-space uppercase tracking-wider">
+                        <label htmlFor="schoolName" className="block text-[11px] font-bold text-white/80 mb-2 font-space uppercase tracking-wider">
                           School Name *
                         </label>
                         <input
                           type="text"
-                          id="school"
+                          id="schoolName"
                           required
                           value={schoolName}
                           onChange={(e) => setSchoolName(e.target.value)}
@@ -517,35 +530,18 @@ export default function Pcd2RegistrationClient({ config }: Pcd2RegistrationClien
                           className="w-full px-4 py-3 rounded-none border border-pcd-purple-light/30 bg-pcd-purple-dark text-white focus:outline-none focus:border-pcd-yellow focus:ring-1 focus:ring-pcd-yellow transition-all text-sm font-light"
                         />
                       </div>
-                    </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                       <div>
-                        <label htmlFor="class" className="block text-[11px] font-bold text-white/80 mb-2 font-space uppercase tracking-wider">
-                          Current Class / Year Group *
+                        <label htmlFor="schoolAddress" className="block text-[11px] font-bold text-white/80 mb-2 font-space uppercase tracking-wider">
+                          School Address / Location *
                         </label>
                         <input
                           type="text"
-                          id="class"
+                          id="schoolAddress"
                           required
-                          value={studentClass}
-                          onChange={(e) => setStudentClass(e.target.value)}
-                          placeholder="e.g. SS2 or Year 11"
-                          className="w-full px-4 py-3 rounded-none border border-pcd-purple-light/30 bg-pcd-purple-dark text-white focus:outline-none focus:border-pcd-yellow focus:ring-1 focus:ring-pcd-yellow transition-all text-sm font-light"
-                        />
-                      </div>
-
-                      <div>
-                        <label htmlFor="email" className="block text-[11px] font-bold text-white/80 mb-2 font-space uppercase tracking-wider">
-                          Parent / Guardian Email *
-                        </label>
-                        <input
-                          type="email"
-                          id="email"
-                          required
-                          value={email}
-                          onChange={(e) => setEmail(e.target.value)}
-                          placeholder="guardian@example.com"
+                          value={schoolAddress}
+                          onChange={(e) => setSchoolAddress(e.target.value)}
+                          placeholder="e.g. 3 Adeola Odeku St, Victoria Island"
                           className="w-full px-4 py-3 rounded-none border border-pcd-purple-light/30 bg-pcd-purple-dark text-white focus:outline-none focus:border-pcd-yellow focus:ring-1 focus:ring-pcd-yellow transition-all text-sm font-light"
                         />
                       </div>
@@ -553,37 +549,130 @@ export default function Pcd2RegistrationClient({ config }: Pcd2RegistrationClien
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                       <div>
-                        <label htmlFor="phone" className="block text-[11px] font-bold text-white/80 mb-2 font-space uppercase tracking-wider">
-                          Parent / Guardian Phone Number *
+                        <label htmlFor="coordinatorName" className="block text-[11px] font-bold text-white/80 mb-2 font-space uppercase tracking-wider">
+                          Coordinator / Contact Name *
+                        </label>
+                        <input
+                          type="text"
+                          id="coordinatorName"
+                          required
+                          value={coordinatorName}
+                          onChange={(e) => setCoordinatorName(e.target.value)}
+                          placeholder="e.g. Mr. Samuel Adebayo"
+                          className="w-full px-4 py-3 rounded-none border border-pcd-purple-light/30 bg-pcd-purple-dark text-white focus:outline-none focus:border-pcd-yellow focus:ring-1 focus:ring-pcd-yellow transition-all text-sm font-light"
+                        />
+                      </div>
+
+                      <div>
+                        <label htmlFor="coordinatorEmail" className="block text-[11px] font-bold text-white/80 mb-2 font-space uppercase tracking-wider">
+                          Coordinator Email Address *
+                        </label>
+                        <input
+                          type="email"
+                          id="coordinatorEmail"
+                          required
+                          value={coordinatorEmail}
+                          onChange={(e) => setCoordinatorEmail(e.target.value)}
+                          placeholder="coordinator@example.com"
+                          className="w-full px-4 py-3 rounded-none border border-pcd-purple-light/30 bg-pcd-purple-dark text-white focus:outline-none focus:border-pcd-yellow focus:ring-1 focus:ring-pcd-yellow transition-all text-sm font-light"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                      <div>
+                        <label htmlFor="coordinatorPhone" className="block text-[11px] font-bold text-white/80 mb-2 font-space uppercase tracking-wider">
+                          Coordinator Phone Number *
                         </label>
                         <input
                           type="tel"
-                          id="phone"
+                          id="coordinatorPhone"
                           required
-                          value={phone}
-                          onChange={(e) => setPhone(e.target.value)}
+                          value={coordinatorPhone}
+                          onChange={(e) => setCoordinatorPhone(e.target.value)}
                           placeholder="e.g. +234 803 123 4567"
                           className="w-full px-4 py-3 rounded-none border border-pcd-purple-light/30 bg-pcd-purple-dark text-white focus:outline-none focus:border-pcd-yellow focus:ring-1 focus:ring-pcd-yellow transition-all text-sm font-light"
                         />
                       </div>
 
                       <div>
-                        <label htmlFor="referral" className="block text-[11px] font-bold text-white/80 mb-2 font-space uppercase tracking-wider">
-                          How Did You Hear About Us?
+                        <label htmlFor="numberOfStudents" className="block text-[11px] font-bold text-white/80 mb-2 font-space uppercase tracking-wider">
+                          Number of Students (Prefects) *
                         </label>
-                        <select
-                          id="referral"
-                          value={referral}
-                          onChange={(e) => setReferral(e.target.value)}
+                        <input
+                          type="number"
+                          id="numberOfStudents"
+                          required
+                          min="1"
+                          value={numberOfStudents}
+                          onChange={(e) => setNumberOfStudents(e.target.value)}
+                          placeholder="e.g. 15"
                           className="w-full px-4 py-3 rounded-none border border-pcd-purple-light/30 bg-pcd-purple-dark text-white focus:outline-none focus:border-pcd-yellow focus:ring-1 focus:ring-pcd-yellow transition-all text-sm font-light"
-                        >
-                          <option value="Social Media">Social Media</option>
-                          <option value="Church Bulletin">Church Bulletin / Announcement</option>
-                          <option value="Friend or Family">Friend or Family</option>
-                          <option value="School Recommendation">School Recommendation</option>
-                          <option value="Past PCD Attendee">Past PCD Participant</option>
-                        </select>
+                        />
                       </div>
+                    </div>
+
+                    <div>
+                      <span className="block text-[11px] font-bold text-white/80 mb-3 font-space uppercase tracking-wider">
+                        Supervisor Arrangement *
+                      </span>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <label className={`flex items-start gap-3 p-4 border cursor-pointer transition-all ${
+                          supervisorOption === 'school_supervisor' 
+                            ? 'border-pcd-yellow bg-pcd-purple-dark/80 text-white' 
+                            : 'border-pcd-purple-light/20 bg-pcd-purple-dark/40 text-white/60 hover:border-pcd-purple-light/40'
+                        }`}>
+                          <input
+                            type="radio"
+                            name="supervisorOption"
+                            value="school_supervisor"
+                            checked={supervisorOption === 'school_supervisor'}
+                            onChange={(e) => setSupervisorOption(e.target.value)}
+                            className="mt-1 accent-pcd-yellow"
+                          />
+                          <div>
+                            <span className="block text-xs font-bold font-space uppercase tracking-wider">School Supervisor</span>
+                            <span className="block text-[10px] text-white/40 mt-1 font-light leading-normal">
+                              We will bring our own supervisor/chaperone from the school staff.
+                            </span>
+                          </div>
+                        </label>
+
+                        <label className={`flex items-start gap-3 p-4 border cursor-pointer transition-all ${
+                          supervisorOption === 'team_delegate' 
+                            ? 'border-pcd-yellow bg-pcd-purple-dark/80 text-white' 
+                            : 'border-pcd-purple-light/20 bg-pcd-purple-dark/40 text-white/60 hover:border-pcd-purple-light/40'
+                        }`}>
+                          <input
+                            type="radio"
+                            name="supervisorOption"
+                            value="team_delegate"
+                            checked={supervisorOption === 'team_delegate'}
+                            onChange={(e) => setSupervisorOption(e.target.value)}
+                            className="mt-1 accent-pcd-yellow"
+                          />
+                          <div>
+                            <span className="block text-xs font-bold font-space uppercase tracking-wider">Trusted Team Delegate</span>
+                            <span className="block text-[10px] text-white/40 mt-1 font-light leading-normal">
+                              We request a trusted delegate from the PCD team to supervise our students.
+                            </span>
+                          </div>
+                        </label>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label htmlFor="specialRequirements" className="block text-[11px] font-bold text-white/80 mb-2 font-space uppercase tracking-wider">
+                        Special Requirements / Notes (Accessibility, Dietary, Medical, etc.)
+                      </label>
+                      <textarea
+                        id="specialRequirements"
+                        rows={3}
+                        value={specialRequirements}
+                        onChange={(e) => setSpecialRequirements(e.target.value)}
+                        placeholder="e.g. Dietary allergies, wheelchair accessibility requests, or other special logistics notes..."
+                        className="w-full px-4 py-3 rounded-none border border-pcd-purple-light/30 bg-pcd-purple-dark text-white focus:outline-none focus:border-pcd-yellow focus:ring-1 focus:ring-pcd-yellow transition-all text-sm font-light resize-none"
+                      />
                     </div>
 
                     <button

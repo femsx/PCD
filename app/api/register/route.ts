@@ -2,12 +2,14 @@ import { NextResponse } from 'next/server';
 import { createClient } from 'next-sanity';
 
 interface RegistrationPayload {
-  fullName: string;
   schoolName: string;
-  studentClass: string;
-  email: string;
-  phone: string;
-  referral: string;
+  schoolAddress: string;
+  coordinatorName: string;
+  coordinatorEmail: string;
+  coordinatorPhone: string;
+  numberOfStudents: number;
+  supervisorOption: string;
+  specialRequirements?: string;
   cohort: string;
 }
 
@@ -15,8 +17,27 @@ export async function POST(request: Request) {
   try {
     const body: RegistrationPayload = await request.json();
 
-    const { fullName, schoolName, studentClass, email, phone, referral, cohort } = body;
-    if (!fullName || !schoolName || !studentClass || !email || !phone) {
+    const { 
+      schoolName, 
+      schoolAddress, 
+      coordinatorName, 
+      coordinatorEmail, 
+      coordinatorPhone, 
+      numberOfStudents, 
+      supervisorOption, 
+      specialRequirements,
+      cohort 
+    } = body;
+
+    if (
+      !schoolName || 
+      !schoolAddress || 
+      !coordinatorName || 
+      !coordinatorEmail || 
+      !coordinatorPhone || 
+      !numberOfStudents || 
+      !supervisorOption
+    ) {
       return NextResponse.json(
         { error: 'Missing required registration fields' },
         { status: 400 }
@@ -47,20 +68,22 @@ export async function POST(request: Request) {
     // Save registration to Sanity CMS
     const createdDoc = await writeClient.create({
       _type: 'registration',
-      fullName,
       schoolName,
-      studentClass,
-      email,
-      phone,
-      referral,
+      schoolAddress,
+      coordinatorName,
+      coordinatorEmail,
+      coordinatorPhone,
+      numberOfStudents,
+      supervisorOption,
+      specialRequirements: specialRequirements || '',
       cohort,
       registeredAt: new Date().toISOString(),
     });
 
-    console.log(`[PCD 2.0 Registration] Success submission received and saved for ${fullName} (${email}), Doc ID: ${createdDoc._id}`);
+    console.log(`[PCD 2.0 Registration] Success submission received and saved for school ${schoolName} (Coordinator: ${coordinatorName} - ${coordinatorEmail}), Doc ID: ${createdDoc._id}`);
 
     return NextResponse.json(
-      { message: 'Registration successfully submitted and accepted', student: fullName, id: createdDoc._id },
+      { message: 'Registration successfully submitted and accepted', school: schoolName, id: createdDoc._id },
       { status: 200 }
     );
   } catch (error) {

@@ -2,8 +2,9 @@
 
 import React from 'react';
 
-export default function WhatsAppButton() {
-  const whatsappUrl = "https://wa.me/2349080393294";
+export default function WhatsAppButton({ phoneNumber = "2349080393294" }: { phoneNumber?: string }) {
+  // Number is managed in Sanity (Global Settings -> WhatsApp Number); strip any non-digits
+  const whatsappUrl = `https://wa.me/${phoneNumber.replace(/\D/g, "")}`;
 
   return (
     <a

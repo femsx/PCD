@@ -1,257 +1,172 @@
-"use client";
+import type { Metadata } from 'next';
+import { BookOpen, Search, Send, ArrowUpRight, CheckCircle2, Bookmark, Compass } from 'lucide-react';
 
-import React, { useState, useEffect } from 'react';
-import Link from 'next/link';
-import { 
-  BookOpen, 
-  Download, 
-  ExternalLink, 
-  Search, 
-  ArrowRight,
-  Book,
-  User,
-  Quote,
-  Compass,
-  Briefcase
-} from 'lucide-react';
-import { PortableText } from '@portabletext/react';
-import { getBooks, Book as BookType } from '@/sanity/lib/client';
+export const metadata: Metadata = {
+  title: 'The PCD Library',
+  description: 'Access the curated PCD Library on Telegram. Search by keyword, author, or topic to find books on purpose discovery, career direction, leadership, and professional growth.',
+  alternates: { canonical: '/books' },
+};
 
-export default function Books() {
-  const [books, setBooks] = useState<BookType[]>([]);
-  const [searchQuery, setSearchQuery] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState('All Books');
-  const [isLoading, setIsLoading] = useState(true);
+// TODO: Replace this placeholder with your official PCD Telegram channel link
+const TELEGRAM_LIBRARY_URL = 'https://t.me/your_telegram_channel';
 
-  useEffect(() => {
-    async function fetchBooks() {
-      try {
-        const data = await getBooks();
-        setBooks(data);
-      } catch (err) {
-        console.error("Failed to load books:", err);
-      } finally {
-        setIsLoading(false);
-      }
-    }
-    fetchBooks();
-  }, []);
-
-  // Filter books
-  const filteredBooks = books.filter(book => {
-    const titleMatch = book.title.toLowerCase().includes(searchQuery.toLowerCase());
-    const subtitleMatch = book.subtitle ? book.subtitle.toLowerCase().includes(searchQuery.toLowerCase()) : false;
-    const authorMatch = book.author.toLowerCase().includes(searchQuery.toLowerCase());
-    const matchesSearch = titleMatch || subtitleMatch || authorMatch;
-    
-    const matchesCategory = 
-      selectedCategory === 'All Books' || 
-      book.category.toLowerCase() === selectedCategory.toLowerCase();
-
-    return matchesSearch && matchesCategory;
-  });
-
-  const categories = ['All Books', 'Vocational Identity', 'Marketplace Theology', 'Spiritual Growth'];
-
-  // Helper to map category names to icons
-  const getCategoryIcon = (category: string) => {
-    switch(category) {
-      case 'Vocational Identity':
-        return <Compass className="w-4 h-4 text-pcd-yellow" />;
-      case 'Marketplace Theology':
-        return <Briefcase className="w-4 h-4 text-pcd-yellow" />;
-      default:
-        return <BookOpen className="w-4 h-4 text-pcd-yellow" />;
-    }
-  };
-
-
+export default function BooksPage() {
+  const searchTips = [
+    {
+      title: 'Purpose & Calling',
+      desc: 'Type "purpose", "identity", or "calling" to discover books on uncovering your strengths, passions, and core life assignment.',
+    },
+    {
+      title: 'Career Direction & Strategy',
+      desc: 'Type "career", "direction", "strategy", or "skills" to explore guides on career planning, professional positioning, and industry mastery.',
+    },
+    {
+      title: 'Leadership & Execution',
+      desc: 'Type "leadership", "stewardship", "habits", or "focus" for foundational texts on intentional living, discipline, and high impact.',
+    },
+  ];
 
   return (
     <div className="bg-pcd-purple-dark min-h-screen text-white transition-colors duration-300 pb-16 md:pb-0">
-      
+
       {/* 1. Page Hero Banner */}
       <section className="relative bg-pcd-purple/30 text-white overflow-hidden py-24 lg:py-32 border-b border-pcd-purple-light/20">
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff03_1px,transparent_1px),linear-gradient(to_bottom,#ffffff03_1px,transparent_1px)] bg-[size:30px_30px]" />
         <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-96 h-96 bg-pcd-yellow/5 rounded-full blur-3xl pointer-events-none" />
-        
+
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
           <span className="inline-block bg-pcd-yellow/10 border border-pcd-yellow/20 text-pcd-yellow px-4 py-1.5 rounded-none text-xs font-bold tracking-widest uppercase mb-6 font-space">
-            Equipping Through Knowledge & Reading
+            Curated Reading &amp; Resources
           </span>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white mb-6 font-space uppercase">
-            Recommended <span className="text-gradient-gold">Books</span>
+            The PCD <span className="text-gradient-gold">Library</span>
           </h1>
           <p className="max-w-3xl mx-auto text-lg sm:text-xl text-white/80 leading-relaxed font-light">
-            A carefully curated library of texts, devotionals, and study manuals recommended by PCD guides to support your spiritual growth and marketplace roadmap.
+            Our curated repository of books on purpose discovery, strategic career direction, personal mastery, and visionary leadership is housed on our official Telegram channel.
           </p>
         </div>
       </section>
 
-      {/* 2. Literary Quote Block */}
-      <section className="py-12 bg-pcd-purple/10 border-b border-pcd-purple-light/10">
-        <div className="max-w-4xl mx-auto px-4 text-center">
-          <div className="relative p-8 border border-pcd-purple-light/25 bg-pcd-purple-dark/50 inline-block shadow-inner">
-            <Quote className="absolute top-4 left-6 text-pcd-yellow/10 w-16 h-16 pointer-events-none stroke-[2]" />
-            <p className="relative z-10 text-base sm:text-lg italic text-white/80 leading-relaxed max-w-2xl mx-auto font-light">
-              "The reading of all good books is like a conversation with the finest minds of past centuries."
+      {/* 2. Primary Telegram Library Hub Card */}
+      <section className="py-16 md:py-24 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="bg-pcd-purple/30 border border-pcd-purple-light/20 p-8 sm:p-12 lg:p-16 rounded-none shadow-2xl card-glow relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-80 h-80 bg-pcd-yellow/5 rounded-full blur-3xl pointer-events-none" />
+
+          <div className="relative z-10">
+            <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 mb-8 pb-8 border-b border-pcd-purple-light/20">
+              <div className="flex items-center gap-4">
+                <div className="w-16 h-16 bg-pcd-purple-dark border border-pcd-purple-light text-pcd-yellow flex items-center justify-center shrink-0">
+                  <Send size={28} className="-translate-x-0.5 translate-y-0.5" />
+                </div>
+                <div>
+                  <span className="text-xs font-bold text-pcd-yellow font-space uppercase tracking-widest block mb-1">
+                    Digital Repository
+                  </span>
+                  <h2 className="text-2xl sm:text-3xl font-extrabold text-white font-space uppercase">
+                    PCD Telegram Library
+                  </h2>
+                </div>
+              </div>
+
+              <a
+                href={TELEGRAM_LIBRARY_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full md:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 bg-pcd-yellow text-pcd-purple font-space font-bold uppercase tracking-wider text-xs rounded-none hover:bg-pcd-yellow-hover active:scale-[0.98] transition-all shadow-xl shrink-0 border border-pcd-yellow/20"
+              >
+                <span>Access Library on Telegram</span>
+                <ArrowUpRight size={16} />
+              </a>
+            </div>
+
+            <p className="text-white/85 text-base sm:text-lg leading-relaxed font-light mb-8 max-w-3xl">
+              All books and study materials are indexed and immediately searchable. Tap the search icon inside the Telegram channel and enter any keyword, topic, or author to instantly surface relevant texts and guides.
             </p>
-            <span className="block mt-3 text-xs font-space text-pcd-yellow uppercase tracking-widest font-bold">— René Descartes</span>
+
+            {/* How It Works Steps */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4">
+              <div className="bg-pcd-purple-dark/60 border border-pcd-purple-light/20 p-6">
+                <div className="w-8 h-8 rounded-none bg-pcd-yellow/10 border border-pcd-yellow/20 text-pcd-yellow flex items-center justify-center mb-4 text-xs font-space font-bold">
+                  01
+                </div>
+                <h3 className="font-space font-bold uppercase tracking-wide text-sm text-white mb-2">
+                  Open Channel
+                </h3>
+                <p className="text-white/60 text-xs font-light leading-relaxed">
+                  Join our official Telegram library channel from your phone, tablet, or desktop.
+                </p>
+              </div>
+
+              <div className="bg-pcd-purple-dark/60 border border-pcd-purple-light/20 p-6">
+                <div className="w-8 h-8 rounded-none bg-pcd-yellow/10 border border-pcd-yellow/20 text-pcd-yellow flex items-center justify-center mb-4 text-xs font-space font-bold">
+                  02
+                </div>
+                <h3 className="font-space font-bold uppercase tracking-wide text-sm text-white mb-2">
+                  Search Keywords
+                </h3>
+                <p className="text-white/60 text-xs font-light leading-relaxed">
+                  Use the in-channel search bar to type keywords like &ldquo;purpose&rdquo;, &ldquo;career&rdquo;, or specific authors.
+                </p>
+              </div>
+
+              <div className="bg-pcd-purple-dark/60 border border-pcd-purple-light/20 p-6">
+                <div className="w-8 h-8 rounded-none bg-pcd-yellow/10 border border-pcd-yellow/20 text-pcd-yellow flex items-center justify-center mb-4 text-xs font-space font-bold">
+                  03
+                </div>
+                <h3 className="font-space font-bold uppercase tracking-wide text-sm text-white mb-2">
+                  Download &amp; Study
+                </h3>
+                <p className="text-white/60 text-xs font-light leading-relaxed">
+                  Instantly access already uploaded books and study resources to build your career on truth.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 3. Recommended Books Library Grid */}
-      <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <span className="text-pcd-yellow font-bold uppercase tracking-widest text-xs font-space">CURATED READINGS</span>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-white mt-1 font-space uppercase">The PCD Library</h2>
+      {/* 3. Search Keyword Inspiration */}
+      <section className="py-12 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-10">
+          <span className="text-xs font-bold text-pcd-yellow font-space uppercase tracking-widest block mb-2">
+            In-Channel Search Guide
+          </span>
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-white font-space uppercase">
+            Popular Topics to Search
+          </h2>
           <div className="w-12 h-0.5 bg-gradient-gold mx-auto mt-4" />
         </div>
 
-        <div className="flex flex-col md:flex-row md:items-center justify-between mb-12 gap-6">
-          {/* Category Tabs */}
-          <div className="flex flex-wrap gap-2">
-            {categories.map((cat) => (
-              <button 
-                key={cat}
-                onClick={() => setSelectedCategory(cat)}
-                className={`px-4 py-2 font-space uppercase text-xs tracking-wider border transition-all ${
-                  selectedCategory.toLowerCase() === cat.toLowerCase()
-                  ? 'bg-pcd-yellow text-pcd-purple border-pcd-yellow font-bold' 
-                  : 'bg-pcd-purple/20 text-white/80 border-pcd-purple-light/20 hover:border-pcd-yellow/50 hover:text-white'
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
-
-          {/* Search Input */}
-          <div className="relative max-w-xs w-full">
-            <input 
-              type="text" 
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search library..." 
-              className="w-full pl-10 pr-4 py-2 bg-pcd-purple-dark border border-pcd-purple-light/40 text-white placeholder-white/40 focus:outline-none focus:border-pcd-yellow text-sm rounded-none"
-            />
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-white/40 w-4 h-4" />
-          </div>
-        </div>
-
-        {/* Books Grid */}
-        {isLoading ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
-            {[1, 2].map((n) => (
-              <div key={n} className="bg-pcd-purple/30 rounded-none h-96 border border-pcd-purple-light/20 animate-pulse card-glow" />
-            ))}
-          </div>
-        ) : filteredBooks.length === 0 ? (
-          <div className="bg-pcd-purple/30 rounded-none p-12 text-center border border-pcd-purple-light/20 max-w-md mx-auto card-glow">
-            <BookOpen className="w-12 h-12 text-white/20 mx-auto mb-4" />
-            <h3 className="text-lg font-bold text-white mb-2 font-space uppercase">No Books Found</h3>
-            <p className="text-white/60 text-xs font-light">
-              Try adjusting your filters or search keywords to find the desired books.
-            </p>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
-            {filteredBooks.map((book) => (
-              <div 
-                key={book._id}
-                className="bg-pcd-purple/30 rounded-none p-6 lg:p-8 border border-pcd-purple-light/20 hover:border-pcd-yellow/40 hover:shadow-2xl transition-all duration-300 flex flex-col sm:flex-row gap-6 card-glow"
-              >
-                {/* Cover Book Mockup */}
-                <div className="sm:w-1/3 relative aspect-[3/4] bg-pcd-purple-dark border border-pcd-purple-light/40 flex-shrink-0 flex items-center justify-center overflow-hidden">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img 
-                    src={book.coverImageUrl || "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=400&q=80"} 
-                    alt={book.title} 
-                    className="w-full h-full object-cover opacity-80 filter saturate-50 hover:opacity-100 hover:scale-[1.03] transition-all duration-500" 
-                  />
-                  <div className="absolute top-3 left-3 w-7 h-7 bg-pcd-purple-dark/80 backdrop-blur-md rounded-none flex items-center justify-center border border-pcd-purple-light/30 shadow-md">
-                    <Book className="w-3.5 h-3.5 text-pcd-yellow" />
-                  </div>
-                </div>
-
-                {/* Book Info */}
-                <div className="sm:w-2/3 flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center gap-1.5 text-pcd-yellow text-[10px] font-space font-bold uppercase tracking-widest mb-2">
-                      {getCategoryIcon(book.category)} {book.category}
-                    </div>
-                    <h3 className="text-xl font-bold text-white font-space uppercase tracking-wide leading-snug">
-                      {book.title}
-                    </h3>
-                    {book.subtitle && (
-                      <h4 className="text-[11px] font-space text-pcd-yellow/80 uppercase tracking-widest mt-0.5 mb-1 font-light leading-snug">
-                        {book.subtitle}
-                      </h4>
-                    )}
-                    <h4 className="text-[10px] font-space text-white/50 uppercase tracking-widest mt-1 mb-3">
-                      By {book.author}
-                    </h4>
-                    <div className="text-white/70 text-xs sm:text-sm leading-relaxed font-light mb-4 prose prose-invert prose-sm">
-                      <PortableText value={book.description} />
-                    </div>
-                  </div>
-
-                  <div className="pt-4 border-t border-pcd-purple-light/20 flex flex-wrap gap-2 items-center justify-between mt-auto">
-                    {book.workbookUrl && book.workbookUrl !== '#' ? (
-                      <a 
-                        href={book.workbookUrl}
-                        download
-                        className="px-3 py-2 bg-pcd-purple-dark hover:bg-white/10 text-white/80 border border-pcd-purple-light/20 text-[9px] tracking-wider font-space uppercase transition-all rounded-none flex items-center justify-center gap-1"
-                      >
-                        <Download size={10} /> Workbook
-                      </a>
-                    ) : (
-                      <span className="text-[10px] text-white/40 uppercase tracking-wider font-space">
-                        Required Reading
-                      </span>
-                    )}
-                    
-                    {book.purchaseUrl && (
-                      <a 
-                        href={book.purchaseUrl} 
-                        target="_blank" 
-                        rel="noopener noreferrer"
-                        className="px-3.5 py-2 bg-pcd-yellow text-pcd-purple hover:bg-pcd-yellow-hover font-space font-bold text-[10px] uppercase tracking-widest transition-colors flex items-center justify-center gap-1.5 border border-pcd-yellow/20"
-                      >
-                        Buy Book <ExternalLink size={10} />
-                      </a>
-                    )}
-                  </div>
-                </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {searchTips.map((tip) => (
+            <div
+              key={tip.title}
+              className="bg-pcd-purple/20 border border-pcd-purple-light/20 p-6 rounded-none hover:border-pcd-yellow/30 transition-all duration-300"
+            >
+              <div className="flex items-center gap-2 mb-3 text-pcd-yellow">
+                <Search size={16} />
+                <h3 className="font-space font-bold text-sm uppercase tracking-wide text-white">
+                  {tip.title}
+                </h3>
               </div>
-            ))}
-          </div>
-        )}
+              <p className="text-white/70 text-xs sm:text-sm font-light leading-relaxed">
+                {tip.desc}
+              </p>
+            </div>
+          ))}
+        </div>
       </section>
 
-
-
-      {/* 5. Footer CTA */}
-      <section className="relative bg-gradient-to-br from-pcd-purple-dark to-pcd-purple text-white py-20 text-center overflow-hidden border-t border-pcd-purple-light/20">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(253,215,0,0.1),transparent_60%)]" />
-        
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-6 font-space uppercase">
-            Have a Book Recommendation?
-          </h2>
-          <p className="text-lg text-white/80 max-w-2xl mx-auto mb-8 font-light">
-            We are constantly expanding our curated lists to support young leaders globally. Share your inspiring books or articles with our team.
-          </p>
-          <div className="flex justify-center">
-            <Link 
-              href="/contact" 
-              className="bg-pcd-yellow text-pcd-purple font-space font-bold uppercase tracking-wider text-xs py-4 px-10 rounded-none hover:bg-pcd-yellow-hover hover:scale-[1.02] active:scale-[0.98] transition-all shadow-xl flex items-center space-x-2 border border-pcd-yellow/20"
-            >
-              <span>Contact Our Librarians</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
+      {/* 4. Literary Thought / Quote Section */}
+      <section className="py-16 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div className="p-8 sm:p-10 border border-pcd-purple-light/20 bg-pcd-purple-dark/50">
+          <BookOpen className="w-8 h-8 text-pcd-yellow mx-auto mb-4 opacity-75" />
+          <blockquote className="text-base sm:text-lg text-white/80 font-light italic leading-relaxed mb-4">
+            &ldquo;The reading of all good books is like conversation with the finest minds of past centuries.&rdquo;
+          </blockquote>
+          <cite className="not-italic text-xs font-space font-bold uppercase tracking-widest text-pcd-yellow">
+            &mdash; René Descartes
+          </cite>
         </div>
       </section>
 

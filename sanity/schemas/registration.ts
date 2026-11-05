@@ -6,40 +6,58 @@ export default defineType({
   type: 'document',
   fields: [
     defineField({
-      name: 'fullName',
-      title: 'Student Full Name',
-      type: 'string',
-      validation: (Rule) => Rule.required(),
-    }),
-    defineField({
       name: 'schoolName',
       title: 'School Name',
       type: 'string',
       validation: (Rule) => Rule.required(),
     }),
     defineField({
-      name: 'studentClass',
-      title: 'Current Class',
+      name: 'schoolAddress',
+      title: 'School Address / Location',
       type: 'string',
       validation: (Rule) => Rule.required(),
     }),
     defineField({
-      name: 'email',
-      title: 'Parent / Guardian Email',
+      name: 'coordinatorName',
+      title: 'Contact Person / Coordinator Name',
+      type: 'string',
+      validation: (Rule) => Rule.required(),
+    }),
+    defineField({
+      name: 'coordinatorEmail',
+      title: 'Coordinator Email Address',
       type: 'string',
       validation: (Rule) => Rule.required().email(),
     }),
     defineField({
-      name: 'phone',
-      title: 'Parent / Guardian Phone',
+      name: 'coordinatorPhone',
+      title: 'Coordinator Phone Number',
       type: 'string',
       validation: (Rule) => Rule.required(),
     }),
     defineField({
-      name: 'referral',
-      title: 'How they heard about PCD',
+      name: 'numberOfStudents',
+      title: 'Number of Students (Prefects)',
+      type: 'number',
+      validation: (Rule) => Rule.required().min(1),
+    }),
+    defineField({
+      name: 'supervisorOption',
+      title: 'Supervisor Option',
       type: 'string',
+      options: {
+        list: [
+          { title: 'School will bring a supervisor', value: 'school_supervisor' },
+          { title: 'Request a trusted delegate from our team', value: 'team_delegate' },
+        ],
+        layout: 'radio',
+      },
       validation: (Rule) => Rule.required(),
+    }),
+    defineField({
+      name: 'specialRequirements',
+      title: 'Special Requirements / Notes',
+      type: 'text',
     }),
     defineField({
       name: 'cohort',

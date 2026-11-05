@@ -16,6 +16,12 @@ import { getMilestones, getTeamMembers } from '@/sanity/lib/client'
 
 export const revalidate = 60 // Revalidate page every 60 seconds
 
+export const metadata: import('next').Metadata = {
+  title: 'About',
+  description: 'Learn about PCD: our vision, mission, story, core values and the team helping young people align faith, purpose and career.',
+  alternates: { canonical: '/about' },
+}
+
 export default async function About() {
   // Fetch milestones and team members dynamically from Sanity (or fallback mock)
   const milestones = await getMilestones()

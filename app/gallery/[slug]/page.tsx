@@ -12,6 +12,19 @@ interface CollectionDetailPageProps {
 
 export const revalidate = 60 // Revalidate page every 60 seconds
 
+export async function generateMetadata({ params }: CollectionDetailPageProps): Promise<import('next').Metadata> {
+  const collection = await getGalleryCollectionBySlug(params.slug)
+  if (!collection) {
+    return { title: 'Gallery Not Found' }
+  }
+  return {
+    title: collection.title,
+    description: `Photos from ${collection.title} - a PCD gallery collection.`,
+    alternates: { canonical: `/gallery/${params.slug}` },
+    openGraph: collection.coverImageUrl ? { images: [collection.coverImageUrl] } : undefined,
+  }
+}
+
 export default async function CollectionDetailPage({ params }: CollectionDetailPageProps) {
   const collection = await getGalleryCollectionBySlug(params.slug)
 

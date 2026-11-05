@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import PcdLogo from '@/components/PcdLogo';
+import NewsletterForm from '@/components/NewsletterForm';
 
 // Edit these URLs to update the social media channels for the website
 const SOCIAL_LINKS = {
@@ -96,19 +97,7 @@ export default function Footer() {
             <p className="text-sm text-white/60 mb-4 font-light leading-relaxed">
               Subscribe to stay updated with resources.
             </p>
-            <form className="flex flex-col gap-2">
-              <input 
-                type="email" 
-                placeholder="Enter your email" 
-                className="px-4 py-2.5 text-white w-full focus:outline-none focus:border-pcd-yellow text-sm bg-pcd-purple border border-pcd-purple-light rounded-none"
-              />
-              <button 
-                type="submit" 
-                className="bg-pcd-yellow text-pcd-purple font-space font-bold uppercase tracking-wider text-xs px-4 py-3 hover:bg-pcd-yellow-hover hover:scale-[1.01] transition-all shadow-md rounded-none"
-              >
-                Subscribe
-              </button>
-            </form>
+            <NewsletterForm source="footer" variant="footer" />
           </div>
         </div>
         

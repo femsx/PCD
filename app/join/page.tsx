@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Calendar, Users, Award, CheckCircle, ArrowRight, Clock, Send, AlertCircle, BookOpen, Heart, Globe } from 'lucide-react';
 import Link from 'next/link';
 
@@ -19,7 +19,17 @@ export default function JoinMovement() {
 
   // Blueprint Specific
   const [status, setStatus] = useState('Early Career Professional');
-  const [field, setField] = useState('Technology & Engineering');
+  const [field, setField] = useState('Technology & Software Engineering');
+
+  // The Blueprint and PCD 2.0 dropdowns share one `field` state but have different
+  // options, so reset it to the first option of the active track when the track changes.
+  useEffect(() => {
+    if (joinType === 'pcd2') {
+      setField('Creative Media, Video, and Design');
+    } else {
+      setField('Technology & Software Engineering');
+    }
+  }, [joinType]);
 
   // Representative Specific
   const [institution, setInstitution] = useState('');

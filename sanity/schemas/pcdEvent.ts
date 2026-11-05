@@ -54,14 +54,23 @@ export default defineType({
       description: 'The date and time after which the registration form will automatically disable and show "Registration Closed".',
     }),
     defineField({
+      name: 'phase2Flyer',
+      title: 'Phase 2 Flyer Image',
+      type: 'image',
+      description: 'Flyer shown on the Phase 2 (Youth & Young Adults) card on /pcd2.',
+      options: {
+        hotspot: true,
+      },
+    }),
+    defineField({
       name: 'flashbackImages',
-      title: 'Flashback Gallery Items (PCD 1.0 Moments)',
+      title: 'Flashback Gallery Collections (PCD 1.0 Moments)',
       type: 'array',
-      description: 'Select up to 3 gallery items from the Media Gallery to preview on the landing page.',
+      description: 'Select up to 3 gallery collections from the Media Gallery to preview on the landing page. Each collection\'s cover image and title are shown.',
       of: [
         {
           type: 'reference',
-          to: [{ type: 'galleryItem' }],
+          to: [{ type: 'galleryCollection' }],
         },
       ],
       validation: (Rule) => Rule.max(3),
